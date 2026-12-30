@@ -202,6 +202,12 @@ ggplot() +
 See the link below for more information.
 
 
+## Exercises
+
+1. Save one of your own plots as a PNG file twice, with width 10 cm and with width 30 cm. Insert both into a document at the same size. What is different?
+2. Save the same plot as a PNG, JPEG, and SVG or PDF file. Zoom in on the text in each file and compare the size of the files.
+3. Choose a plot you made for an assignment. Redesign it for someone who will see it for ten seconds from the back of a classroom.
+
 ## Further reading
 
 * Notes on [figure sizing](https://r4ds.hadley.nz/quarto.html#figures) from R for Data Science.

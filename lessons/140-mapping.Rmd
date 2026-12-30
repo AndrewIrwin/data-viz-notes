@@ -330,6 +330,13 @@ ggplot(data = canada_prov) +
 
 Map making is complex for at least two reasons: obtaining the data to describe complex political boundaries and using suitable projections for your data. This lesson introduced you to some simple solutions to both problems and gave a starting point for learning more about the complexity of making customized maps.
 
+## Exercises
+
+1. Colour the map of the USA using a different variable from `USArrests`, and choose a different colour scale.
+2. Draw a map of one country, other than Canada, using three different projections. What changes? Which would you choose and why?
+3. Add the location of your home town to one of the maps of Canada, or to a map of another country, with a label.
+4. The variables in `USArrests` are rates per 100,000 people. Why is a rate a better choice than the total number of arrests for a map like this?
+
 ## Packages used
 
 In addition to `tidyverse` which has ggplot and the `geom_map` function, I've used

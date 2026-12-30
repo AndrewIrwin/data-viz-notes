@@ -18,6 +18,14 @@ Data visualization is, as the name implies, the act of producing a product to be
 
 Not everyone has the same visual abilities. Some people have vision that differs from the most common experience in some way -- perceiving [colours differently](https://en.wikipedia.org/wiki/Color_blindness), reduced [acuity](https://en.wikipedia.org/wiki/Visual_acuity), and other differences all the way to complete blindness. We should always keep these differences in mind when producing visualizations. To take the hardest challenge head on, what is the value in producing a visualization for someone who cannot see it? Data visualization is a process that uses the creator's visual and technical skills to present features of a dataset. Any data visualization should be [accompanied by a written description of the message to be conveyed](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Accessibility/Alternative_text_for_images). Ideally the visual and written aspects will complement each other. A visualization does not "say" anything by itself; a written interpretation is an essential part of the process.
 
+Here is a pattern you can use to write a text description: *chart type* of *data*, where *main message*. For example: "Scatter plot of bill length against flipper length for three species of penguins, showing that Gentoo penguins have the longest flippers and Chinstrap penguins have long bills relative to their flipper length." In a Quarto document, you can add this text to a figure with the chunk option `fig-alt`:
+
+```
+#| fig-alt: "Scatter plot of bill length against flipper length for three species of penguins, showing ..."
+```
+
+A few other simple steps make a big difference: use large text, use shape or labels as well as colour to identify groups, choose colours that differ in brightness, and avoid jargon in titles and labels.
+
 ## Data collection and analysis
 
 [Data](https://en.wikipedia.org/wiki/Data) collection and analysis are critical tools for understanding and interacting with the world. Data are used by academic researchers, governments, corporations, non-profit organizations, and citizens in complex and contrasting ways. All of these processes create opportunities for bias and discrimination. The links below give a few examples and stories elaborating these challenges. 
@@ -36,6 +44,12 @@ The following resources are in the form of checklists or questions to think abou
 
 
 If you find discussions of these topics particularly thought provoking or informative, please share them with me.
+
+## Exercises
+
+1. Write a text description (alt text) for a plot you made for this course. Ask a classmate to sketch the plot using only your description. What was missing?
+2. Choose a dataset used in this course. Who is included in the data, who is missing, and who decided what to measure?
+3. Work through one of the checklists above for your term project. Which question was the hardest to answer?
 
 ## Further reading
 

@@ -309,6 +309,13 @@ If you have missing data in one or more columns and want to remove all observati
 na.omit(dt3)
 ```
 
+## Exercises
+
+1. Use `str_extract` or `unglue` to find the number of gears for each car in the `mpg` data.
+2. Make a boxplot of `hwy` for each `manufacturer` in the `mpg` data, with the manufacturers in order of their median fuel economy.
+3. How many days old are you? How many days until your next birthday? Use `today` and `ymd` to find out.
+4. What does `sum(c(TRUE, FALSE, TRUE))` compute? Use this to explain why `sum(is.na(x))` counts missing values.
+
 ## Packages
 
 The string and date/time manipulation functions are part of the tidyverse. A full list of tidyverse packages is

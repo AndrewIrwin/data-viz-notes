@@ -22,7 +22,20 @@ Numerical summaries of data (e.g., mean, median, quantiles, standard deviation) 
 
 The main problem with numerical summaries is that complex data are distilled to a very small set of numbers. Visualizing data allows many more data to be represented and exploits the human visual system to interpret the relationships, without any statistical pre-filtering (e.g., by selecting an average or a linear model).
 
-Two synthesized datasets illustrate these phenomena through extreme cases: [Anscombe's Quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet) and the [Datasaurus Dozen](https://github.com/thomasp85/gganimate/wiki/The-Datasaurus-Dozen). The data on each panel have the same numerical summaries (mean, standard deviation, and correlation), yet the underlying patterns are clearly very different.
+Two synthesized datasets illustrate these phenomena through extreme cases: [Anscombe's Quartet](https://en.wikipedia.org/wiki/Anscombe%27s_quartet) (shown below) and the [Datasaurus Dozen](https://github.com/thomasp85/gganimate/wiki/The-Datasaurus-Dozen). The data on each panel have the same numerical summaries (mean, standard deviation, and correlation, to two decimal places), yet the underlying patterns are clearly very different.
+
+```{r echo=FALSE, warning=FALSE, message=FALSE, fig.height=5}
+#| fig-cap: "Anscombe's Quartet. All four sets of data have nearly identical means, standard deviations, correlations, and regression lines (blue)."
+#| label: fig-anscombe
+library(tidyverse)
+anscombe |>
+  pivot_longer(everything(), names_to = c(".value", "set"), names_pattern = "(.)(.)") |>
+  ggplot(aes(x = x, y = y)) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, linewidth = 0.5) +
+  geom_point() +
+  facet_wrap(~ set) +
+  theme_bw()
+```
 
 These problems are generally resolved by the rule: **Always plot your data**. Don't rely only on numerical and statistical analysis.
 
@@ -117,9 +130,11 @@ knitr::include_graphics("static/points-lines.png")
 
 Almost all decisions about data visualizations come down to this: what is the best choice to highlight the most important feature of the dataset? How will your reader interpret your visualization? Does your picture represent the data fairly? Are there perceptual problems that make the picture easy to misinterpret or difficult to understand? As we make graphs throughout the course, we will return to the ideas of this lesson and ask if the features we add are helpful or distorting. We will revise and edit our graphs many times to practice thinking about the effectiveness of many different visual elements. 
 
-## Questions
+## Exercises
 
 -   How do the numerical summaries for Anscombe's Quartet and the Datasaurus Dozen fail to capture important features of the underlying data? Create a scenario with some made-up meaning for the data. What would you fail to learn from the summary that would be important for you to know?
+-   Find a visualization in a recent news story. Is the main impression you get faithful to the data? Which elements (position, length, angle, colour, area) are used to show the data? Would a different choice be easier to read?
+-   When is it reasonable for the axis on a plot not to include 0? Give an example where leaving out 0 is misleading and an example where including 0 hides the message.
 
 ## Further reading
 

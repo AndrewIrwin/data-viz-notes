@@ -212,6 +212,13 @@ You might be wondering what `position_dodge` does. It's fairly obvious from the 
 
 The course goals are summarized in the [welcome](#goals) to the course. One of the most important is learning how to learn to use new tools for data visualization. This sort of learning is [hard](https://jvns.ca/blog/2018/09/01/learning-skills-you-can-practice/) but very worthwhile. It's also a great transferable skill. If you can master the material in this course and learn how to keep learning, you'll be able to apply what you learned to a wide range of computing skills.
 
+## Exercises
+
+1. Use the steps in this lesson to learn how to rotate the labels on the x axis of a plot. Write down the search terms you used and the page that was most helpful.
+2. Open the help page for `geom_errorbar`. Copy one of the examples and modify it to use the penguins data.
+3. Remove one bracket or one comma from some code that works. Read the error message. Make a list of a few errors and the messages they cause, so you will recognize them later.
+4. Write a question about something in this course that you don't understand yet, following the suggestions for asking questions in this lesson.
+
 ## Getting help
 
 * [R studio tips](https://www.pipinghotdata.com/posts/2020-09-07-introducing-the-rstudio-ide-and-r-markdown/) presented as animated GIFs

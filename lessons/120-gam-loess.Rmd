@@ -125,6 +125,8 @@ a1 |>  ggplot(aes(decimal_date)) +
   my_theme
 ```
 
+Notice that the prediction intervals come from a model that ignores the seasonal cycle. The seasonal variation is treated as though it was random noise, but we know it isn't. When you see a clear pattern in the residuals from a model, that is a sign there is something left to explain.
+
 For a spline that closely traces the data, increase `df` to 26 or more. This increases the numbers of knots or separate cubics used to approximate the data.
 
 ## Locally Estimated Scatterplot Smoothing (LOESS)
@@ -199,6 +201,13 @@ ggplot(a2, aes(x = decimal_date, y = .fitted)) +
 ```
 
 LOESS fits are slow and take a lot of memory compared to other methods (both time and storage requirements increase like the square of the number of points), so they are usually only used for small data sets.
+
+## Exercises
+
+1. Fit the model `g2` again with `k = 5`, `k = 25`, and `k = 50`. How does the plot change?
+2. Read all the CO2 data (since 1958) by removing the `filter` step from the code at the start of the lesson. Is the increase over time a straight line?
+3. Use the model `g3` to predict the CO2 concentration in 2030. Would you trust this prediction? What information would help you make a better one?
+4. Make a scatter plot of a dataset of your choice and add a LOESS smooth. Find a value of `span` that is too small and one that is too large, and explain how you decided.
 
 ## Packages used
 

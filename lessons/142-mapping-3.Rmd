@@ -103,6 +103,12 @@ Maps are commonly used in data visualization to display data (quantitative or ca
 
 For these reasons, you should consider alternatives to maps even when your data are clearly geographic. All the visualizations we have used in this course that permit a categorical variable can be useful. In this lesson we added one more, the heatmap, which is like a map, except all the regions are the same area and the "geographic" trend is arranged along one axis.
 
+## Exercises
+
+1. Show the percentage of votes from the `election` data without a map, for example using a dot plot with the states in order. What can you see that is hard to see on the map? What is lost?
+2. Make a heatmap using the `gapminder` data showing life expectancy for the countries in one continent (rows) over time (columns). Choose a useful order for the countries.
+3. Find a choropleth map in a news story. Is the area of each region related to the message? Suggest an alternative.
+
 ## Packages used
 
 In addition to `tidyverse` I've used the following packages:

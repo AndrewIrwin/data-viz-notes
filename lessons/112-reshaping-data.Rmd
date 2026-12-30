@@ -146,6 +146,13 @@ tibble(genus = c("Homo", "Pygoscelis"), species = c("sapiens", "adeliae")) |>
 ```
 
 
+## Exercises
+
+1. Use `pivot_wider` to make a table from the `gapminder` data showing the population of Canada, Mexico, and the United States (rows) in 1957 and 2007 (columns).
+2. Use `pivot_longer` to turn your table back into its original form. Check the type of the `year` variable.
+3. Use the table `who_new` to find the total number of cases reported each year for a country of your choice, then draw a plot with a line for each sex. (Hint: use `group_by` and `summarize` first.)
+4. Is the table `t2` in this lesson tidy? What are the variables, and what are the observations?
+
 ## Suggested reading
 
 * R4DS (2nd edition) chapter on [tidy data and pivoting](https://r4ds.hadley.nz/data-tidy.html)

@@ -69,6 +69,12 @@ The key elements are:
 * the concept of layers of a visualization and which features of a plot are defined by each layer, and
 * the connection between data, or summarized data, and features of each layer.
 
+## Exercises
+
+1. Choose a visualization from the [first lesson](#ch-invitation). Identify the data, aesthetic mappings, geometries, scales, coordinates, and facets (if any).
+2. Sketch by hand a plot with two geometries that both use the same data. Label each aesthetic mapping.
+3. What is the difference between using colour as an aesthetic mapping and setting all the points to be blue? When would you use each one?
+
 ## Further reading
 
 -   A chapter on these ggplot concepts from a [data science course](https://rafalab.github.io/dsbook/ggplot2.html)

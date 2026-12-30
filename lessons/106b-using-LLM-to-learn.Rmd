@@ -217,6 +217,16 @@ Notice that this data is clearly wrong for a leap year. A more sophisticated tab
 
 Copilot suggested ten web resources from well-known websites that sounded like they would explain how to use AI to learn new skills. None of them existed.
 
+## Using AI responsibly in a course
+
+Before you use an AI assistant for work you will submit, check the rules for the course and the assignment, and ask if you are not sure. As a general guide,
+
+* say which tool you used and what you used it for,
+* be sure you can explain every line of code and every sentence that you submit, and
+* don't paste private or confidential data into an online tool.
+
+A good test of your own learning is to close the chat window and try to write the code again yourself.
+
 ## Exercises
 
 1. Think of a task you would like to accomplish using computer code. Use an LLM to help you write the code to accomplish the task. Evaluate the code produced by the LLM and determine if it works correctly. If it does not work correctly, try to debug the code with the help of the LLM. Reflect on the experience and what you learned from it.

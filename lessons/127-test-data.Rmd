@@ -287,6 +287,12 @@ That's an introduction to testing calculations. These are good checks to make as
 
 We are not integrating testing into our work in this course. This lesson is here to alert you to this problem, ensure you know many people think carefully about this, and to show you the first steps to developing a good quality assurance plan. Be aware that testing takes time -- possibly as much time as "the rest" of the work you do for data analysis.
 
+## Exercises
+
+1. Find another problem in the jelly bean data that was not corrected in this lesson. Write code to fix it.
+2. Write a function to compute the standard deviation from its formula. Test it by comparing your results to `sd`.
+3. Choose a dataset you plan to use for a project. Write down three facts that must be true about the data (for example, "no ages are negative"), and write code to test each one.
+
 ## Packages used
 
 In addition to `tidyverse`, `here` and `kableExtra` we've used the following packages

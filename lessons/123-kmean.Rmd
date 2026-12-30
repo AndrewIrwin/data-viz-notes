@@ -156,8 +156,17 @@ p2 <- assignments2 |> filter(k >= 4, k <= 6) |>
 p2
 ```
 
+A final caution: k-means will always find the number of clusters you ask for, even if there are no real groups in the data. Finding clusters is not evidence that the groups are real. The method also works best when the clusters are round and about the same size.
+
 We can see that most classes of cars (except 2 seaters) get divided up into multiple clusters. So a clustering of these 4 quantitative variables does not separate out cars according to their class.
 
+
+## Exercises
+
+1. Repeat the clustering of the penguins without scaling the data. How do the clusters change? Which variable has the most influence, and why?
+2. Make a plot like the one in this lesson to choose the number of clusters for the penguins data. How many clusters would you choose if you did not know there were three species?
+3. Run `kmeans` several times with `centers = 3` and `nstart = 1`, without using `set.seed`. Do you always get the same clusters?
+4. Draw the PCA plot of the penguins from the previous lessons, using colour to show the clusters.
 
 ## Further reading
 

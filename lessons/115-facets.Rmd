@@ -89,6 +89,13 @@ p1 + p2
 
 You can make complex layouts, collect legends from multiple panels together, and label panels with patchwork. Read the documentation if you want to learn more.
 
+## Exercises
+
+1. Make a histogram of `price` with one facet for each `cut`. Compare this to the histograms in the lesson on [using the grammar of graphics](#ggplot). Which version makes it easier to compare the distributions?
+2. Read the help for `facet_wrap` and repeat the previous exercise using `scales = "free_y"`. What is easier to see? How could this mislead your reader?
+3. Use the `gapminder` data to plot life expectancy over time with one line for each country (you will need `group = country`) and one facet for each continent.
+4. Combine two of the plots you made using `patchwork`, placing one above the other. Add labels A and B with `plot_annotation(tag_levels = "A")`.
+
 ## Packages used
 
 In addition to `tidyverse` and `gapminder`, in this lesson we used 

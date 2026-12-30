@@ -117,7 +117,7 @@ This was an introduction to making slides with R. I've picked a method which is 
 
 ## Exercise
 
-Make a slide presentation with a few slides. Click "Render" (instead of knit) to see your slides. The slide presentation is just a regular html file, so you can open it in a web browser.
+Make a slide presentation with a few slides about a plot you made for this course. Use one slide to explain the data, one to show the plot, and one for your conclusion. Try writing the conclusion as the title of the slide with the plot, for example "Life expectancy increases with income" instead of "Results". Click "Render" (instead of knit) to see your slides. The slide presentation is just a regular html file, so you can open it in a web browser.
 
 ## Further reading
 

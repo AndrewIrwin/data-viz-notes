@@ -86,6 +86,12 @@ animation <- gapminder %>%
 animate(animation, nframes = 75)
 ``` 
 
+## Exercises
+
+1. Use `ggplotly` to make an interactive version of a plot you made for an earlier lesson. (Save the plot as `p`, then use `ggplotly(p)`.)
+2. Run the animation code in this lesson. Change the number of frames to make the animation slower or faster. (See the options `nframes` and `fps` for `animate`.)
+3. Show the same data without animation, for example using facets for a few different years. Which version communicates the message better? When would you use each one?
+
 ## Further reading
 
 * Documentation for [plot_ly](https://plotly.com/r/) graphics for R

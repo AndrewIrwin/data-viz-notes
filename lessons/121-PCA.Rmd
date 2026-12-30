@@ -140,6 +140,8 @@ pca1 |>
   geom_point()
 ```
 
+In this example, I did not scale the variables first. The variable `dist` has a much larger variance than `speed`, so the first principal component is almost the same as `dist`. This would change if we measured distance in metres instead of feet! When variables have different units, as they do here, you should usually scale them (`prcomp(scale. = TRUE)`), as we will in the next example.
+
 ### How to read a biplot
 
 * Each point is one observation. Points that are close together have similar values of the original variables.
@@ -203,6 +205,12 @@ pca2 |>
                   arrow = arrow(angle = 20, type = "closed")) +
   labs(x = "PC 1", y = "PC 2")
 ```
+
+## Exercises
+
+1. Repeat the PCA of the penguins data without scaling the variables. Which variable has the largest effect on the first principal component? Why?
+2. How much of the variation in the penguin data is described by the first two principal components? Make a bar graph showing the proportion for all four components. (Hint: use `tidy` with `matrix = "eigenvalues"`.)
+3. Perform a PCA on the variables `displ`, `cyl`, `cty`, and `hwy` from the `mpg` data. Draw a biplot, colour the points by `class`, and describe what you see.
 
 ## Packages used
 

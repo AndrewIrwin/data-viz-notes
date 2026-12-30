@@ -196,6 +196,12 @@ Color is most useful
 Avoid using more than 5 colours. It is hard to make quantitative comparisons between two colours. There are lots of tools to help you select colour palettes that work together well. The `viridis` and `RColorBrewer` palettes are often good choices.
 
 
+## Exercises
+
+1. Make a scatter plot with a colour scale that is a bad choice for the data. Explain what is wrong with it, and then fix it.
+2. Take a plot you made for this course and view it in a simulator for colour vision deficiency, or print it in gray scale. Can you still understand it?
+3. For each of these variables, would you choose a categorical, sequential, or diverging colour scale: temperature difference from normal, blood type, population density, change in price?
+
 ## Packages used
 
 In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I've used functions from 

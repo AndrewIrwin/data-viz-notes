@@ -89,6 +89,8 @@ bind_cols(cities, as_tibble(mds1)) |>
        x = "", y = "")
 ```
 
+Compare the two reconstructed maps. The first is an exact copy of the original map (except that it may be rotated slightly) because the distances were computed from points on a plane. The second is distorted because distances on the surface of a sphere can't be reproduced exactly on a flat page. The same thing happens with most real data: a two dimensional plot is an approximation, and you should ask how good the approximation is.
+
 ## NMDS example
 
 [Morse code](https://en.wikipedia.org/wiki/Morse_code) is a way of sending text messages using just two symbols: dot and dash, which was designed to be transmitted by a person clicking a key to make sounds and the receiver listening to the sounds and translating the message as it arrives. 
@@ -168,6 +170,12 @@ as_tibble(NMDS$points, rownames = "code") |>
    geom_segment(data = arrows1, aes(x = 20*NMDS1, y = 20*NMDS2, xend = 0, yend = 0)) +
      theme_bw()
 ```
+
+## Exercises
+
+1. Remove most of the cities from the list, keeping only those in one country or continent, and repeat the MDS. Are the two reconstructed maps more similar to each other? Why?
+2. Which pairs of Morse code symbols are most likely to be confused? Find them on the ordination plot and in the original table.
+3. Compute a distance matrix for the four quantitative variables in the penguins data (scale them first), then use `cmdscale` to draw a plot. Compare the result to the PCA plot from the previous lesson.
 
 ## Packages used
 

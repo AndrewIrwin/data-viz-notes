@@ -69,6 +69,11 @@ STAT2430/
 It's helpful to create informative names for files. If two files are related, use similar names with a different suffix (world-map.R and world-map.png, for example). If some steps need to be performed in a particular order, a simple way is to use a number (01, 02, etc) as a prefix. I used this convention when writing these notes to help me keep the sections in order. For advanced projects, there are specialty tools for performing calculations in a particular order, but a simple numbering scheme works for many projects that outgrow simple sequencing of calculations in a single file.
 
 
+## Exercises
+
+1. Look at the files for one of your courses. Could someone else find your most recent assignment? Reorganize the folder using the suggestions in this lesson.
+2. Which of these is the best name for a file, and why? `final version 2 (new).Rmd`, `Assignment3.Rmd`, `2026-02-assignment-3.Rmd`
+
 ## Resources
 
 * Healy. Appendix. [Managing projects and files](https://socviz.co/appendix.html#managing-projects-and-files)

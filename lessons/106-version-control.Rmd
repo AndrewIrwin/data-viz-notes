@@ -260,6 +260,13 @@ If you don't want to keep this repository, you can get rid of it in two steps.
 -   Delete it from github. On the repository page on github.com, go to: Settings, then scroll to the bottom. From the "danger zone" choose "Delete this repository". Github really doesn't want you to do this by mistake, so it requires two confirmation steps. You must type the repository name to confirm and then enter your github password to confirm.
 
 
+## Exercises
+
+1. Explain the difference between saving a file, committing a change, and pushing to GitHub. What would you lose in each case if your computer stopped working right now?
+2. Make three small changes to a file in your repository, with a separate commit for each one. Write a commit message for each that would help you find the change a month from now.
+3. Click on the "History" button (the clock symbol) in the Git tab in Rstudio. Find the commits you made and look at the changes in each one.
+4. Push your commits to GitHub and find the same history on the website.
+
 ## Resources
 
 -   Rstudio [help](https://docs.posit.co/ide/user/ide/guide/tools/version-control.html) for git

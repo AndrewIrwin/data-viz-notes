@@ -318,6 +318,14 @@ s |> ggplot(aes(x= price, y = carat, color = cut)) + scale_x_log10() +
         legend.position.inside = c(0.15,0.75))
 ```
 
+## Exercises
+
+1. Make a histogram of `carat`. Try several values for `binwidth`, including 0.01. What do you see with narrow bins that is hidden with wide bins? Can you think of an explanation?
+2. Make a boxplot of `price` for each `cut`. Which cut has the highest median price? Is this what you expected?
+3. What is wrong with this code? `ggplot(diamonds, aes(x = carat, y = price, color = "blue")) + geom_point()`. Predict what it will do, then try it and fix it.
+4. Start with the scatter plot of `price` and `carat`. Use a log scale on both axes, add suitable labels, change the theme, and make the text larger.
+5. Choose one plot from this lesson and write a caption for it that explains its message to someone who has not seen the data before.
+
 ## Further reading
 
 * Healy Chapter 3 on [making plots](https://socviz.co/makeplot.html#makeplot)

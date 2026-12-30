@@ -149,6 +149,13 @@ Once you have done work to find data, you will also want to do some research to 
 
 If you want to distribute an analysis of data or redistribute the original data, please be sure to respect the terms of use of the data. Many people encourage the use of [FAIR](https://en.wikipedia.org/wiki/FAIR_data) data usage principles.
 
+## Exercises
+
+1. Choose one of the sources of data described above and find a dataset that interests you. Read it into R and make one plot.
+2. Write a short description of your dataset that answers the "5 Ws": who collected it, what was measured, and when, where, why, and how?
+3. Find the terms of use for your dataset. Are you allowed to share a copy? How should you give credit?
+4. Redraw the plot of causes of death using deaths per 100,000 people. (Hint: use a population for each country from `pop`.) How does the comparison between countries change?
+
 ## Further reading
 
 * [Importing data](https://r4ds.hadley.nz/data-import.html) from R4DS

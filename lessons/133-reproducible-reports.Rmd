@@ -180,6 +180,12 @@ DBI::dbDisconnect(con)
 
 What does using other tools have to do with making your work reproducible? Quarto is a flexible tool that lets you use more than just R, so if your workflow contains steps external to R, they can sometimes still be included in your report.
 
+## Exercises
+
+1. Trade a repository or project folder with a classmate. Can you render their document without any help? Make a list of anything that went wrong.
+2. Restart R and render one of your old assignments. Does it still work?
+3. Find a line of code you wrote that uses a file path. Rewrite it using `here`.
+
 ## Packages used
 
 In addition to `tidyverse` and `gapminder`, code in this lesson uses the packages

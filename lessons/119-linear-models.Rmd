@@ -68,6 +68,8 @@ extract_eq(linear_model2, use_coefs=TRUE, terms_per_line = 3,
 
 These results are the jumping off point for a lot more exploration.
 
+Be careful interpreting the intercept. For the first model it is about -2256, but no diamond has a mass of 0 carats and no diamond has a negative price! The intercept is needed to put the line in the right place for the data we have, and does not always have a useful interpretation.
+
 ## Smoothing on facets
 
 The `geom_smooth` function is especially powerful for facetted plots. The smooth is automatically computed and plotted for each facet separately. 
@@ -224,6 +226,12 @@ summary(m6)
 
 ### Computing and plotting residuals
 
+If a model describes the data well, a plot of residuals should look like random scatter around 0 with no obvious pattern. Look for three kinds of problems:
+
+* a curved pattern, which means the relationship is not a straight line,
+* a fan shape, which means the variability changes as the predicted value changes, and
+* a small number of points far from all the others, which may be errors or unusual observations.
+
 An important visualization for any model is to compare observations with the predictions of the model. This difference is called the residual. (The name comes from the idea that this is the variation left over, not described by the model.) The function `residuals` applied to the model object gives you access to these values and makes them easy to plot.
 
 You can make histograms of residuals:
@@ -247,7 +255,7 @@ residuals |> ggplot(aes(x = residual)) +
   geom_histogram(bins=20) + facet_grid(model ~ .)
 ```
 
-We can see that the distribution (histogram) of the residuals is fairly similar for all three models. There are definitely negative residuals larger in magnitude than any of the positive residuals. The modal residuals are bigger than zero. This suggests there are some points where the model "over predicts" (model prediction larger than observed data) and the most common result is an under prediction (model prediction is smaller than observed value.)
+We can see that the distribution (histogram) of the residuals is fairly similar for all three models. There are definitely negative residuals larger in magnitude than any of the positive residuals. The modal residuals are bigger than zero. This suggests there are some points where the model "over predicts" (model prediction larger than observed data) and the most common result is an under prediction (model prediction is smaller than observed value.) Remember that the response variable is the base 10 logarithm of GDP per capita, so a residual of -0.3 means the observed value is about half of the predicted value ($10^{-0.3} \approx 0.5$).
 
 
 More commonly you will want to compare the residuals to one of the independent variables, the dependent variable, or predicted values. This is easy to do by adding predictions and residuals to the original data.
@@ -287,6 +295,14 @@ bind_cols(new_data, predictions2) |>
 The first plot shows prediction intervals for the spline. The second plot shows approximate 95% confidence intervals (plus or minus 2 standard errors) for the LOESS smooth. The confidence intervals are a lot narrower than the prediction intervals. The confidence interval gives you a measure of the uncertainty in the mean value of log GDP per capita for each year, while the prediction interval gives you a measure of uncertainty in a prediction for a new observation of log GDP per capita. The prediction of a new observation should be much more uncertain than your knowledge of the mean from all the data.
 
 A few technical observations. `predict` does not generate a data frame; it makes a matrix (for `lm`) or a list (for `loess`), so we use `as_tibble` to convert the result to a tibble so that variable names work as expected. The `predict` functions for linear models, GAMs, LOESS, etc are all different functions and have some important differences. Here you can see that the spline can calculate prediction or confidence intervals and the output is the upper and lower limits of the interval. The LOESS predict function only calculates the standard error of the estimated value; this value must be scaled and added to the predicted value to generate an uncertainty estimate.
+
+## Exercises
+
+1. Fit a linear model to predict `body_mass_g` from `flipper_length_mm` using the penguins data. What are the units of the slope? Explain what it means in a sentence.
+2. Plot the residuals from your model against the fitted values. Do you see any patterns? Colour the points by species and look again.
+3. Plot the residuals against the fitted values for `linear_model1`. Which of the problems described in this lesson can you see?
+4. Fit the model `lm(log10(price) ~ log10(carat), data = diamonds)`. Compare its residuals to those from `linear_model1`. Which model is better?
+5. Explain the difference between a confidence interval and a prediction interval to someone who has not taken a statistics course.
 
 ## Packages used
 

@@ -95,6 +95,7 @@ We will return to the theme of story telling frequently in the course, particula
 
 ## Exercises
 
+* Pick one visualization from this lesson. Write one sentence describing its message, one sentence describing the data it shows, and one question it does not answer.
 * Compare the presentation of data in the carbon dioxide and sea ice volume graphs. Which is easiest for you to understand? Why?
   * Predict how CO$_2$ over time would look if plotted in the style of the sea ice volume graph. Do the reverse prediction too. Return to this task later in the course once you have some more data manipulation and plotting skills.
 * Which visualization from this lesson is most appealing? Most easily understood? Least appealing? Hardest to understand? Try to draw some conclusions about what you think "works" in a visualization.

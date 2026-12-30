@@ -96,6 +96,8 @@ This formatting of the numbers on the x-axis is a bit tricky to get right and to
 ## Exercises
 
 * Combine several features of the examples above into one example: colour, log scale on the x axis, better axis labels and titles, and of course changing the text size.
+* Write a sentence or two describing the message of your plot. What does the plot show about the relationship between GDP per capita and life expectancy? Does it show that one causes the other?
+* These data include 12 different years for each country. Why might that be a problem for interpreting the plot? (You will learn how to select just one year in the lesson on [summarizing data](#summarizing-data).)
 * Repeat these examples using variables of your choice from the `penguins` data from the package `palmerpenguins`. (Be sure to use `library(palmerpenguins)` first. Recent versions of R have a dataset also called `penguins` with different column names, so if you see an error like "object 'bill_length_mm' not found", you probably forgot the `library` step.)
 
 ## Further reading

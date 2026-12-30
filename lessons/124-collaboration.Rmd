@@ -102,6 +102,12 @@ There are several important differences. These are the most important for this c
 
 Synchronized editing tools like Google Docs help you manage multiple people working on a single document. But they are not designed to work with computer code or R and Rstudio.
 
+## Exercises
+
+1. With a partner, practice making a conflict on purpose. Both of you should edit the same line of a file in a shared repository, commit, and try to push. Work together to resolve the conflict.
+2. Look at the history of the shared repository. Can you tell who made each change and why? What makes a commit message helpful?
+3. Make a plan with your team: who will edit which files, how often will you push your work, and how will you let each other know?
+
 ## Further reading
 
 The exercises in the first link below are very helpful, although they are written using the git command line tutorial instead of the buttons in Rstudio.

@@ -465,6 +465,12 @@ unlink("static/L160/test.csv.gz")
 unlink("static/L160/test.sqlite")
 ```
 
+## Exercises
+
+1. Use the nycflights13 tables to find the full names of the airlines (not just the two letter codes) with the most flights to Minneapolis.
+2. What does `left_join` do differently from `inner_join`? Try both with `flights` and `airplanes`, and count the number of rows in each result.
+3. Describe the tables, and the variables that connect them, that you would need to store information about your favourite sport, music, or hobby.
+
 ## Packages used
 
 In addition to the `tidyverse` and `palmerpenguins`, in this lesson I have used 

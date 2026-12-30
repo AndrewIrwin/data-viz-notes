@@ -115,9 +115,26 @@ p1 + facet_wrap(~country) +
 
 This is not an ideal facetted plot -- there are too many facets (countries) and the text labels don't fit well in the space available. You might draw a plot like this for yourself to explore the data and plan an analysis or other plot.
 
+## Which smooth should I use?
+
+There is no single right answer, but these guidelines may help.
+
+* Use a straight line if the relationship looks linear, or if you want to describe the trend with a single number (the slope).
+* Use LOESS or a GAM if you want to show a pattern without choosing its shape in advance. LOESS works well for small datasets; a GAM is better for large ones.
+* Use quantile regression if you care about the whole distribution and not just the middle.
+* Always show the data along with the smooth, so your reader can judge if the smooth is a fair description.
+
+Be careful about the uncertainty bands on the plots in this lesson. The methods assume that all observations are independent of each other, but here each country appears 12 times. As a result, the true uncertainty is larger than the bands suggest. This is fine for exploring data, but not for formal statistical inference.
+
 ## Summary
 
 You've learned how to add linear regressions (`lm`), and smooths (`gam`, `loess`) to plots.
+
+## Exercises
+
+1. Add a linear model to a scatter plot of `bill_length_mm` against `bill_depth_mm` using all the penguins. Then map `species` to colour. What happens to the slope? Why? (This is an example of [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox).)
+2. Change the amount of smoothing for LOESS using the `span` option of `geom_smooth`. Try 0.2 and 1.5. Which one is a better description of the data?
+3. Repeat the first plots in this lesson for a different continent. Is a straight line a good description of the data?
 
 ## Packages used
 

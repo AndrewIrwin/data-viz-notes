@@ -156,6 +156,12 @@ p1 + geom_richtext(mapping = aes(x = x, y = y, label = label,
                    color = "black")
 ```
 
+## Exercises
+
+1. Create your own theme by starting with `theme_bw` and changing at least three elements. Store it in a variable, then use it with two different plots.
+2. Use `theme_set` to make your theme the default for all plots in a document.
+3. Start with one of the plots in this lesson and remove as many elements as you can without making the plot harder to understand.
+
 ## Packages used
 
 In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I've used functions from 

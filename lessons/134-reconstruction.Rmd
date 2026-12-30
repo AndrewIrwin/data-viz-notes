@@ -193,6 +193,8 @@ source("helper.R")
 writePackages()
 ```
 
-## Exercise
+## Exercises
 
-Reconstruct the WeatherSpark visualization for a location in Canada using Environment Canada weather data.
+1. Compare the final plot to the book cover. List the differences that remain. Which ones matter for the message?
+2. What would you change to improve the original visualization?
+3. Reconstruct the WeatherSpark visualization for a location in Canada using Environment Canada weather data.

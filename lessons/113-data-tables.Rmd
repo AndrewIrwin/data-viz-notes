@@ -157,6 +157,12 @@ t1 |> adorn_totals(where = "col") |>
   kable_styling(full_width = FALSE)
 ```
 
+## Exercises
+
+1. Make a table showing the mean bill length and bill depth for each species of penguin. Use good column names with units, one decimal place, and a caption.
+2. Make a table that counts penguins by species and island, with totals for both rows and columns.
+3. When is a table a better choice than a plot? Find an example of each in a news story or a scientific article.
+
 ## Further reading
 
 * Using [kable](https://bookdown.org/yihui/rmarkdown-cookbook/kable.html) to format tables

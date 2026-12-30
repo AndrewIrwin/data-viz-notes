@@ -129,6 +129,12 @@ mymap_halifax <- get_stadiamap(bbox = c(left = -63.6-0.1, bottom = 44.60,
 ggmap(mymap_halifax)  
 ```
 
+## Exercises
+
+1. Make a `leaflet` map with markers for five places that are important to you. Add a label for each one.
+2. Try a different basemap by using `addProviderTiles` in place of `addTiles`.
+3. Describe a message that would be best shown with an interactive map, and one that would be best shown with a static map.
+
 ## Packages used
 
 In addition to `tidyverse`, I've used the following packages

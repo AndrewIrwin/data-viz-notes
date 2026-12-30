@@ -213,6 +213,8 @@ When I did this calculation the first time, I forgot the first `arrange`. Why is
 
 The top 4 price per carat categories are all the best colour (D) and clarity (IF), but cut seems to be less important in determining this ratio. One of the top 10 categories has a lot of diamonds in it (763), while the other groups have very few diamonds relative to the size of the whole dataset (more than 50,000).
 
+A caution about comparing groups: an average for a group reflects everything that differs between the groups. For example, compute the mean price for each level of `cut`. The average price of Ideal cut diamonds (the best cut) is *lower* than the average for Fair cut diamonds (the worst cut)! This does not mean a better cut makes a diamond cheaper. Compute the mean of `carat` for each cut too, and you will see the reason: the Fair diamonds in this dataset tend to be larger.
+
 ## What does this have to do with data visualization?
 
 These tools are very useful for exploring data; they help you understand the structure of your data. This will help you make better visualizations. In particular, the humble `n` function which counts rows should be used frequently when you summarize with mean or median to let you know if you have very few observations or too many for a good plot.
@@ -222,6 +224,14 @@ Summarizing data, for example by computing means and standard errors can be done
 Tables can be a useful way to visualize data and grouped summaries are often the easiest way to make a table to describe your data. We will look at formatting tables to make them look good a few lessons from now.
 
 
+
+## Exercises
+
+1. How many diamonds have a price more than $10,000? What proportion of all the diamonds is this?
+2. Compute the mean and median price and the number of diamonds for each colour. Which is larger, the mean or the median? Why?
+3. One carat is 0.2 g. Use `mutate` to create a variable with the mass in grams, then find the mean mass for each level of `clarity`. Arrange the results from largest to smallest.
+4. Compute `box_ratio` for all the diamonds and find its minimum, median, and maximum. Some values are not possible. Look at the rows with the most extreme values and explain what went wrong. (Hint: look for dimensions equal to 0.)
+5. Using the `gapminder` data, find the country with the largest life expectancy on each continent in 2007.
 
 ## Further reading
 

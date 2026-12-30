@@ -154,6 +154,12 @@ A spreadsheet package (Excel, Numbers, LibreOffice Calc) is often used to enter 
 * stand alone csv editors, such as [TableTool](https://github.com/jakob/TableTool) for Macintosh, or [CSVed or many others](https://thegeekpage.com/best-free-csv-editor-for-windows-10/) for Windows, and
 * [DataEditR](https://github.com/DillonHammill/DataEditR) package for R
 
+## Exercises
+
+1. Make a small data file with a spreadsheet program, with at least 5 rows and 3 columns including a date. Save it as a csv file and read it into R. Are the types of the columns what you expected?
+2. Add some problems to your file: an extra line at the top, a "-" for a missing value, and a word in a column of numbers. Read the file again. What changed? Fix the problems using options for `read_csv` such as `skip` and `na`, without editing the file.
+3. What happens if you use `read_csv` to read the file `test-data2.csv`? Why?
+
 ## Packages used
 
 * `readr` which is part of `tidyverse`
