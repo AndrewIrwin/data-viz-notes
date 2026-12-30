@@ -1,23 +1,24 @@
-# Reconstructing a visualization
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(ggrepel)
-library(gapminder)
-library(rnaturalearth)
-library(rnaturalearthdata)
-library(tidyverse, quietly = TRUE)
-```
+# Reconstructing a visualization {#reconstruction}
 
 ## Goal
 
-In this lesson we will find a visualization and try to reconstruct it using R.
+In this lesson we will find a visualization and try to reconstruct it using R. This is excellent practice. You need to identify the data, aesthetic mappings, geometries, scales, and theme used by someone else, and figure out how to make each one. Work one step at a time, comparing your version to the original after each step.
 
 A reasonable challenge is to redraw a version of the [textbook](https://www.google.ca/books/edition/Stats/muxnswEACAAJ) cover for STAT 1060 [@DeVeaux] using the `gapminder` data.
 
 ![Cover of the textbook Stats: Data and Models](static/cover-stats-data-models.JPG){#fig-book-cover}
 
 ## Starting out
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse)
+library(ggrepel)
+library(gapminder)
+library(rnaturalearth)
+library(rnaturalearthdata)
+```
 
 The last year with data in `gapminder` is 2007, so let's take those data and make a scatterplot.
 

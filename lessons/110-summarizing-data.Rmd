@@ -1,6 +1,17 @@
 # Summarizing data {#summarizing-data}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* create new variables with `mutate`,
+* choose rows with `filter` and columns with `select`,
+* compute summaries for groups of observations with `group_by` and `summarize`, and
+* combine these steps with the pipe to answer a question about a dataset.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 ```
 
@@ -12,6 +23,17 @@ The tidyverse packages provide powerful tools for transforming and summarizing d
 * `summarise` for reducing a table to a single row or a single row for each value of a grouped variable.
 
 These tools mirror the methods used by database software for querying and summarizing data, such as the widely used SQL data query language. The correspondence is close enough that the tools can be used directly on databases by translating the tidyverse code into SQL with the `dbplyr` package. In databases, there are often links between two or more tables and information can be combined using "joins"; R has all the standard joins for [combining data from two or more tables](https://r4ds.hadley.nz/joins.html) into one.
+
+Here is a summary to refer back to.
+
+| Function | What it does | Rows | Columns |
+|:---------|:-------------|:-----|:--------|
+| `mutate` | compute new variables | same | adds or changes |
+| `filter` | keep rows that satisfy a condition | fewer | same |
+| `select` | keep some variables | same | fewer |
+| `arrange` | sort rows | same, reordered | same |
+| `group_by` | mark groups for later calculations | same | same |
+| `summarize` | compute summaries of each group | one per group | groups plus summaries |
 
 There are many other data manipulation and reduction tools to be learned, but these four functions are the foundation for a huge number of calculations to help you understand, simplify, summarize and communicate information about a dataset.
 

@@ -1,20 +1,33 @@
 # Making maps {#mapping-1}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* draw a map from a set of region boundaries,
+* colour regions according to a variable,
+* explain what a map projection is and change the projection of a map, and
+* add points to a map.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(sf) # for st_read, st_as_sf
-# library(ggmap)
-# library(mapproj)
 library(patchwork)
-# library(geojsonio)
-# library(leaflet)
-# library(maps)
 library(rnaturalearth)
 ```
 
 There are many ways to make maps with R. The two general types are: **vector maps** where regions are represented by a set of points and lines around region boundaries and **tile maps** where a pre-drawn map is downloaded from a cloud service such as Google maps. In both cases, points, lines, and colour tiles can be added to display data on the map. Vector maps are drawn from a series of points and so can be drawn using many different projections, giving you the freedom to choose the projection most suitable for your map. Tile maps are images and can't be reprojected, but can have a lot of information on them in the form of colours for terrain, labels, and points of interest. Tile maps can be used in a pan-and-zoom mode like many familiar online mapping tools.
 
 In this lesson we will look at drawing vector maps.
+
+A few words you will need:
+
+* **Longitude** is the position east (positive) or west (negative) of Greenwich, UK. **Latitude** is the position north (positive) or south (negative) of the equator. Longitude goes on the x axis and latitude goes on the y axis. It's easy to mix them up!
+* A **projection** is a method for drawing the curved surface of the Earth on a flat page.
+* A **coordinate reference system** (CRS) is a precise description of what the numbers for x and y mean, including the projection. Many of these have an **EPSG** code number. For example, 4326 is ordinary longitude and latitude.
+* **Simple features** (`sf`) are a standard way to store points, lines, and regions in a data table, with one row for each feature.
 
 ## Vector map
 

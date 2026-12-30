@@ -1,8 +1,19 @@
 # Linear models {#linear-models}
 
-```{r include=FALSE}
-library(broom)
+## Goals
+
+By the end of this lesson you should be able to
+
+* fit a linear model with `lm` using a formula,
+* extract coefficients, fitted values, and residuals from a model as a data frame,
+* plot residuals to look for problems with a model, and
+* add confidence or prediction intervals to a plot.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
+library(broom)
 library(quantreg)
 library(kableExtra)
 library(gapminder)
@@ -20,6 +31,8 @@ Once your data frame is created, write the linear model as a "formula" object, m
 
 We have seen that the price of a diamond increases a bit faster than linearly as the mass of the diamond increases, so we will try both a linear model and a quadratic model for data in the `diamonds` dataframe.
 
+The formula `price ~ carat` means "price depends on carat". You don't need to write the intercept or slope; R will estimate those for you. The function `poly(carat, 2)` adds a quadratic (squared) term. In the third model I convert `clarity` and `color` from ordered to unordered factors. This makes the coefficients easier to interpret, because each one is a comparison with the first level of the factor.
+
 ```{r}
 linear_model1 <- lm(price ~ carat, data = diamonds)
 summary(linear_model1)
@@ -31,6 +44,8 @@ linear_model2 <- lm(price ~ carat + clarity + color,
                                                color = factor(color, ordered=FALSE)))
 summary(linear_model2)
 ```
+
+There is a lot of output here! Start with the "Estimate" column. For the first model, the slope for `carat` is about 7756. This means the model predicts that the price increases by about $7756 for each additional carat.
 
 You can write the formulas for the regression lines using the `equatiomatic` package. Install it with `install.packages("equatiomatic")`. To get the equations formatted properly, you need to add `results='asis'` to the `{r}` line in your R markdown document. The equations display correctly in the knitted document, but are shown as LaTeX code in the Rstudio preview. At present this does not work correctly for functions with mathematical transformations like `log`, `exp`, `poly(x, 2)`, so I'll only show the linear models here.
 

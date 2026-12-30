@@ -1,6 +1,16 @@
 # Facetted graphs {#facets}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* decide when splitting a plot into facets makes it easier to read,
+* make facets using one variable (`facet_wrap`) or two variables (`facet_grid`), and
+* combine unrelated plots into a single figure using `patchwork`.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(gapminder)
 ```
@@ -21,6 +31,9 @@ As a consequence of years of relentless advertising, you may be aware of four wi
 p1 <- diamonds |> ggplot(aes(x=carat, y=price, color=cut)) + geom_point(size=0.4)
 p1
 ```
+
+We can't see much detail because so many points are drawn on top of each other. Dividing the data into facets will help.
+
 ## Facets indexed by one variable
 
 If you want to display many levels of a categorical variable across many facets, the `facet_wrap` function is available. We'll do this here for just one colour using `filter` to select it. The `facet_wrap` function requires you to give a "formula" for how the facets are constructed. Here we write `~ clarity` meaning that the levels of the categorical variable `clarity` are used to define the facets. One facet is drawn for each value of the variable and only points with that value of clarity are shown on the corresponding facet.

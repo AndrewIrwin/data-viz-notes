@@ -1,15 +1,34 @@
 # K-means clustering {#k-means}
 
-```{r include=FALSE}
-library(palmerpenguins)
+## Goals
+
+By the end of this lesson you should be able to
+
+* divide observations into groups using k-means clustering,
+* explain why variables are usually scaled before clustering,
+* compare clusters to a known categorical variable, and
+* choose a reasonable number of clusters.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
+library(palmerpenguins)
 library(broom)
 library(kableExtra)
 ```
 
-
 PCA and MDS are both ways of exploring "structure" in data with many variables. These methods both arrange observations across a plane as an approximation of the underlying structure in the data. K-means is another method for illustrating structure, but the goal is quite different: each point is assigned to one of $k$ different clusters, according to their proximity to each other. You, as the analyst, must specify the number of clusters in advance. Sometimes there is an obviously correct number of clusters, other times you construct many different clusterings and select the one which best represents the data. Clustering can be combined with PCA and MDS and used as labels on those ordination visualizations. There are many methods of clustering; we will only look at one in this course.
 
+
+Here is how the method works, once you have picked the number of clusters, $k$:
+
+1. Start with $k$ randomly chosen points as the centres of the clusters.
+2. Assign each observation to the nearest centre.
+3. Move each centre to the mean of the observations assigned to it.
+4. Repeat steps 2 and 3 until nothing changes.
+
+Because the starting point is random, you may get different results each time. The option `nstart = 25` tells R to try 25 different starting points and keep the best result. The function `set.seed` makes sure you get the same random numbers, and the same results, each time you run your code.
 
 ## Make clusters from points
 

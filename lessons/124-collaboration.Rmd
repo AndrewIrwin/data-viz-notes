@@ -1,5 +1,13 @@
 # Collaborating with GitHub {#collaboration}
 
+## Goals
+
+By the end of this lesson you should be able to
+
+* share work with a teammate by pushing to and pulling from GitHub,
+* resolve a conflict when you and a teammate edit the same line of a file, and
+* look at the history of changes to a project.
+
 In this lesson I'll describe the basics of collaborating on a project with GitHub. This will be a very simple collaboration model; other more complex workflows are possible. (In particular, we won't be doing forks, branches, or pull requests. I encourage you to learn about those, but you don't need to for the simple collaboration we will be doing.) I'll assume you are able to work by yourself on a git repository hosted on GitHub using RStudio as we have for the assignments in the course.
 
 ## The basics
@@ -46,6 +54,18 @@ knitr::include_graphics("static/collaboration-06-message.png")
 You need to edit the file to fix the problems. Git doesn't supervise you here, so there are no outside rules. Just read both versions, decide what you want, and delete anything you don't want. Then stage, commit, and push your changes.
 
 Note, the "conflict" resolution doesn't help you and your partner if you actually disagree about something! That is not a problem that can be solved by software. Git simply helps you manage editing the same file and know if your proposed changes disagree.
+
+The conflicting lines are marked with three rows of symbols. For example:
+
+```
+<<<<<<< HEAD
+The version of the line on your computer
+=======
+The version of the line from GitHub
+>>>>>>> 1a2b3c4d
+```
+
+When you are done editing, make sure you have deleted all three marker lines (the ones starting with `<<<<<<<`, `=======` and `>>>>>>>`).
 
 ## Reviewing diffs
 

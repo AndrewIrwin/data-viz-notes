@@ -14,7 +14,7 @@ You can sort the following table by object (function or dataset), lesson, or pac
 
 This table will be updated and expanded throughout the term.
 
-I strongly encourage you to make your own notes about functions you learn to use. 
+I strongly encourage you to make your own notes about functions you learn to use. For each one, write down what it does in your own words, along with a small example that you have tried yourself.
 
 ```{r echo=FALSE}
 #| column: page

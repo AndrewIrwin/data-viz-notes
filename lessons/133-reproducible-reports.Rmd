@@ -1,16 +1,25 @@
 # Reproducible reports {#reproduce}
 
-We've seen throughout the course how to combine computer code, data, tabular and graphical results, and natural language writing to explain and communicate our work. Quarto (or R markdown) documents are a great tool for writing reports and ensuring they are reproducible. In this lesson we will examine a few more features of quarto and markdown to help customize your reports, make them easier to revise, and make them more effective data analysis communication tools.
+## Goals
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+By the end of this lesson you should be able to
+
+* explain what makes an analysis reproducible,
+* write file paths that work on another computer,
+* control how code and results appear in a report using chunk options, and
+* record the packages you used.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(report)  # from easystats; development version: remotes::install_github("easystats/report")
 library(here)
 library(gapminder)
 library(styler)
-# needs reticulate for python 
 ```
+
+We've seen throughout the course how to combine computer code, data, tabular and graphical results, and natural language writing to explain and communicate our work. Quarto (or R markdown) documents are a great tool for writing reports and ensuring they are reproducible. In this lesson we will examine a few more features of quarto and markdown to help customize your reports, make them easier to revise, and make them more effective data analysis communication tools.
 
 ## What is reproducibility and why should I care?
 

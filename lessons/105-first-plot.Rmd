@@ -17,7 +17,7 @@ You can read these notes as a static document in a web browser, but it's better 
 
 ## Required elements for a plot
 
-You need three elements to make a plot using ggplot:
+You need three elements to make a plot using `ggplot`:
 
 * data, in the form of tidy data (a data frame or tibble in the language of R)
 * a mapping from variables in the data to features on the graph (e.g., position on the x- or y-axis, colour, shape, size)
@@ -31,6 +31,8 @@ The function to create a plot is `ggplot`. You must specify the data (`gapminder
 
 We'll have a lot more to say about how data are organized in tables later, but for now you can look at the data by typing `View(gapminder)` in the Rstudio Console.
 
+Before you run this code for the first time, you need to install the packages with `install.packages(c("gapminder", "ggplot2"))`. You only need to install a package once, but you need to use `library` every time you start R.
+
 ```{r}
 library(gapminder)
 library(ggplot2)
@@ -38,6 +40,14 @@ ggplot(data = gapminder,
        mapping = aes(y=lifeExp, x=gdpPercap)) +
   geom_point()
 ```
+
+Each dot is one country in one year. Here is how to read the code, one piece at a time:
+
+* `library(gapminder)` and `library(ggplot2)` make the data and the plotting functions available.
+* `data = gapminder` says which data to use.
+* `aes(y=lifeExp, x=gdpPercap)` says which variable goes on each axis. The names must match the column names exactly, including upper and lower case letters.
+* `+` adds another piece to the plot. The `+` must go at the end of a line, not the start of the next line.
+* `geom_point()` draws a point for each row of the data.
 
 ## Improving your plot
 
@@ -72,6 +82,8 @@ Let's make a simple use of colour. There are many countries, so that's not a goo
 p + geom_point(aes(color=continent))
 ```
 
+Notice that the variable name `continent` appears inside `aes`. If you want all the points to be the same colour, put the colour name in quotation marks outside `aes`, as in `geom_point(color = "blue")`.
+
 Gross domestic product varies widely across countries. The uneven spread over the x-axis makes the visualization hard to read. It's got a couple of other features, notably the fact that it is always bigger than 0 and that we tend to be interested in multiplicative comparisons, that mean a log-transformation makes a better plot. (This is debatable if you are not used to reading or noticing log scales. Log scales are very useful and well worth the trouble to learn about, so put that on your "to do list" if you haven't learned how to read them yet.) ggplot makes changing the scale fairly easily, at least for a few special cases. The code in brackets after `scale_x_log10` is optional and makes the labels look a bit prettier. (Notice we're using a function from a new package here.)
 
 ```{r message=FALSE}
@@ -84,7 +96,7 @@ This formatting of the numbers on the x-axis is a bit tricky to get right and to
 ## Exercises
 
 * Combine several features of the examples above into one example: colour, log scale on the x axis, better axis labels and titles, and of course changing the text size.
-* Repeat these examples using variables of your choice from the `penguins` data from the package `palmerpenguins`
+* Repeat these examples using variables of your choice from the `penguins` data from the package `palmerpenguins`. (Be sure to use `library(palmerpenguins)` first. Recent versions of R have a dataset also called `penguins` with different column names, so if you see an error like "object 'bill_length_mm' not found", you probably forgot the `library` step.)
 
 ## Further reading
 

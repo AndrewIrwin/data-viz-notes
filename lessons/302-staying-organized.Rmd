@@ -5,6 +5,14 @@ citation-location: margin
 
 # Staying organized {#organization .unnumbered}
 
+## Goals
+
+By the end of this lesson you should be able to
+
+* choose sensible names for files and folders,
+* organize your work into projects, and
+* keep original data separate from files you create.
+
 ## What is a file? What is a folder?
 
 When you use an application on a desktop computer you are usually invited to give your work a name and save it to a file in a particular place (a folder) on your computer storage so that it can be accessed later. A big exception occurs when you use a web browser; in this case you rarely permanently store your work on your computer, usually your work is stored "in the cloud". By contrast, on a phone or tablet data you create is usually associated with the app you are using and it can be hard to work with the data except through the app.
@@ -40,6 +48,21 @@ A project encourages you to keep all your files together in the same place. Rstu
 ## Files and Folders
 
 You can put all your files in this project in this one folder, but if you have different kinds of files -- R markdown documents, data files, figures, and presentations, it can help you stay organized to create a sub-folder for each type of file. I find it particularly useful to do this for two kinds of files. Any file I get from somewhere else, typically a data file from a collaborator or the internet, goes in its own folder ("sources") and I never modify these files. That way I can clean up copies of a file and always know what the original file looked like. This is not really necessary if you use version control, but the original data file is the most likely file I'll want to use again and I think the duplication is worth the effort. Second, any files that are created by my R code go in their own folder ("output"): figures, data tables, or the results of time-consuming calculations, for example, because I know they can always be deleted and recreated later on. Putting them in their own folder reminds me I don't need to use version control on them; my code created them and there is no need to keep the results.
+
+Here is an example of how a project folder could be organized:
+
+```
+STAT2430/
+  Assignments/
+    Assignments.Rproj
+    assignment-1.qmd
+    assignment-2.qmd
+  Term-project/
+    Term-project.Rproj
+    report.qmd
+    sources/        (original data, never modified)
+    output/         (files made by your code)
+```
 
 ## Naming conventions
 

@@ -1,8 +1,18 @@
 # Reading data {#reading-data}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* read data from text files (csv, tsv) and Excel spreadsheets,
+* check that the data were read correctly, and
+* recognize and fix common problems: missing or extra header rows, badly formatted values, dates, and missing data.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse) # includes readr
 library(readxl)
-library(readr)
 library(skimr)
 library(naniar)
 ```
@@ -54,6 +64,8 @@ Our example is so small we can just look at the whole table, but we'll practice 
 ```{r}
 skim(example1a)
 ```
+
+Check this output against what you expect: 3 rows and 5 columns, one column each of numbers, dates, and logical values, two columns of text (character), and one missing value for `Species`.
 
 ## Problems that arise
 

@@ -8,11 +8,24 @@ In this lesson I will demonstrate how to use R and ggplot2 to make visualization
 
 By the end of this lesson you should understand how to make many different plots using ggplot. The mental model developed in the previous lesson will connect directly to the R commands in this lesson.
 
-Hadley Wickham, who originally developed `ggplot2` is from New Zealand. One consequence is that he allows for "British" and "American" spellings of some words. So you can use `color` or `colour` to make an aesthetic mapping between data and colour on a plot. In a future lesson when we summarize data you'll see we can write `summarize` or `summarise`. If I switch back and forth, don't get confused. Both are OK.
+Hadley Wickham, who originally developed `ggplot2` is from New Zealand. One consequence is that he allows for "British" and "American" spellings of some words. So you can use `color` or `colour` to make an aesthetic mapping between data and colour on a plot. In the next lesson when we summarize data you'll see we can write `summarize` or `summarise`. If I switch back and forth, don't get confused. Both are OK.
 
 ```{r}
 library(tidyverse, quietly = TRUE)
 ```
+
+Here is a template for most of the plots in this lesson. Replace the words in capital letters with your own choices.
+
+```r
+DATA |> 
+  ggplot(aes(x = VARIABLE, y = VARIABLE, color = VARIABLE)) + 
+  geom_SOMETHING() +
+  scale_SOMETHING() +
+  labs(x = "TEXT", y = "TEXT") +
+  theme_SOMETHING()
+```
+
+The symbol `|>` is called the pipe. It takes what is on the left and gives it to the function on the right, so `diamonds |> ggplot(aes(x = price))` means the same thing as `ggplot(diamonds, aes(x = price))`. Use the pipe (`|>`) to pass data from one function to the next, and `+` to add layers to a plot. Mixing them up is a very common mistake!
 
 ## Data
 
@@ -74,7 +87,7 @@ The peak for Ideal cuts seems to be at a lower price than the peak for Premium o
 
 ## Box plots
 
-Box plots are useful for showing distributions too. You can draw a box plot with one quantitative variable, or with a quantitative variable and a categorical variable. You can use either x or y for the quantitative variable. A plot with too many colours is hard to read, but we can interpret lots of side-by-side boxplots. For variety, I'll switch to clarity for the categorical variable. You should make these plots with cut as the categorical variable to compare with the histograms above.
+Box plots are useful for showing distributions too. The line in the middle of the box is the median, the box contains the middle half of the data, and the lines ("whiskers") extend to the most extreme observations that are not considered outliers. Outliers are drawn as points. You can draw a box plot with one quantitative variable, or with a quantitative variable and a categorical variable. You can use either x or y for the quantitative variable. A plot with too many colours is hard to read, but we can interpret lots of side-by-side boxplots. For variety, I'll switch to clarity for the categorical variable. You should make these plots with cut as the categorical variable to compare with the histograms above.
 
 ```{r}
 diamonds |> 

@@ -1,11 +1,20 @@
 # Alternatives to maps {#mapping-3}
 
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain why a map can be a misleading way to show geographic data,
+* make a heatmap that shows a variable across regions and a second category, and
+* choose an alternative to a map that suits your message.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(cansim)
-library(tidyheatmaps) 
+library(tidyheatmaps)
 ```
 
 Sometimes geospatial data doesn't need to be shown on a map. If there are a small number of categories -- for example the provinces of Canada -- a regular boxplot or dotplot (scatterplot with a categorical axis) can work just fine. We are very used to seeing [coloured maps of the United States](https://www.esri.com/en-us/maps-we-love/gallery/popular-vote), but these distort data in ways that people [rarely recognize](https://xkcd.com/2399/). For example, we often care about the number of people affected by a factor and maps serve to [confuse area and population](https://xkcd.com/1138/). There are [tricks](https://www.businessinsider.com/2016-election-results-maps-population-adjusted-cartogram-2016-11) (and [more tricks](https://stats.stackexchange.com/questions/136007/data-visualization-alternatives-to-choropleth-maps-for-spatial-data-and-statist)) like shading and adjusting regions to the population size, but perceptual problems persist. We rarely see maps like this for Canada because the way population and political power is distributed is very different in Canada compared to the USA.
@@ -13,6 +22,8 @@ Sometimes geospatial data doesn't need to be shown on a map. If there are a smal
 In this lesson we will look at ways to show data with spatial dimensions in ways that don't involve a map, but still reflect the geographic nature of the data. These methods show a quantitative variable with colour and shading while arranging space (and sometimes time) along the two spatial dimensions of the plot. As a result they suffer many of the perceptual issues with decoding colour and shading into quantitative comparisons. They are most useful for broad overviews of data and conveying general impressions, but you must always be careful that your presentation doesn't mislead you or your reader.
 
 ## Heatmaps
+
+A heatmap is a grid of coloured tiles. Two categorical variables determine the row and column of each tile and a quantitative variable determines its colour.
 
 Suppose we want to show a combination of spatial and temporal data. The geographic data is important, but the location on a map is not the most important feature. As an example, consider these data from Statistics Canada on cases of COVID-19 in 5 regions of Canada. In the code below I select the number of cases attributed to community exposure, broken down into age classes and geographic regions. The number of cases is presented as a shade of blue using `geom_tile`.
 

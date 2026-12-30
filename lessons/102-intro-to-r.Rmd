@@ -6,7 +6,18 @@ In this lesson I will explain what computer tools we will use in the course, how
 
 ## Introduction
 
-We will use R and Rstudio in this course. R is widely used to analyze data and comes with many add-on packages for statistical analysis, data visualization, and specialized tools for many disciplines and applications. We will just scratch the surface of what R can do, but by the end of the course you should feel comfortable learning to use R for data visualization and you will have the skills to learn how to use R for many other tasks. Rstudio is a graphical user interface for R with many convenient features including tools to support report writing, getting help, and project management. For data visualization we will use [ggplot2](https://en.wikipedia.org/wiki/Ggplot2), for data analysis we will use the [tidyverse](https://www.tidyverse.org/) style of programming, for report writing we will use [R markdown](https://rmarkdown.rstudio.com/), and for project management we will use R projects and [git](https://git-scm.com/) version control. All of these computer terms will mean much more to you later on in the course!
+We will use R and Rstudio in this course. R is widely used to analyze data and comes with many add-on packages for statistical analysis, data visualization, and specialized tools for many disciplines and applications. We will just scratch the surface of what R can do, but by the end of the course you should feel comfortable learning to use R for data visualization and you will have the skills to learn how to use R for many other tasks. Rstudio is a graphical user interface for R with many convenient features including tools to support report writing, getting help, and project management. For data visualization we will use [ggplot2](https://en.wikipedia.org/wiki/Ggplot2), for data analysis we will use the [tidyverse](https://www.tidyverse.org/) style of programming, for report writing we will use [R markdown](https://rmarkdown.rstudio.com/), and for project management we will use R projects and [git](https://git-scm.com/) version control. All of these computer terms will mean much more to you later on in the course! For now, here is a short summary.
+
+| Tool | What it is for |
+|:-----|:---------------|
+| R | the programming language that does the calculations and draws the plots |
+| Rstudio | the application you use to write and run R code |
+| ggplot2 | an R package for making plots |
+| tidyverse | a collection of R packages for working with data (including ggplot2) |
+| R markdown, Quarto | documents that combine writing, code, and results |
+| git | keeps track of versions of your files on your computer |
+| GitHub | a website for storing and sharing git repositories |
+
 
 ## R
 

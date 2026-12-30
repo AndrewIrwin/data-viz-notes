@@ -1,9 +1,18 @@
 # Principal component analysis {#pca}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain what a principal component is,
+* perform a principal component analysis (PCA) in R and find the proportion of variance explained by each component, and
+* draw and interpret a biplot.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(broom)
-# library(gapminder)
 library(ggfortify) # for autoplot
 library(palmerpenguins)
 library(GGally)  # for ggpairs
@@ -26,6 +35,8 @@ The eigenvalues and their corresponding eigenvectors are sorted from largest to 
 The proportion of the variance explained by each principal component is proportional to the eigenvalues.
 The rotation matrix is the orthogonal matrix whose columns are the corresponding eigenvectors. 
 This is explained in our applied linear algebra course (Math 2040) in section 11.12 of [Peter Selinger's](https://www.mathstat.dal.ca/~selinger/linear-algebra/) textbook. 
+
+Here is a way to picture this without any algebra. Imagine a cloud of points in the shape of a long, flattened loaf of bread. You want to take a photograph that shows as much of the shape as possible. The first principal component is the direction along the length of the loaf, the second is across its width, and the third is its (small) thickness. A photograph from above shows the first two components and loses only the thickness.
 
 ## Example 
 
@@ -128,6 +139,13 @@ pca1 |>
   ggplot(aes(x=.fittedPC1, y= .fittedPC2)) +   # divide by lam[1] and lam[2] to get the scaled version
   geom_point()
 ```
+
+### How to read a biplot
+
+* Each point is one observation. Points that are close together have similar values of the original variables.
+* Each arrow is one of the original variables. Observations located in the direction of the arrow tend to have larger than average values of that variable.
+* Arrows that point in similar directions are variables that are positively correlated. Arrows in opposite directions are negatively correlated. Arrows at right angles are close to uncorrelated.
+* The percentages on the axes tell you how much of the variation in the data is shown. If the two percentages add up to a small number, be cautious, since a lot of information is not visible.
 
 ## Second example: penguins
 

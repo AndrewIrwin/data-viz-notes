@@ -4,8 +4,17 @@ always_allow_html: true
 
 # Mapping II {#mapping-2}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* make an interactive map with `leaflet` and add markers to it,
+* make a static map with a detailed background using `ggmap`, and
+* add your own data to both kinds of map.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(leaflet) # sliding maps
 library(ggmap) # static maps

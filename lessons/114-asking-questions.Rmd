@@ -1,12 +1,33 @@
 # Getting help and asking questions {#help}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* follow a series of steps to find the answer to a question about R,
+* adapt an example from a help page or website to your own data,
+* simplify code that does not work until you find the problem, and
+* ask a question that includes enough context for someone else to help you.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 ```
 
 When you are learning a new subject or skill, you will have a lot of questions. Detailed questions about a particular skill. General questions about a topic. Big-picture questions about how to apply the material. Not knowing where to begin, how to make progress, or what questions to ask!
 
 Regardless of the question, asking questions well is a [superpower](https://jvns.ca/blog/2014/06/13/asking-questions-is-a-superpower/). Why? A question is a way of crystallizing the uncertainty in your mind about a specific topic. The more specific your question, the easier it is to answer, and the more likely it is that the response will be helpful to you. Often carefully posing a question will lead you to the answer yourself. Broad general questions are valuable too, primarily because they help you develop and organize more questions. Asking questions of yourself and struggling to answer them is an important part of learning and thinking.
+
+Here is a short checklist to use when you are stuck. The rest of the lesson explains these steps.
+
+1. Read the error message. Look for the name of a function or a variable that you recognize.
+2. Check for typos: missing brackets, commas, quotation marks, pipes, or upper and lower case letters.
+3. Check that you loaded the packages you need with `library`.
+4. Restart R (Session > Restart R) and run your code again from the top.
+5. Simplify your code until it works, then add one piece at a time.
+6. Search for the error message or ask an LLM to explain it.
+7. Ask a person, and tell them what you tried.
 
 ## Asking questions to learn
 

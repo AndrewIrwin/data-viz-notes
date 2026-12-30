@@ -1,7 +1,16 @@
 # Themes {#theme}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* change the overall look of a plot using a built-in theme,
+* change the size, colour, and position of text and lines on a plot, and
+* use formatted text (bold, italics, colour) in titles and labels.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(palmerpenguins)
 library(unglue)
@@ -69,6 +78,19 @@ p2  + theme(text = element_text(size = 15),
 
 Compare this with the original version of the plot and play "spot the differences".
 
+
+Here are some of the most useful elements of a theme.
+
+| Element | What it controls | Function to use |
+|:--------|:-----------------|:----------------|
+| `text` | all text | `element_text` |
+| `axis.title`, `axis.text` | axis names, and the numbers or categories along the axis | `element_text` |
+| `plot.title`, `legend.title`, `strip.text` | titles of the plot, legend, and facets | `element_text` |
+| `axis.line`, `axis.ticks`, `panel.grid` | lines | `element_line` |
+| `panel.background`, `plot.background` | background of the data region, and of the whole plot | `element_rect` |
+| `legend.position` | location of the legend | `"top"`, `"bottom"`, `"left"`, `"right"`, `"none"` |
+
+To remove any element, use `element_blank()`.
 
 ## Customizing borders, ticks, axis labels
 

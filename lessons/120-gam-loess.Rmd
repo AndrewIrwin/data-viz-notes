@@ -1,14 +1,23 @@
 # GAM and LOESS smoothing {#smoothing}
 
-```{r include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* fit GAM and LOESS smooths to data,
+* control how closely a smooth follows the data,
+* plot fitted values and their uncertainty, and
+* explain why extrapolating a smooth is risky.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(broom)
 library(mgcv)
 library(gratia)
 library(kableExtra)
 ```
-
 
 In this lesson I will show you how to create GAM and LOESS models and perform some basic tasks to interact with the R model objects that the functions create. In keeping with the goals of the course, we will primarily focus on using the models for visualization and not attempt a detailed statistical analysis of when and why you might use a particular model for inference. This means we will restrict our attention to some basic uses of these models using one predictor (x) and one response (y) variable.
 
@@ -18,9 +27,9 @@ Generalized additive models are a kind of linear regression, but instead of find
 
 Generalized additive models are most commonly used when there is no theoretical motivation for a functional relationship between the variables being studied. We'll look at the Mauna Loa atmospheric CO2 concentration. These data increase year over year and have a well-established seasonal cycle, but there is no clear function for either of these patterns.
 
-We will start by using the last decade of data from Lesson 1.
+We will start by using the last decade of data from [Lesson 1](#ch-invitation). The code below reads the [data file](static/co2_mm_mlo.txt), which has 53 lines of explanation before the data start, and computes the difference between each observation and the mean for that year (`co2_anomaly`). You can skip over the details for now.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r message=FALSE, warning=FALSE}
 co2 <- read_table("static/co2_mm_mlo.txt", skip = 53,
                 col_names = c("year", "month", "decimal_date", "co2_avg", NA, NA, NA, NA)) |>
   dplyr::select(year, month, decimal_date, co2_avg) |>

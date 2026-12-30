@@ -1,18 +1,27 @@
 # Multidimensional scaling {#mds}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain how multidimensional scaling turns a table of distances into a plot,
+* perform metric (MDS) and non-metric (NMDS) multidimensional scaling in R, and
+* judge how well an ordination represents the original distances.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(fields)
 library(vegan)
 library(ggrepel)
 library(broom)
 library(kableExtra)
-# library(ggvegan) # remotes::install_github("gavinsimpson/ggvegan") 
 ```
 
 Multidimensional scaling (MDS) is another approach to ordination. The purpose is similar to the goals of PCA, but the methods are a bit different. With MDS, the starting point is a dissimilarity (or distance) matrix, providing measurements between all pairs of data. Many different [functions](https://pages.mtu.edu/~shanem/psy5220/daily/Day16/MDS.html) can be used to compute this matrix. Commonly distance functions are used. If quantitative data have very skewed distributions, or there is no good way to interpret the distance between points, then only the rank order of the distances (which pair is closest, second closest, and so on) may be used instead of the distances themselves. This method is called non-metric multidimensional scaling (NMDS).
 
-### Cities on a map
+## Cities on a map
 
 An easy to understand example of MDS starts with a matrix giving the distance between each pair of cities in a set. The MDS visualization then scatters these points across the plane, reconstructing the geographic separation of the points. 
 
@@ -98,7 +107,10 @@ morse.dist[1:5,1:5] |> kable() |> row_spec(0, monospace=TRUE) |>
 Use the function `metaMDS` from the package `vegan` to perform the NMDS ordination. The `ordiplot` function shows the objects from the dissimilarity matrix on a two-dimensional "ordination plot". Points that are closer together are more likely to be confused (they are less dissimilar).  
 
 
+The computation starts from a random arrangement of points, so I use `set.seed` to get the same result each time. The "stress" measures how poorly the plot represents the original dissimilarities. Smaller is better; as a rough guide, a stress less than 0.1 is good and a stress more than 0.2 means you should be cautious interpreting the plot.
+
 ```{r message=FALSE}
+set.seed(2430)
 NMDS <- metaMDS(morse.dist, trace=0)
 NMDS
 plot(NMDS, type = "text", cex = 1.5)

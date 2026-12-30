@@ -1,10 +1,18 @@
 # Working with text, factors, dates and times {#factors-dates}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(tidyverse)
-library(stringr)
-library(lubridate)
+## Goals
+
+By the end of this lesson you should be able to
+
+* clean up and extract information from text,
+* change the order and labels of a categorical variable on a plot,
+* convert text into dates and times, and format them on an axis, and
+* compute summaries when some data are missing.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse) # includes stringr, forcats, and lubridate
 library(kableExtra)
 library(unglue)
 library(glue)
@@ -57,6 +65,8 @@ text_and_numbers |> mutate(numbers = as.numeric(text),
 
 
 * If a pattern appears in a string, you might want to extract that information. `str_extract` allows you to write a pattern that matches part of the string and extract that from the source material.
+
+Patterns like these are called regular expressions. In the example below, `[0-9]` matches any digit and `[A-Z]` matches any upper case letter.
 
 ```{r}
 sets <- c("A1", "A2", "B1", "B4", "C5")

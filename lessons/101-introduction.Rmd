@@ -2,7 +2,9 @@
 
 ## Goals
 
-In this lesson I will provide some examples of interesting and influential data visualizations.
+In this lesson I will provide some examples of interesting and influential data visualizations. You don't need any computer skills yet. The goal is to practice looking carefully at a visualization and describing what you see.
+
+As you look at each example, ask yourself: What do I notice first? What is the message? What would I need to know about the data to be sure I understand it?
 
 ## Atmospheric carbon dioxide concentration
 

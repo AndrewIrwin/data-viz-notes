@@ -1,7 +1,16 @@
 # Reshaping data {#pivot}
 
-```{r include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* recognize whether a table is in a "wide" or "long" format,
+* change the shape of a table with `pivot_wider` and `pivot_longer`, and
+* split one column into several, or combine several into one.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(gapminder)
 library(hablar)
@@ -14,6 +23,24 @@ There are many ways to organize data in an array. The key principles we're follo
 * each column is a different variable.
 
 This organization tends to make for very long tables. For example, the `gapminder` data has 1704 rows: 12 years of data for 142 countries. We might want to show median life expectancy for each continent (5 rows) in three different years. This would make a nice compact table, but it seems like the data is not in the right shape for this.
+
+Here is a small example of the same data arranged two ways. The "wide" table has a column for each year:
+
+| continent | 1997 | 2007 |
+|:--|--:|--:|
+| Africa | 52.8 | 52.9 |
+| Asia | 70.3 | 72.4 |
+
+The "long" table has one column for the year and one column for the values:
+
+| continent | year | median_life_expectancy |
+|:--|--:|--:|
+| Africa | 1997 | 52.8 |
+| Africa | 2007 | 52.9 |
+| Asia | 1997 | 70.3 |
+| Asia | 2007 | 72.4 |
+
+Most tools in the tidyverse, including `ggplot`, work best with the long version. The wide version is often easier for people to read.
 
 ## Pivot wider
 
@@ -112,6 +139,11 @@ who_new |> head()
 Now we can use the `dplyr` methods group_by and summarize to count cases by sex, age group, diagnosis, country, and year. Or we can use these new variables in data visualizations for facets or colours.
 
 Sometimes you will want to do the reverse operation: combining two or more columns together. For example, if I have some biological data with the variables genus and species, I might want to combine the two, since a species is usually described by both together (Homo is our genus, and sapiens is our species name). That's a job for `unite`.
+
+```{r}
+tibble(genus = c("Homo", "Pygoscelis"), species = c("sapiens", "adeliae")) |>
+  unite(scientific_name, genus, species, sep = " ")
+```
 
 
 ## Suggested reading

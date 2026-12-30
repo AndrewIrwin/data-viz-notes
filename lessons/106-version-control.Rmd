@@ -26,6 +26,20 @@ In this course we will integrate just enough use of version control to help you 
 
 Course work and evaluation from this lesson onward in the course will require you to use git and GitHub. As part of your final project, you will practice using them as tools for collaboration. This course will emphasize the most basic uses of git and give you an opportunity to practice core elements of using git.
 
+## Vocabulary
+
+There are a lot of new words in this lesson. Here are the most important ones. Come back to this list as you read.
+
+| Word | Meaning |
+|:-----|:--------|
+| repository (repo) | a folder of files, plus the history of changes to those files |
+| stage | choose the changes to include in the next commit |
+| commit | record the staged changes in your local repository, with a message |
+| clone | make a copy of a remote repository on your computer |
+| remote | a copy of the repository somewhere else, usually GitHub |
+| push | send your commits to the remote repository |
+| pull | get commits from the remote repository |
+
 ## Introduction to git
 
 Git organizes data in a *repository*, commonly called a *repo*. The repo contains a copy of all the files you ask git to track and it tracks all changes you make to the files. Once you create a repository you must *stage* or add files to the repository. Staging is a declaration that the current version of a file is the one you want added to the repository. Each file must be staged as a separate step. (In Rstudio this just means checking a box.) Once you have staged all the files you want, you *commit* them to the repository. This updates the repository, moving files from the staged area. Complete copies of new files are stored, but if a file has been changed, only the differences between the old and new versions are retained. All of these changes happen on your own computer, in a sub-folder called `.git` used by git to keep track of the repository. If you are using a service like github you can then *push* your changes to the *remote* location so that they can easily be obtained by others.
