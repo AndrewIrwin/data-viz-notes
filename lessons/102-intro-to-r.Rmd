@@ -57,7 +57,7 @@ Github is a web service that allows you to easily publish your git repositories.
 
 [Healy, Sections 2.1-2.4](https://socviz.co/gettingstarted.html#gettingstarted) contain excellent advice on the reasons for using R markdown, R/Rstudio, projects, the basics of R, and being patient as you learn computing tasks. We will return to the basics of R at various points in the course.
 
-[R4DS, Chapters 26 and 27](https://r4ds.had.co.nz/communicate-intro.html) contains a valuable introduction to R markdown and its use for communication.
+R4DS has valuable chapters on [Quarto](https://r4ds.hadley.nz/quarto.html) and [Quarto formats](https://r4ds.hadley.nz/quarto-formats.html). The [first edition](https://r4ds.had.co.nz/communicate-intro.html) covers the same ideas using R markdown.
 
 [Wilke](https://clauswilke.com/dataviz/preface.html) has a thoughtful perspective on the ever changing landscape of software for data analysis. The tools we all use will change as the years progress, but we need to learn to make visualizations today, so we consider both the why and the how of data visualizations. Wilke emphasizes the why, but he has been strongly influenced by the tools we are using. I've been drawing computer graphics for over 30 years and used countless tools and ideas. The methods in this course are the best I've ever used; ggplot and the tidyverse constrain my work in just the right way to make it better.
 

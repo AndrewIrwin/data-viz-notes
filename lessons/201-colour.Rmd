@@ -35,7 +35,7 @@ In order to use a colour, you must identify it in some way. There are many ways 
 On computers, colours are often identified using a particular colour model:
 
 * red-green-blue ([RGB](https://en.wikipedia.org/wiki/RGB_color_model)), which refers to the three colours in the pixels of your monitor and the wavelength of greatest sensitivity of the colour sensors in your eye; 
-* cyan-magenta-yellow-black ([CMYK](https://en.wikipedia.org/wiki/CMY_color_model)) which refers to the four colours used in basic ("4 colour") printing;
+* cyan-magenta-yellow-black ([CMYK](https://en.wikipedia.org/wiki/CMYK_color_model)) which refers to the four colours used in basic ("4 colour") printing;
 * hue-saturation-brightness ([HSB](https://en.wikipedia.org/wiki/HSL_and_HSV)), which separates dimensions of perception of colour; 
 * hue-chroma-lightness (HCL), such as the [Munsell](https://en.wikipedia.org/wiki/Munsell_color_system) color system;
 * and many others!
@@ -59,7 +59,7 @@ Categorical variables with 5 or fewer levels you want to highlight are an excell
 
 Let's use the Palmer penguins data to show how three colours can be selected: by palette or as custom choices.
 
-The [viridis](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) palette is designed to have approximately uniform brightness (making it suitable for printing in gray scale) and colour-blind friendly. There are four different colour scales you can select (option: magma = A, inferno = B, plasma = C, viridis = D, cividis = E), plus you select the beginning and ending location (begin, end: numbers between 0 and 1). I find the end of the viridis scale to be too yellow, so I usually adjust `end`.
+The [viridis](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) palette is designed to have approximately uniform brightness (making it suitable for printing in gray scale) and colour-blind friendly. There are several different colour scales you can select (including magma = A, inferno = B, plasma = C, viridis = D, cividis = E), plus you select the beginning and ending location (begin, end: numbers between 0 and 1). I find the end of the viridis scale to be too yellow, so I usually adjust `end`.
 
 ```{r warning=FALSE, dev='svglite'}
 penguins |> ggplot(aes(flipper_length_mm, bill_length_mm, color = species)) +
@@ -168,7 +168,7 @@ penguins |> ggplot(aes(flipper_length_mm, bill_length_mm,
 You should be aware that not everyone perceives colour in the same way. In particular, avoid combining red and green on the same plot. Here are a few links to help you learn more:
 
 * [Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/)
-* [NIH statistics and other data](https://ghr.nlm.nih.gov/condition/color-vision-deficiency)
+* [NIH statistics and other data](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)
 * [Wikipedia](https://en.wikipedia.org/wiki/Color_blindness)
 * An R package to [simulate](https://github.com/clauswilke/colorblindr) colour vision deficiency.
 

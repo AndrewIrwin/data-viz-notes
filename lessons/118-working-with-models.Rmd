@@ -62,12 +62,12 @@ p1 + geom_smooth(method = "loess",
                  formula = y ~ x)
 ```
 
-As a final example we can try quantile regression. This will make lines to approximate a specific quantile (10%, 50%, 90% are shown below) instead of a mean. This might be a good idea for these data in particular since for each year we have a range of countries spanning a large distribution of GDP per capita, so the analysis allows us to see how the short, median, and long life expectancies have changed over time. The slope of the 10 and 90 percentiles seems to be very similar, but the median life expectancy has increased faster, as countries have shifted from low life expectancy to high life expectancy.
+As a final example we can try quantile regression. This will make lines to approximate a specific quantile (10%, 50%, 90% are shown below) instead of a mean. This might be a good idea for these data in particular since for each year we have a range of countries spanning a large distribution of GDP per capita, so the analysis allows us to see how low, median, and high GDP per capita have changed over time. The slopes of the lines for the 10th and 90th percentiles are similar, but the median GDP per capita has increased a bit faster, as many countries in the middle of the distribution have caught up with the wealthiest countries.
 
 ```{r}
 p1 + geom_quantile(formula = y ~ x, 
                    method = "rq", 
-                   lambda = 1, quantiles = c(0.1, 0.50, 0.90))
+                   quantiles = c(0.1, 0.50, 0.90))
 ```
 
 ## Putting several models on a single plot

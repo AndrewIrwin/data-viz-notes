@@ -25,7 +25,7 @@ knitr::include_graphics("static/mlo_full_record.png")
 Two signals are immediately clear:
 
 * there is an annual cycle in the CO$_2$ concentration and
-* there is a yearly increase in CO$_2$ concentration, and this increase has been gradually increasing over the past 60 years.
+* there is a yearly increase in CO$_2$ concentration, and the rate of increase has itself been growing over the past 60 years.
 
 A related graph, with a contrasting format shows the annual cycle of sea ice in the Arctic over the past 40 years.
 
@@ -65,7 +65,7 @@ knitr::include_graphics("static/weatherspark-hfx-temperature.png")
 
 Note that each image contains a wealth of data:
 
-* current weather conditions and forecasts of weather conditions, high temperature for 12 days, 
+* current weather conditions and forecasts of weather conditions, high and low temperatures for the next 6 days, 
 * average historical daily highs and lows throughout the year, plus information on the quantiles of the temperature distribution on each day (shaded regions), some annotations showing high and low temperatures on selected days, and comparative descriptive labels (cold, warm, and neither).
 
 ## Journalism
@@ -84,7 +84,7 @@ A common observation is that humans [learn from stories](https://en.wikipedia.or
 
 Wilke's book has an excellent argument in favour of [storytelling with data](https://clauswilke.com/dataviz/telling-a-story.html) which he tells in a [video](https://www.youtube.com/watch?v=g-AzIYsyqvo) (starting at time 6:42). His essential elements of a story are an arc including an opening, challenge, action, and resolution, which results in an emotional reaction such as excitement, curiosity or surprise. The principle is that the emotional response from the resolution of the challenge gets your audience engaged and helps them retain your message.
 
-It may seem to you that a graph is far removed from a story. In fact, a single graph rarely tells a story on its own. A pair of graphs, or a dynamic graph, or even just an original graph and an updated graph can be used to tell a story. For example, return to the carbon dioxide figures at the top of this lesson. Two years of data show a seasonal cycle in atmospheric carbon dioxide with a modest year over year trend. Suppose that was all you knew about carbon dioxide. It would be hard to know why there was a problem. Now look at the record since 1958. It's now clear that there is a long-term increase and the interannual variation is small in comparison. The [800,000 year record from ice cores](https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide) shown below provides even more context. Current atmospheric carbon dioxide concentrations are far outside the range of documented variability for the past 800,000 years.
+It may seem to you that a graph is far removed from a story. In fact, a single graph rarely tells a story on its own. A pair of graphs, or a dynamic graph, or even just an original graph and an updated graph can be used to tell a story. For example, return to the carbon dioxide figures at the top of this lesson. Two years of data show a seasonal cycle in atmospheric carbon dioxide with a modest year over year trend. Suppose that was all you knew about carbon dioxide. It would be hard to know why there was a problem. Now look at the record since 1958. It's now clear that there is a long-term increase and the seasonal variation is small in comparison. The [800,000 year record from ice cores](https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide) shown below provides even more context. Current atmospheric carbon dioxide concentrations are far outside the range of documented variability for the past 800,000 years.
 
 ![Global atmospheric carbon dioxide (CO2) in parts per million (ppm) for the past 800,000 years. Source climate.gov, NCEI.](static/climate-gov-800k-atmospheric-carbon-dioxide-20220616.jpg){#fig-co2-800k-record}
 

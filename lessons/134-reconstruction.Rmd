@@ -6,7 +6,6 @@ library(ggrepel)
 library(gapminder)
 library(rnaturalearth)
 library(rnaturalearthdata)
-# library(rgeos)
 library(tidyverse, quietly = TRUE)
 ```
 
@@ -20,9 +19,8 @@ A reasonable challenge is to redraw a version of the [textbook](https://www.goog
 
 ## Starting out
 
-Get the gapminder data, take the last year's data (2007) and make a scatter plot:
+The last year with data in `gapminder` is 2007, so let's take those data and make a scatterplot.
 
-The last year with data is 2007, so let's take those data and make a scatterplot.
 ```{r}
 gapminder |> 
   filter(year == 2007) |>
@@ -33,7 +31,7 @@ gapminder |>
 
 Change the x-axis to have a log scale. We can even use the log-2 scale.
 
-```{r, eval=FALSE}
+```{r}
 gapminder |>
   filter(year == 2007) |>
   ggplot(aes(y=lifeExp,
@@ -45,7 +43,7 @@ gapminder |>
 
 Here's a version with the abbreviated labels (16k) used on the cover, but avoiding the mistake of labelling 64k as 128k (neither appear on our graph).
 
-```{r, eval=FALSE}
+```{r}
 gapminder |>
   filter(year == 2007) |>
   ggplot(aes(y=lifeExp,
@@ -59,7 +57,7 @@ gapminder |>
 
 We should clean up the axis names:
 
-```{r, }
+```{r}
 gapminder |> filter(year == 2007) |>
   ggplot(aes(y=lifeExp, x=gdpPercap)) + 
   geom_point() +
@@ -73,7 +71,7 @@ gapminder |> filter(year == 2007) |>
 
 First colour from the continent name:
 
-```{r, }
+```{r}
 gapminder |> filter(year == 2007) |>
   ggplot(aes(y=lifeExp, x=gdpPercap, color=continent)) + 
   geom_point() +
@@ -83,7 +81,7 @@ gapminder |> filter(year == 2007) |>
   ggtitle("Life Expectancy (2007)") 
 ```
 
-Add transparency, and outline around the points, match the colour to the book. Use population size to adjust the size of the dots.
+Add transparency and an outline around the points, and match the colour to the book. Use population size to adjust the size of the dots.
 
 ```{r}
 gapminder |> filter(year == 2007) |>

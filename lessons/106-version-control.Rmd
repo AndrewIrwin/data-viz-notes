@@ -77,7 +77,7 @@ Download git from [git-scm](https://git-scm.com/) using the [download](https://g
 
 When you are done, type `git` in the Rstudio terminal. If you see some help text displayed instead of an error message you know git is installed.
 
-**Do not move on to the next steps until you have git working properly on your computer.** If you can't get it working on your own computer, use [rstudio.cloud](https://rstudio.cloud/project/1998812) for now.
+**Do not move on to the next steps until you have git working properly on your computer.** If you can't get it working on your own computer, use [posit.cloud](https://posit.cloud/) for now.
 
 ### On posit.cloud
 

@@ -9,7 +9,7 @@ When a plot has too much data, or you want to emphasize a particular comparison 
 
 Making a sequence or array of similar plots goes by a variety of names: small multiples, a lattice, or facets. We'll call them facets because that's the name ggplot uses.
 
-Facetted plots are often useful with datasets that have one or more categorical variables and lots of observations. We'll use the `diamonds` dataset because, as we've seen, variation across . Let's start by using `glimpse` to see what's there.
+Facetted plots are often useful with datasets that have one or more categorical variables and lots of observations. We'll use the `diamonds` dataset because, as we've seen, price varies with cut, colour, clarity, and size all at once. Let's start by using `glimpse` to see what's there.
 
 ```{r}
 glimpse(diamonds)

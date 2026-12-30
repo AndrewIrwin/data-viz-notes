@@ -17,7 +17,7 @@ After both lessons, and some practice, you should be able to create new visualiz
 A plot is assembled in layers (see below), starting with data, then adding aesthetic mappings from variables to features, geometries that determine how the features are displayed, optional facets for splitting the plot into subplots, statistics for computing new variables from the data, a coordinate system (usually Cartesian), and finally themes for modifying the appearance of the plot independently from the data.
 
 ```{r echo=FALSE, out.width="80%", fig.align="center"}
-#| fig-caption: "Summary of the layers in a ggplot. From erikaris.com/2020/02/11/understanding-ggplot-the-grammar-of-graphic/"
+#| fig-cap: "Summary of the layers in a ggplot. From erikaris.com/2020/02/11/understanding-ggplot-the-grammar-of-graphic/"
 #| label: fig-ggplot-layers
 knitr::include_graphics("static/ggplot-layers.png")
 ```

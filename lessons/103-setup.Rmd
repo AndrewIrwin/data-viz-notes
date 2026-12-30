@@ -17,7 +17,7 @@ In this lesson you will
 * complete a task to let me know this is done or ask for help and tell me your github account name.
 
 The steps below are written for Windows and Macintosh computers, with necessary variations noted.
-If you use a Chromebook, you can't install this software, so skip ahead to the rstudio.cloud section. 
+If you use a Chromebook, you can't install this software, so skip ahead to the [posit.cloud](#posit-cloud) section. 
 If you use linux, adapt the instructions below to install the software and contact me if you have trouble.
 
 ## R
@@ -31,10 +31,10 @@ If you use linux, adapt the instructions below to install the software and conta
 ## Git
 
 * To download and install git: 
-  * on Windows, go to [git-scm.org](https://git-scm.org) and click on the link to [download a version for Windows](https://git-scm.com/download/win)
+  * on Windows, go to [git-scm.com](https://git-scm.com) and click on the link to [download a version for Windows](https://git-scm.com/download/win)
   * on Macintosh, use the [Terminal app](https://www.dummies.com/computers/macs/mac-operating-systems/unix-terminal-application-on-your-macbook/) or the [Terminal tab](https://support.rstudio.com/hc/en-us/articles/115010737148-Using-the-RStudio-Terminal-in-the-RStudio-IDE) in Rstudio and type `xcode-select --install` to download and install git. There should be two minus signs in front of "install"; some web browsers may display this incorrectly as a dash (one symbol).
 
-## posit.cloud
+## posit.cloud {#posit-cloud}
 
 If you have a Chromebook you can use R, Rstudio and git through the cloud service [posit.cloud](https://posit.cloud/). **Everyone** should learn to use the cloud service as a backup in case of problems with the software on their own computer. The free service has a limit of 25 hours per month. If you use this service and run into limits of the free service, please contact me.
 
@@ -70,7 +70,7 @@ Github is a web service for sharing and publishing git repositories and many rel
 
 ## Exercises
 
-The task today is especially important. Get all these tools working on your computer by installing them or using rstudio.cloud before the next lesson.
+The task today is especially important. Get all these tools working on your computer by installing them or using posit.cloud before the next lesson.
 
 ```{r echo=FALSE}
 source("helper.R")

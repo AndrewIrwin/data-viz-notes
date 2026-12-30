@@ -16,7 +16,7 @@ In this lesson I will show you how to create GAM and LOESS models and perform so
 
 Generalized additive models are a kind of linear regression, but instead of finding coefficients of predictor variables (e.g., intercepts, slopes), the model finds a "smooth" response function for each predictor. Typically this means that a piecewise cubic function (spline) is used to approximate the relationship between two variables. We can compute predicted values, confidence and prediction intervals, and show the smooth response function that arose from the model. We don't provide a simple list of coefficients like we did with linear regression, because the spline curve is defined by many numbers which are not usually informative on their own.
 
-Generalized additive models are most commonly used when there is no theoretical motivation for a functional relationship between the variables being studied. We'll look at the Mauna Loa atmospheric CO2 concentration. These data increase year over year and have well-established interannual oscillations, but there is no clear function for either of these patterns.
+Generalized additive models are most commonly used when there is no theoretical motivation for a functional relationship between the variables being studied. We'll look at the Mauna Loa atmospheric CO2 concentration. These data increase year over year and have a well-established seasonal cycle, but there is no clear function for either of these patterns.
 
 We will start by using the last decade of data from Lesson 1.
 
@@ -57,7 +57,7 @@ g2 <- gam(co2_avg ~ s(decimal_date, bs="cs"),  data = co2)
 draw(g2, residuals=TRUE, rug=FALSE) 
 ```
 
-Depending on your goal, you may find that the second plot is too smooth -- the interannual oscillations are smoothed out completely. We can increase the number of "knots" (by setting `k=25`) in the spline to capture the oscillation, but this is not the way the smoothing is normally used:
+Depending on your goal, you may find that the second plot is too smooth -- the seasonal oscillations are smoothed out completely. We can increase the number of "knots" (by setting `k=25`) in the spline to capture the oscillation, but this is not the way the smoothing is normally used:
 
 ```{r}
 g3 <- gam(co2_avg ~ s(decimal_date, bs="cs", k = 25),  data = co2)
@@ -84,7 +84,7 @@ If we generate new data (dates), we can plot predictions too. Since the model is
 new_data <- tibble(decimal_date = seq(2017, 2022, by = 0.05))
 new_data |> add_fitted(g3) |>
   ggplot(aes(decimal_date, .fitted)) + 
-  geom_line(color = "blue", size = 2) +
+  geom_line(color = "blue", linewidth = 2) +
   geom_point(aes(y= co2_avg), data = co2) + my_theme + xlim(2017, 2022)
 ```
 
@@ -160,7 +160,7 @@ augment(l1, newdata = new_data, se_fit = TRUE) |>
   my_theme
 ```
 
-The LOESS function will not predict outside of the range of data provided, so I had to select the range of `new_data` above carefully to get the line to start and end near the first and last points.
+The LOESS function will not predict outside of the range of data provided, so I selected the range of `new_data` above to match the range of the data.
 
 Now we make two plots that contrast the results with different sized windows (`span`) and degree of the local regression models.
 
@@ -193,7 +193,7 @@ LOESS fits are slow and take a lot of memory compared to other methods (both tim
 
 ## Packages used
 
-In addition to `tidyverse`, `kableExtra` and `gapminder`, in this lesson we used
+In addition to `tidyverse` and `kableExtra`, in this lesson we used
 
 * `broom`
 * `mgcv` for GAMs

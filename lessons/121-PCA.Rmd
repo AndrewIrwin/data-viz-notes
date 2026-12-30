@@ -11,7 +11,7 @@ library(kableExtra)
 library(ggrepel)
 ```
 
-Datasets are called high-dimensional when several quantitative (or categorical) variables are recorded for each observation. Visualizing these datasets can be challenging, because visualizations work best with two dimensions and it is nearly impossible to visualize four or more dimensions simultaneously. Many plots of pairs of variables can be displayed, but these projections require the viewer to try to reconstruct complex interactions among variables. [Ordination](https://en.wikipedia.org/wiki/Ordination_(statistics)) is a suite of techniques for creating projections of high-dimensional data, usually in 2 or 3 dimensions. The name refers to the goal of *ordering* observations in a two dimensional plane so that observations which are close in the high-dimensional space are still close in the projected 2-dimensional space. Not all features of the original dataset can be maintained -- information is lost -- so some care must be taken when interpreting ordination plots. In this course we will examine Principal Component Analysis (in this lesson) and metric and non-metric dimensional analysis (in the next). There are many other techniques for [dimensionality reduction](https://en.wikipedia.org/wiki/Dimensionality_reduction).
+Datasets are called high-dimensional when several quantitative (or categorical) variables are recorded for each observation. Visualizing these datasets can be challenging, because visualizations work best with two dimensions and it is nearly impossible to visualize four or more dimensions simultaneously. Many plots of pairs of variables can be displayed, but these projections require the viewer to try to reconstruct complex interactions among variables. [Ordination](https://en.wikipedia.org/wiki/Ordination_(statistics)) is a suite of techniques for creating projections of high-dimensional data, usually in 2 or 3 dimensions. The name refers to the goal of *ordering* observations in a two dimensional plane so that observations which are close in the high-dimensional space are still close in the projected 2-dimensional space. Not all features of the original dataset can be maintained -- information is lost -- so some care must be taken when interpreting ordination plots. In this course we will examine Principal Component Analysis (in this lesson) and metric and non-metric multidimensional scaling (in the next). There are many other techniques for [dimensionality reduction](https://en.wikipedia.org/wiki/Dimensionality_reduction).
 
 Principal component analysis (from now on, PCA) defines new variables which are weighted sums (a.k.a. linear combinations) of variables in your data. These sums are called principal components. The principal components can be used as new axes for your data, defining new coordinates for each point. The underlying transformation is a rotation (and usually a scaling) which is used to form a new coordinate system. The coordinate along each axis is known as the first, second, etc., principal component. The rotation is chosen to maximize the variance in the first principal component. The second principal component is perpendicular to the first, but chosen so that as much of the remaining variation as possible is along that axis. And so on. In this way you can select as many of the first few principal components as you like to have a smaller set of variables that represent as much of the variation in the original data as possible.
 
@@ -20,11 +20,11 @@ If you have studied linear algebra, you will want to know that the principal com
 * center the data at the origin by subtracting the mean of each variable,
 * usually, but optionally, scale each variable to have the same standard deviation,
 * compute the covariance matrix (the correlation matrix if data are scaled),
-* compute the eigenvalues of the covariance matrix. 
+* compute the eigenvalues and eigenvectors of the covariance matrix. 
 
 The eigenvalues and their corresponding eigenvectors are sorted from largest to smallest. 
 The proportion of the variance explained by each principal component is proportional to the eigenvalues.
-The rotation matrix is the orthogonal matrix composed of these eigenvalues. 
+The rotation matrix is the orthogonal matrix whose columns are the corresponding eigenvectors. 
 This is explained in our applied linear algebra course (Math 2040) in section 11.12 of [Peter Selinger's](https://www.mathstat.dal.ca/~selinger/linear-algebra/) textbook. 
 
 ## Example 
@@ -54,7 +54,7 @@ pca1 |> tidy(matrix = "eigenvalues") |> kable()
 pca1 |> tidy(matrix = "rotation") |> kable()
 pca1 |> tidy(matrix = "scores") |> 
   pivot_wider(names_from = "PC", names_prefix = "PC_", values_from = "value") |>
-  kable() |> scroll_box(height = 20)
+  kable() |> scroll_box(height = "200px")
 ```
 
 We can perform these calculations "by hand" following the linear algebra instructions:
@@ -139,12 +139,12 @@ The palmer penguin data have 4 quantitative variables. We will scale them all to
 penguins_no_na = na.omit(penguins)
 pca2 <- prcomp(penguins_no_na |>
                  dplyr::select(flipper_length_mm, body_mass_g, bill_length_mm, bill_depth_mm),
-               scale=TRUE )
+               scale. = TRUE)
 autoplot(pca2, data = penguins_no_na, loadings=TRUE, loadings.label=TRUE,
          colour='species', shape='island')
 ```
 
-This is the best separation between the data points using these four variables that can be achieved by a rotation of the data and projection into the plane.
+This is the most spread out (highest variance) view of the data points that can be achieved by a rotation of the data and projection into the plane. Notice that PCA was not told which species each penguin belongs to. The species are separated here because differences between species are the source of much of the variation in the data, but PCA does not guarantee that groups will be separated.
 
 Gentoo penguins are mostly distinguished by having the highest body mass. Adélie and Chinstrap penguins have similar masses, but are distinguished by dimensions of their bills and flippers. You can use `frame.type` to shade the areas containing 
 data from each species to highlight where the points are concentrated (by color).
@@ -191,7 +191,7 @@ pca2 |>
 In addition to `tidyverse`, `kableExtra` and `palmerpenguins`, in this lesson we used 
 
 * `broom`
-* `ggfortify` for PCA autoplot. There are autoplot methods for many kinds of data analysis, but there is no package with all the `autoplot` functions. Autoplot is a function defined in the tidyverse package, but you often need an additional package. For principal component analysis, you want the autoplot in the package “ggfortify”.
+* `ggfortify` for PCA autoplot. There are autoplot methods for many kinds of data analysis, but there is no package with all the `autoplot` functions. `autoplot` is a generic function defined in the ggplot2 package, but you often need an additional package to make it work with a particular kind of object. For principal component analysis, you want the autoplot in the package “ggfortify”.
 * `GGally` for ggpairs
 * `ggrepel` to add labels that don't overlap data points
 

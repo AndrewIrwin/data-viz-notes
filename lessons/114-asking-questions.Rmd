@@ -28,7 +28,7 @@ If I have no idea how to solve a problem, I go to google. It's often good to add
 
 I look for a link on the first page or two that uses a reference I've found helpful. I like the `tidyverse` and `ggplot2` documentation, the "R Graph Gallery" and some online courses (one at UBC linked below.)
 
-Using the incognito mode in google to get results not influenced by my search history, I recommend the following starting places (lots of the other links you'll find are fine too):
+Using a private (incognito) browser window to get results not influenced by my search history, I recommend the following starting places (lots of the other links you'll find are fine too):
 
 * [error bars](http://www.cookbook-r.com/Graphs/Plotting_means_and_error_bars_(ggplot2)/)
 * [plot colours](https://www.stat.ubc.ca/~jenny/STAT545A/block17_colorsGgplot2Qualitative.html)
@@ -102,14 +102,15 @@ Now, drop in my favourite data, the Palmer penguins, making only the changes tha
 
 ```{r}
 library(palmerpenguins)
-my_summarySE <- penguins %>% na.omit() %>%
-  group_by(species, island) %>%
+my_summarySE <- penguins |> na.omit() |>
+  group_by(species, island) |>
     dplyr::summarize(N = n(),
               mean_mass = mean(body_mass_g),
               sd = sd(body_mass_g),
               se = sd / sqrt(N),
-              ci = se * qt(0.975, N-1))
-pd <- position_dodge(0.2) # move them .05 to the left and right
+              ci = se * qt(0.975, N-1),
+              .groups = "drop")
+pd <- position_dodge(0.2) # move them 0.1 to the left and right
 ggplot(my_summarySE, aes(x=species, y=mean_mass, colour=island)) + 
     geom_errorbar(aes(ymin=mean_mass-ci, ymax=mean_mass+ci), width=.1, position = pd) +
     geom_point(position=pd)

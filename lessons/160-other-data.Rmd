@@ -118,11 +118,11 @@ Each of these data structures is more complicated than the simple tables that we
 
 ### Example with airline flight data
 
-Here we will work with data on flights in and out of New York City, in a database.
+Here we will work with data on flights departing from New York City, in a database.
 There are five separate tables: airlines, airports, planes, flights, and weather.
 
 ```{r message=FALSE}
-library(tidyverse, quietly = TRUE)
+library(tidyverse)
 library(dbplyr)
 library(nycflights13)
 nyc <- nycflights13_sqlite()
@@ -153,10 +153,10 @@ You should notice that there are common variables between some pairs of tables:
 These allow the details of each airport, airline, and airplane to be connected
 to data about each flight.
 
-We can use these tables to find all the United Airlines ("UA") flights to Minneapolis ("MSP")
+We can use these tables to find all the ExpressJet Airlines ("EV") flights to Minneapolis ("MSP")
 on an Embraer 145 (EMB-145, EMB-145LR, EMB-145XR).
 
-First, let's get the United Airlines flights to Minneapolis (operated by their subsidiary ExpressJet Airlines Inc.):
+First, let's get the ExpressJet flights to Minneapolis. (ExpressJet was a regional airline that operated flights for larger airlines, including United.)
 
 ```{r}
 flights_ev_msp <- flights |> filter(carrier == "EV", dest == "MSP")
@@ -210,7 +210,7 @@ json_example <- '[{
 }]'
 jsonExample <- fromJSON(json_example)
 jsonExample
-flatten(jsonExample)
+jsonlite::flatten(jsonExample)  # purrr has a different function called flatten
 jsonExample$friends[[1]]
 ```
 
@@ -242,7 +242,7 @@ sapply(data2, typeof)
 If you don't want to deal with the nested table, you can flatten it into a regular table. The new columns appear at the right side.
 
 ```{r eval=FALSE}
-flatten(data2)
+jsonlite::flatten(data2)
 ```
 
 
@@ -443,9 +443,9 @@ sw |> filter(a < 0.1, f > 0.9) |>
              mean_c = mean(c))
 ```
 
-It is good practice to close the connection to your SQLite database when you are done.
+It is good practice to close the connection to your SQLite database when you are done. (If you used the SQLite option above, run this line.)
 
-```{r}
+```{r eval=FALSE}
 dbDisconnect(con)
 ```
 

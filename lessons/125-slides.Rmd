@@ -43,7 +43,7 @@ The Quarto website has excellent documentation on the [basics](https://quarto.or
 
 ### Hiding code
 
-Usually in a presentation you don't want to show your computer code -- it's too complex to be easily digested by the audience. (This course is, naturally, a bit of an exception!) You can hide output by writing the start of your code block like this:
+Usually in a presentation you don't want to show your computer code -- it's too complex to be easily digested by the audience. (This course is, naturally, a bit of an exception!) You can hide the code, and still show its output, by writing the start of your code block like this:
 
 `{r echo=FALSE}`
 
@@ -65,7 +65,7 @@ The following code chunk options let you control the size and position of a plot
 * `out.width = "70%"` (or other value, in quotation marks)
 * `fig.align = "center"` (or left, right)
 
-For more figure formatting options look [here]()
+For more figure formatting options look at the [Quarto documentation](https://quarto.org/docs/authoring/figures.html).
 
 
 ## Two column formatting

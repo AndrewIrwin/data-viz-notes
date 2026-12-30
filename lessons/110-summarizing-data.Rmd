@@ -15,7 +15,7 @@ These tools mirror the methods used by database software for querying and summar
 
 There are many other data manipulation and reduction tools to be learned, but these four functions are the foundation for a huge number of calculations to help you understand, simplify, summarize and communicate information about a dataset.
 
-We will work with the `diamonds` dataset; it's fairly large and has a combination of quantitative and categorical data which can be used to illustrate these methods. R4DS [chapter 5](https://r4ds.hadley.nz/data-transform.html) does many similar demonstrations with a large database of flight data. You should practice all these calculations on a data set of your choice (some ideas are [here](#data-sources)).
+We will work with the `diamonds` dataset; it's fairly large and has a combination of quantitative and categorical data which can be used to illustrate these methods. R4DS [chapter 3](https://r4ds.hadley.nz/data-transform.html) does many similar demonstrations with a large database of flight data. You should practice all these calculations on a data set of your choice (some ideas are [here](#data-sources)).
 
 ## Creating new variables with mutate
 
@@ -57,7 +57,7 @@ diamonds |> filter(color == "J", cut == "Premium", carat > 3.0)
 diamonds |> filter(color == "J" & cut == "Premium" & carat > 3.0)
 ```
 
-The second example is a convenient abbreviation of the first, but why would we want the third way? Because we can use a logical "or" instead of an and to make different kinds of selections. For example, we might want all the diamonds that meet *any* of three different tests.
+The second example is a convenient abbreviation of the first, but why would we want the third way? Because we can use a logical "or" instead of an "and" to make different kinds of selections. For example, we might want all the diamonds larger than 4 carats that are *either* color J or cut Premium (or both).
 
 ```{r}
 diamonds |> filter((color == "J" | cut == "Premium") & carat > 4.0)
@@ -78,7 +78,7 @@ You'll notice I've used `head` to get just the first 6 rows of the data table. Y
 A more general method for extracting rows by number is `slice`.
 
 ```{r}
-diamonds |> slice(c(1, 100, 200, 1000, 5000, 1000))
+diamonds |> slice(c(1, 100, 200, 1000, 5000, 10000))
 ```
 
 Sometimes with a large dataset I want to look at a random subset of all the rows. Use this variant of `slice_` for that task. (Try it yourself: you will get different rows each time.)
@@ -87,10 +87,10 @@ Sometimes with a large dataset I want to look at a random subset of all the rows
 diamonds |> slice_sample(n = 5)
 ```
 
-You can use `arrange` to sort the data by any number of columns before slicing or displaying the data.
+You can use `arrange` to sort the data by any number of columns before slicing or displaying the data. Use `desc` to sort from largest to smallest. (For numbers you can also use a minus sign, as in `arrange(-carat)`, but this doesn't work for categorical variables such as `color`.)
 
 ```{r}
-diamonds |> arrange(cut, -color, -carat) |> 
+diamonds |> arrange(cut, desc(color), desc(carat)) |> 
   slice_head(n = 10) |> 
   select(carat, cut, color, price)
 ```
@@ -203,7 +203,7 @@ Tables can be a useful way to visualize data and grouped summaries are often the
 
 ## Further reading
 
-* R4DS [@wickham2014r4ds]. Chapter 5 on [Data transformations](https://r4ds.had.co.nz/transform.html)
+* R4DS [@wickham2014r4ds]. Chapter 3 on [Data transformation](https://r4ds.hadley.nz/data-transform.html)
 
 ```{r echo=FALSE}
 source("helper.R")

@@ -89,5 +89,5 @@ The exercises in the first link below are very helpful, although they are writte
 * [Collaboration tutorial](https://uoftcoders.github.io/studyGroup/lessons/git/collaboration/lesson/) from University of Toronto, including our case of two people working together without a team lead managing changes
 * Software Carpentry [lessons on git and github](https://swcarpentry.github.io/git-novice/)
 * Using [github for collaboration](https://mitgcm-example.readthedocs.io/en/latest/contributing/contributing.html#using-git-and-github) on a software package (the MIT general circulation model)
-* [compareThis](https://github.com/miraisolutions/compareWith/) is an add-in for Rstudio to help you visualize and resolve merge conflicts.
+* [compareWith](https://github.com/miraisolutions/compareWith/) is an add-in for Rstudio to help you visualize and resolve merge conflicts.
 * [Using git with Rstudio](https://jennybc.github.io/2014-05-12-ubc/ubc-r/session03_git.html)

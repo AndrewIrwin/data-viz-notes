@@ -128,7 +128,7 @@ First we will write the tests.
 my_test <- jelly |> 
   create_agent(actions = action_levels(warn_at = 1)) |>
   col_vals_in_set(accuracy, c(0,1)) |>
-  col_is_numeric(vars(trial_number, reaction_s)) |>
+  col_is_numeric(c(trial_number, reaction_s)) |>
   col_vals_gt(reaction_s, 0) |>
   rows_distinct() 
 ```
@@ -139,7 +139,7 @@ Now you can use the tests to get a report. The report is not shown because it do
 my_test |> interrogate() 
 ```
 
-Reaction time (in seconds) is text not a number. Let's fix that. Probably there will be some non-numeric values in there, because otherwise the data would have been read as numeric. So let's look for those rows first. If you try to convert text to a number and the text doesn't look like a number, you'll get an NA instead. So filter out the NAs that get created when you convert from text to number. R will give us a message to alert us to the fact that there are some NAs created.
+Reaction time (in seconds) is text not a number. Let's fix that. Probably there will be some non-numeric values in there, because otherwise the data would have been read as numeric. So let's look for those rows first. If you try to convert text to a number and the text doesn't look like a number, you'll get an NA instead. So look for the NAs that get created when you convert from text to number. R will give us a message to alert us to the fact that there are some NAs created.
 
 ```{r}
 jelly |> filter(is.na(as.numeric(reaction_s))) |>
@@ -206,7 +206,7 @@ jelly |> group_by(flavour, group, accuracy) |>
   kable() |> kable_styling(full_width = FALSE)
 ```
 
-This is a fairly simple calculation, but it serves to demonstrate the "manual check" method. Filter out just the incorrect, experimental results for apple flavours. Check that the number of rows and average match.
+This is a fairly simple calculation, but it serves to demonstrate the "manual check" method. Pick out just the incorrect, experimental results for apple flavours. Check that the number of rows and average match.
 
 ```{r}
 jelly |> filter(flavour == "apple",
@@ -219,7 +219,7 @@ Looks good!
 
 ## Use fake data, where you already know the answer
 
-I'll create some simple data and then compute the averages using exactly the same code I wrote above. I'll put in a NA in one row just to see what happens.
+I'll create some simple data and then compute the averages using exactly the same code I wrote above. I'll put an `NA` in one row just to see what happens.
 
 ```{r}
 my_jelly <- tribble(
@@ -228,6 +228,8 @@ my_jelly <- tribble(
   "experimental", "lime", 2, 1,
   "experimental", "lemon", 3, 1,
   "control", "lemon", 4, 1,
+  "control", "lime", 5, 1,
+  "control", "lime", NA, 1
 )
 my_jelly |> kable() |> kable_styling(full_width = FALSE)
 ```

@@ -88,7 +88,7 @@ who_long <- who_long |> filter(!is.na(counts))
 
 The category variable combines three pieces of information together in one label. How can we decode the category into three columns: diagnosis, sex, and age group? The `separate` function is made for this. The easiest way to use separate is if the variable you are separating is consistently structured with the same character between each column, such as new_rel_f_2534. That's not the case here: some values start with `new_` and some are missing the underscore after the `new`. Also there is no underscore between sex and age group. So we will do a bit of pre-processing using the `stringr` package before we use separate.
 
-First, I'll remove "new" or "new_" (described concisely by a "regular expression" using new_*). Then I'll change `_f` to `_f_` and `_m` to `_m_`. When you first start learning to do these kinds of manipulations, you should check through a lot of the cases to be sure all the transformations worked the way you expect. There are a lot of `str_` functions in the `stringr` package to help with these kinds of manipulations.
+First, I'll remove "new" or "new_" (described concisely by the "regular expression" `new_*`, which means the letters "new" followed by zero or more underscores). Then I'll change `_f` to `_f_` and `_m` to `_m_`. When you first start learning to do these kinds of manipulations, you should check through a lot of the cases to be sure all the transformations worked the way you expect. There are a lot of `str_` functions in the `stringr` package to help with these kinds of manipulations.
 
 ```{r}
 who_long |> mutate(category = str_remove(category, "new_*"),
@@ -116,8 +116,8 @@ Sometimes you will want to do the reverse operation: combining two or more colum
 
 ## Suggested reading
 
-* R4DS [Section 12.3 Pivoting](https://r4ds.had.co.nz/tidy-data.html#pivoting)
-* R4DS [Section 12.4 Separate and Unite](https://r4ds.had.co.nz/tidy-data.html#separating-and-uniting)
+* R4DS (2nd edition) chapter on [tidy data and pivoting](https://r4ds.hadley.nz/data-tidy.html)
+* R4DS (1st edition) [Section 12.4 Separate and Unite](https://r4ds.had.co.nz/tidy-data.html#separating-and-uniting)
 * Vignette on [kableExtra](https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html) for formatting tables. See the next lesson for a lot more on this topic.
 * Vignette on [stringr](https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html) for manipulating text variables.
 

@@ -132,7 +132,7 @@ Take the code from your plots in Assignment 1 and ask an LLM for suggestions to 
 
 This might make your mind wander -- 
 
-* Why is fuel efficiency sometimes reported in MPG and sometimes in L/100km? How can I convert the MPG in mtcars and update the plot using the new variable?
+* Why is fuel efficiency sometimes reported in MPG and sometimes in L/100km? How can I convert the fuel efficiency in `mpg` and update the plot using the new variable?
 
 These kinds of explorations are amazing ways to learn new ideas linked to existing knowledge in your head. Of course it works best if you write the question yourself based on your own knowledge.
 
@@ -145,7 +145,7 @@ You can use an LLM in tutor mode. For example, start your prompt with "I want to
 
 Then continue the dialog, using the steps you know. For example,
 
-* I can get as far as: `gapminder |> ggplot() + geom_point(aes(gdpPerCapita, lifeExp))`. Can you help me with the size of the dots?
+* I can get as far as: `gapminder |> ggplot() + geom_point(aes(gdpPercap, lifeExp))`. Can you help me with the size of the dots?
 
 and keep going ... until you get tired.
 

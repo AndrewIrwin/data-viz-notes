@@ -14,7 +14,7 @@ In this lesson we will look at ways to show data with spatial dimensions in ways
 
 ## Heatmaps
 
-Suppose we want to show a combination of spatial and temporal data. The geographic data is important, but the location on a map is not the most important feature. As an example, consider this data on total cases of COVID-19 in 5 regions of Canada reported on 2021-01-21. In the code below I select the number of cases identified broken down into age classes and geographic regions. The number of cases is presented as a shade of blue using `geom_tile`.
+Suppose we want to show a combination of spatial and temporal data. The geographic data is important, but the location on a map is not the most important feature. As an example, consider these data from Statistics Canada on cases of COVID-19 in 5 regions of Canada. In the code below I select the number of cases attributed to community exposure, broken down into age classes and geographic regions. The number of cases is presented as a shade of blue using `geom_tile`.
 
 ```{r covid-data, cache=TRUE}
 covid <- cansim::get_cansim("13-10-0775-01")
@@ -46,7 +46,7 @@ covid_ss3 |>
   theme(axis.text.x = element_text(angle = 90))
 ```
 
-A second approach is to group the rows and columns so that similar patterns are side by side. This can be accomplished with `tidyheatmap` and using the `cluster_rows` and `cluster_cols` options.
+A second approach is to group the rows and columns so that similar patterns are side by side. This can be accomplished with the function `tidyheatmap` from the package `tidyheatmaps`, using the `cluster_rows` and `cluster_cols` options.
 
 
 ```{r message=FALSE}
@@ -55,18 +55,20 @@ covid_ss3 |>
               cluster_rows = TRUE, cluster_cols = TRUE)
 ```
 
-From this analysis you can tell that the number of cases is structured by age (see the tree on left side of the plot) and geographically. The number of people in each region is very different, so you might want to account for that in some way. One approach would be to compute the cases per capita in each region, but I don't have those data handy. An alternative is to allocate the number of cases to age classes as proportions, by dividing the number of cases in each region and age group by the total in each region. We can use `scale` to accomplish that scaling. Now the color represents the proportion of COVID-19 cases in each age class, scaled within a region.
+From this analysis you can tell that the number of cases is structured by age (see the tree on left side of the plot) and geographically. The number of people in each region is very different, so you might want to account for that in some way. One approach would be to compute the cases per capita in each region, but I don't have those data handy. An alternative is to allocate the number of cases to age classes as proportions, by dividing the number of cases in each region and age group by the total in each region. We can do that with a grouped `mutate`. Now the color represents the proportion of COVID-19 cases in each age class within a region.
 
-```{r message=FALSE, }
+```{r message=FALSE}
 covid_ss3 |>
-  tidyheatmap(rows = `Age group`, columns = `GEO`, values = VALUE,
-              cluster_rows = TRUE, cluster_cols = TRUE, 
-              scale = "column")
+  group_by(GEO) |>
+  mutate(proportion = VALUE / sum(VALUE)) |>
+  ungroup() |>
+  tidyheatmap(rows = `Age group`, columns = `GEO`, values = proportion,
+              cluster_rows = TRUE, cluster_cols = TRUE)
 ```
 
-Matching the previous visualization, we see that the proportion of cases is higher in people age 60 and older compared to younger groups. We now also see that the highest proportion of cases (about 20% or more) was in individuals aged 80 and over in Quebec and in the 20-29 age group in BC and Yukon. The distribution of cases across ages was most similar between Ontario + Nunavut and BC + Yukon.
+Matching the previous visualization, we see that in most regions the proportion of cases is lower in people aged 60 and older compared to younger groups. We now also see that Quebec is different from the other regions: the largest share of its cases was in individuals aged 80 and over. The tree at the top of the plot shows which regions have the most similar distributions of cases across ages.
 
-Change the `scale` option to `row`. Make a guess about what the heatmap will show before you draw the figure.
+The `tidyheatmap` function also has a `scale` option. Using `scale = "column"` or `scale = "row"` converts the values in each column or row to z-scores (subtract the mean and divide by the standard deviation), so the colours show which values are above or below average, not proportions. Add `scale = "row"` to the plot. Make a guess about what the heatmap will show before you draw the figure.
 
 ## Specialized maps of the USA
 
@@ -95,7 +97,7 @@ For these reasons, you should consider alternatives to maps even when your data 
 In addition to `tidyverse` I've used the following packages:
 
 * `cansim` for Statistics Canada data
-* `tidyheatmaps` 
+* `tidyheatmaps` for heatmaps with clustered rows and columns
 * `statebins` for drawing maps with one block per state
 
 ## Further reading
