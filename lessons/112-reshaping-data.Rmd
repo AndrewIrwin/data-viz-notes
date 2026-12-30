@@ -34,7 +34,7 @@ Now we can see the data and it's not too large, the reshaping problem is clearer
 t1 |> pivot_wider(names_from = year, values_from = median_life_expectancy)
 ```
 
-I'll give you an advanced peek at table formatting skills from the next lesson to make this look a bit better:
+I'll give you an advance peek at table formatting skills from the next lesson to make this look a bit better:
 
 ```{r}
 t2 <- t1 |> pivot_wider(names_from = year, values_from = median_life_expectancy)
@@ -48,7 +48,7 @@ t2 |> rename(Continent = continent) |>
 
 ## Pivot longer
 
-Sometimes data a provided in a "wide" format, like the summary table above. This is often very convient for data entry and visual inspection. Suppose you wanted to use the years in the table shown above as a aesthetic in a plot, or a grouping variable in a summarise operation. You can't! So you might want to pivot the table to make it longer.
+Sometimes data are provided in a "wide" format, like the summary table above. This is often very convenient for data entry and visual inspection. Suppose you wanted to use the years in the table shown above as an aesthetic in a plot, or a grouping variable in a summarise operation. You can't! So you might want to pivot the table to make it longer.
 
 `pivot_longer` undoes the `pivot_wider` operation. You need to give the set of variables to be stacked and a name for the new variable to be filled with those column headings. Here's how to perform the inverse of the `pivot_wider` shown above. You can describe a sequence of variables by giving the first one, a colon (`:`), and the last one. Since our variable names are just numbers (which are not standard column names in data tables), we need to put backticks around them. (The plain expression 1987:2007 would be interpreted quite differently by R. Try it in the console. )
 
@@ -72,7 +72,7 @@ who_long <- who |> pivot_longer(new_sp_m014:newrel_f65, names_to = "category", v
 head(who_long)
 ```
 
-the original data had 7240 observations and 60 columns (4 that we've kept and 56 that we have pivoted). As a result our new table `who_long` has 6 columns (4+2) and 56 x 7240 = 405,440 rows. Let's see how many of the count data are missing.
+The original data had 7240 observations and 60 columns (4 that we've kept and 56 that we have pivoted). As a result our new table `who_long` has 6 columns (4+2) and 56 x 7240 = 405,440 rows. Let's see how many of the count data are missing.
 
 ```{r}
 who_long |> summarize(count_NA = sum(is.na(counts)))
@@ -117,7 +117,7 @@ Sometimes you will want to do the reverse operation: combining two or more colum
 ## Suggested reading
 
 * R4DS [Section 12.3 Pivoting](https://r4ds.had.co.nz/tidy-data.html#pivoting)
-* R4DS [Sextion 12.4 Separate and Unite](https://r4ds.had.co.nz/tidy-data.html#separating-and-uniting)
+* R4DS [Section 12.4 Separate and Unite](https://r4ds.had.co.nz/tidy-data.html#separating-and-uniting)
 * Vignette on [kableExtra](https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html) for formatting tables. See the next lesson for a lot more on this topic.
 * Vignette on [stringr](https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html) for manipulating text variables.
 

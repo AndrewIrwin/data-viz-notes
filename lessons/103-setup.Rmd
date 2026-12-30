@@ -44,13 +44,13 @@ R and Rstudio are available on Dalhousie computer labs, but the git version cont
 
 ## Packages
 
-You are not done downloading and installing software yet! Most of the tools we will use with R are distributed as add-on packages. These are bundles of software that add new functions to R. There are three steps to use a pacakge:
+You are not done downloading and installing software yet! Most of the tools we will use with R are distributed as add-on packages. These are bundles of software that add new functions to R. There are three steps to use a package:
 
 * Install the package (done only once)
 * Tell R you will be using the package (done each time you start R)
 * Learn how to use the package (a major goal of this course)
 
-I install new packages all the time on my machine. Right now I have 546 installed. It's also common to update to new versions. Rstudio trys to help you identify packages you need to install -- we'll see how later on. An optional task for today is to install packages suggested by Healy in his [Preface](https://socviz.co/index.html#install). (We'll use lots more packages than this, but this is a good start.) Cut and paste the following R code into the window marked "Console" in Rstudio.
+I install new packages all the time on my machine. Right now I have 546 installed. It's also common to update to new versions. Rstudio tries to help you identify packages you need to install -- we'll see how later on. An optional task for today is to install packages suggested by Healy in his [Preface](https://socviz.co/index.html#install). (We'll use lots more packages than this, but this is a good start.) Cut and paste the following R code into the window marked "Console" in Rstudio.
 
 ```
 my_packages <- c("tidyverse", "broom", "coefplot", "cowplot",
@@ -66,7 +66,7 @@ install.packages(my_packages)
 
 ## Github
 
-Github is a web service for sharing and publishing github repositories and many related services. We will learn more about using the service in later lessons.
+Github is a web service for sharing and publishing git repositories and many related services. We will learn more about using the service in later lessons.
 
 ## Exercises
 

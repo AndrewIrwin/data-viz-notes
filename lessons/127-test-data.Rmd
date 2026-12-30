@@ -41,7 +41,7 @@ What kinds of errors can appear in data?
 
 * Misspellings, upper/lower case inconsistency, extra spaces
 * Duplicated observations
-* Miss-coded missing data (writing -999 or 0 instead of NA)
+* Miscoded missing data (writing -999 or 0 instead of NA)
 * Inconsistently formatted dates and times
 * Impossible values arising from typographical errors
 * Data in wrong columns
@@ -63,7 +63,7 @@ What do you do with errors?
 
 * Keep original data, so you can revert the change in case of a misunderstanding
 * Log changes and describe error
-* Write tests to check for future errros
+* Write tests to check for future errors
 * Communicate with the people who collected the data and the people who will receive the analysis
 
 ### Sample data to test
@@ -103,7 +103,7 @@ jelly |> miss_var_summary() |>
   kable() |> kable_styling(full_width = FALSE)
 ```
 
-Are those missing values are a problem? I might choose not to care about the person who collected the data (initials), but a missing flavour or accuracy is a big problem!
+Are those missing values a problem? I might choose not to care about the person who collected the data (initials), but a missing flavour or accuracy is a big problem!
 
 The `dlookr` package provides a similar table, plus it adds a count of the number of distinct values for each variable.
 
@@ -115,10 +115,10 @@ We still don't know what most of these variables mean, but already one thing sho
 
 ## Data quality assurance
 
-You can get report on your data using the `pointblank` package. (See the documentation linked in further reading for examples.) Let's test a few things:
+You can get a report on your data using the `pointblank` package. (See the documentation linked in further reading for examples.) Let's test a few things:
 
 * are any values of the accuracy variable not 0 or 1?
-* is reaction time and trial_number numeric? (We know the answer already, but I'll show how to test this condition.)
+* are reaction time and trial_number numeric? (We know the answer already, but I'll show how to test this condition.)
 * are there any negative reaction times?
 * are all the rows distinct? (It's unlikely, but not impossible to get the same result twice.)
 
@@ -243,7 +243,7 @@ my_jelly |> group_by(flavour, group, accuracy) |>
 ```
 
 
-## Do you calculations two different ways
+## Do your calculations two different ways
 
 Suppose we weren't really confident that we knew what `mean` does? Even simple functions like `sd` (for standard deviation) and `median` might not do what you think they should. How can we check it? Let's write our own function based on sum, length, and division.
 
@@ -260,14 +260,14 @@ my_jelly |> group_by(flavour,
 
 Excellent! We got the same answers.
 
-That's an introduction to testing calculations. These are good checks to make as you calculate and test your analysis. The next step is to write computer code that checks your answers as well, by giving sample data to your calculation code along with the known answers. There is a package (of course!) for helping with that: `testthat` and `tinytest` (links below). We won't be using these in the course, but you should take time to learn about them after the course.
+That's an introduction to testing calculations. These are good checks to make as you calculate and test your analysis. The next step is to write computer code that checks your answers as well, by giving sample data to your calculation code along with the known answers. There are packages (of course!) for helping with that: `testthat` and `tinytest` (links below). We won't be using these in the course, but you should take time to learn about them after the course.
 
 ## At the end of your analysis
 
 * Provide a relatively simple dataset together with analysis results that can be used to verify your code is working the same way in the future, or that someone who develops a new way of analysing the data can use for comparison
 * Document any testing processes you used for your data and for your computer code so that later users will know what problems you looked for
 * Document any problems you found in the data and what steps you took to fix the problems
-* Describe any weaknesses in your method which anticipate might cause problems for future users
+* Describe any weaknesses in your method which you anticipate might cause problems for future users
 
 ## Lessons for this course
 

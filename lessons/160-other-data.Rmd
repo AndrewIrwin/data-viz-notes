@@ -45,7 +45,7 @@ RAM you can access, you just know the capacity of the service for long-term stor
 
 We have used comma separated values (CSV) format data throughout the course because the 
 format is very widely used and easy to understand. There are some drawbacks to this format
-which can been addressed by storing tidy table data in other formats when saving data to files on 
+which can be addressed by storing tidy table data in other formats when saving data to files on 
 a disk. Regardless of the long-term storage format, we aim to use the same tools in R to work
 with the data (data tables, tidyverse functions), but there are some special details when working 
 with very large data, even data that are too large for your computer's working storage.
@@ -147,16 +147,16 @@ count(flights)
 You should notice that there are common variables between some pairs of tables:
 
 * airplanes and flights have codes to identify each airplane (tailnum)
-* airports and flights three letter codes for airports (faa, origin, dest)
+* airports and flights have three letter codes for airports (faa, origin, dest)
 * airlines and flights have two letter codes for the airline (carrier)
 
 These allow the details of each airport, airline, and airplane to be connected
-to data about each flights.
+to data about each flight.
 
 We can use these tables to find all the United Airlines ("UA") flights to Minneapolis ("MSP")
-on an Embrarer 145 (EMB-145, EMB-145LR, EMB-145XR).
+on an Embraer 145 (EMB-145, EMB-145LR, EMB-145XR).
 
-First, let's get the United Airlines flights to Minneapolis (operated by their subsiduary ExpressJet Airlines Inc.):
+First, let's get the United Airlines flights to Minneapolis (operated by their subsidiary ExpressJet Airlines Inc.):
 
 ```{r}
 flights_ev_msp <- flights |> filter(carrier == "EV", dest == "MSP")
@@ -232,7 +232,7 @@ names(data2$owner)
 names(data2$license)
 ```
 
-You can get the type of each column using `typeof` and `sapply`; a column of type list in this example means that column is made of up of tables.
+You can get the type of each column using `typeof` and `sapply`; a column of type list in this example means that column is made up of tables.
 
 ```{r eval=FALSE}
 sapply(data2, typeof)
@@ -256,7 +256,7 @@ The CSV format has several drawbacks
 * there are no standard conventions for variable names, beyond the fact that usually -- but not always -- the names are given on a single line,
 * if a text value in a column has a comma in it (for example, an address), then quotation marks are usually used to delineate the content of the column, but then special "escaping" notation is needed to include a quotation mark in text data, and these mechanisms are not always implemented well or correctly,
 * in some locales, a different separator is used (e.g., a semicolon or tab) and number formatting can differ (the decimal separator can be a period or a comma), 
-* since the file is stored as text, the way the text is encoded will depend on the (human) language used and the country or "locale" where the computer is used, complicating retrieval of the data for someone from another locale,and
+* since the file is stored as text, the way the text is encoded will depend on the (human) language used and the country or "locale" where the computer is used, complicating retrieval of the data for someone from another locale, and
 * large files are relatively slow to read compared to some other formats.
 
 We will explore two ways of providing metadata for a CSV file, focusing on variable names, data
@@ -275,7 +275,7 @@ The metadata includes
 Here is an example using two tables from the palmerpenguins package.
 
 ```{r}
-# remotes::install_github("frictionlessdata/frictionless-r") # or order version from CRAN
+# remotes::install_github("frictionlessdata/frictionless-r") # or older version from CRAN
 library(frictionless)  
 # dir.create(here::here("lessons/static/L160"), recursive=TRUE, showWarnings = FALSE)
 # write_csv(penguins, here::here("lessons/static/L160", "penguins.csv"))
@@ -336,7 +336,7 @@ The [csvwr](https://robsteranium.github.io/csvwr/) library implements parts of t
 As with frictionless data, the metadata is stored in an accompanying json document and describes
 
 * the csv dialect (i.e. the choice of field separator or quoting characters),
-* short and descrpitive variable names,
+* short and descriptive variable names,
 * data types for each variable.
 
 Here is an example of creating and reading a CSVW file:
@@ -408,7 +408,7 @@ df <- df |> as_tibble(.name_repair = "unique")
 names(df) <- letters[1:10]
 
 # parquet compresses data on columns, try the nycflights13 data with 6.4m "entries" (336,776 observations of 19 variables)
-# 4.8 MB parquet, 9.9 MV feather, 29.6 MB csv, 7.9 MB csv.gz, 21.1 MB SQLite
+# 4.8 MB parquet, 9.9 MB feather, 29.6 MB csv, 7.9 MB csv.gz, 21.1 MB SQLite
 # df <- nycflights13::flights
 
 write_parquet(df, "static/L160/test.gz.parquet", compression="gzip")
@@ -478,6 +478,6 @@ In addition to the `tidyverse` and `palmerpenguins`, in this lesson I have used
 * rOpenSci has a package [deposits](https://docs.ropensci.org/deposits/index.html) to help ensure data submitted to repositories are complete and well documented
 * Another approach to improving CSV files is the CSV on the Web (CSVW) r package: [CSVWR](https://robsteranium.github.io/csvwr/)
 * The R4DS chapters on [databases](https://r4ds.hadley.nz/databases), [arrow format](https://r4ds.hadley.nz/arrow), and [hierarchical data](https://r4ds.hadley.nz/rectangling). In particular the chapter on hierarchical data has advice on working with JSON files.
-* More a more detailed approach to metadata, see [Dataspice](https://annakrystalli.me/rrresearchACCE20/dataspice.html)
+* For a more detailed approach to metadata, see [Dataspice](https://annakrystalli.me/rrresearchACCE20/dataspice.html)
 * Yet another approach to metadata is implemented by the [yamlet](https://cran.r-project.org/web/packages/yamlet/vignettes/yamlet-introduction.html) package
 

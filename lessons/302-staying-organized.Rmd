@@ -11,7 +11,7 @@ When you use an application on a desktop computer you are usually invited to giv
 
 What do all these words ([save](https://en.wikipedia.org/wiki/Persistence_(computer_science)), [file](https://en.wikipedia.org/wiki/Computer_file), [folder](https://en.wikipedia.org/wiki/Directory_(computing)) ) mean? I need to explain some of these ideas because we will be managing a lot of files --- for both our writing and finding the data we want to use.
 
-To [save](https://www.dictionary.com/browse/save) data means that you want to keep it safe against loss. Work done in many applications is temporary -- it will be lost if you quit the application -- unless you save the data. A [file](https://www.dictionary.com/browse/file) is a place on the computer where you store your data. Usually files are identified by their file name. Since a computer has a vast number of files, its convenient to put related files together in a [folder](https://www.dictionary.com/browse/folder) or directory. Again there are many folders, so folders are placed inside other folders. Files and folders are references to [old physical storage technology](https://en.wikipedia.org/wiki/Filing_cabinet) for paper.  When you save data to a file in a folder on your computer, it's important to remember where you put it so that you can find it again! This all sounds mundane, but picking good names for files and folders to store them in is [surprisingly tricky](https://www.data.cam.ac.uk/data-management-guide/organising-your-data)[^1]. It's well worth a bit of time to develop some easy to use habits.
+To [save](https://www.dictionary.com/browse/save) data means that you want to keep it safe against loss. Work done in many applications is temporary -- it will be lost if you quit the application -- unless you save the data. A [file](https://www.dictionary.com/browse/file) is a place on the computer where you store your data. Usually files are identified by their file name. Since a computer has a vast number of files, it's convenient to put related files together in a [folder](https://www.dictionary.com/browse/folder) or directory. Again there are many folders, so folders are placed inside other folders. Files and folders are references to [old physical storage technology](https://en.wikipedia.org/wiki/Filing_cabinet) for paper.  When you save data to a file in a folder on your computer, it's important to remember where you put it so that you can find it again! This all sounds mundane, but picking good names for files and folders to store them in is [surprisingly tricky](https://www.data.cam.ac.uk/data-management-guide/organising-your-data)[^1]. It's well worth a bit of time to develop some easy to use habits.
 
 [^1]: Most guides you find for organizing files emphasize the use of version numbers in file names. There is a better way -- see the lesson on version control!
 
@@ -23,9 +23,9 @@ Here are some suggestions to help you get and stay organized.
 
 When you first start learning a computing tool like R, most people just put their files in "Downloads" or "Documents" or even on the "Desktop" with no particular thought to names or organization. This is fine when you are first experimenting, but it quickly gets out of control, especially when you want to keep one project separate from another, add data files, or want to share files with a collaborator.
 
-Whenever you start a new project, such as a course, create a folder with an easy to understand name like "STAT2430" or "Data-Visualization". Spaces in file names in general are fine, but if you plan to share files with others its usually best to use a dash (`-`) or underscore (`_`) instead of spaces, since spaces in file names cause problems with some computing tools. 
+Whenever you start a new project, such as a course, create a folder with an easy to understand name like "STAT2430" or "Data-Visualization". Spaces in file names in general are fine, but if you plan to share files with others it's usually best to use a dash (`-`) or underscore (`_`) instead of spaces, since spaces in file names cause problems with some computing tools. 
 
-As soon as you start work on a new project, you should give some thought to [backups](https://www.worldbackupday.com/en) too. I put project folders in '[Dropbox](https://help.dropbox.com/sync/sync-overview)' or '[OneDrive](https://support.microsoft.com/en-us/office/sync-with-onedrive-bb89981b-e382-4969-b8fd-d413a90b6db3)' and use their automatic synchonization feature to reduce the chance of losing my work.
+As soon as you start work on a new project, you should give some thought to [backups](https://www.worldbackupday.com/en) too. I put project folders in '[Dropbox](https://help.dropbox.com/sync/sync-overview)' or '[OneDrive](https://support.microsoft.com/en-us/office/sync-with-onedrive-bb89981b-e382-4969-b8fd-d413a90b6db3)' and use their automatic synchronization feature to reduce the chance of losing my work.
 
 
 ## Sub-projects
@@ -34,7 +34,7 @@ For each component of a project, create a new folder (directory) called somethin
 
 You can choose to start using version control with the project. I suggest you do! Version control on your local machine takes very little extra effort and can be really handy if (when!) you delete something you didn't mean to, or decide to undo a whole bunch of changes that didn't work out the way you hoped. This works on your own computer -- no need to use github.
 
-A project encourages you keep all your files together in the same place. Rstudio will remember which files were open when you quit and re-open them for you. It makes the process of switching from one project to another much easier. You can have two different Rstudio sessions open in different windows at the same time. Each R session has its own window and workspace and operates completely independently of any other R session you have open. I suggest you don't mix files from multiple projects in an R session; that works against your effort to stay organized.
+A project encourages you to keep all your files together in the same place. Rstudio will remember which files were open when you quit and re-open them for you. It makes the process of switching from one project to another much easier. You can have two different Rstudio sessions open in different windows at the same time. Each R session has its own window and workspace and operates completely independently of any other R session you have open. I suggest you don't mix files from multiple projects in an R session; that works against your effort to stay organized.
 
 
 ## Files and Folders
@@ -49,7 +49,7 @@ It's helpful to create informative names for files. If two files are related, us
 ## Resources
 
 * Healy. Appendix. [Managing projects and files](https://socviz.co/appendix.html#managing-projects-and-files)
-* How to avoid using directory paths that won't exist on someone else's computer when you share files by using the [Here pacakge](https://here.r-lib.org/) ([github](https://github.com/jennybc/here_here)).
+* How to avoid using directory paths that won't exist on someone else's computer when you share files by using the [Here package](https://here.r-lib.org/) ([github](https://github.com/jennybc/here_here)).
 * R for Data Science notes on [scripts](https://r4ds.hadley.nz/workflow-scripts.html) and  [projects](https://r4ds.hadley.nz/workflow-scripts.html)
 * If you are worried about versions of packages changing, you can keep track of the packages you used and their versions using [checkpoint](https://github.com/RevolutionAnalytics/checkpoint) or [packrat](http://rstudio.github.io/packrat/)
 

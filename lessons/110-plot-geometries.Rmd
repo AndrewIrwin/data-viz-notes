@@ -18,7 +18,7 @@ This lesson will introduce you to a large number of geometries. Web sites such a
 
 There is an important relationship between the data available to you and the best way to visualize the data. The key factors are
 
-* the types of variables: cateogorical and quantitative
+* the types of variables: categorical and quantitative
 * the number of variables (one or two of one type, more than two of one type, both types)
 * the number of observations (a few, many, or a huge number)
 
@@ -34,13 +34,13 @@ library(patchwork) # for combining visualizations
 
 I've defined a theme to make text a bit bigger than normal and remove the gray background from the figures.
 
-```{r]
+```{r}
 my_theme <- theme_bw() + theme(text=element_text(size=14))
 ```
 
 ## One categorical variable
 
-Bar charts are commonly used to summarize the number of observations of each level in cateogorical variables. Bars cab be drawn vertically or horizontally, as determined by the aesthetic mapping.
+Bar charts are commonly used to summarize the number of observations of each level in categorical variables. Bars can be drawn vertically or horizontally, as determined by the aesthetic mapping.
 
 ```{r}
 p1 <- penguins |> ggplot(aes(x = species)) + geom_bar() + my_theme
@@ -50,7 +50,7 @@ p1 + p2
 
 ## Multiple categorical variables
 
-With two categories (species and island), you can use colours for one and the x-axis for the other. The three visualizations below all use the same data. The variable used for colour can be shown as total counts divided into cateogries by stacking (panel A), by stacked proportions (B), or by side-by-side bars (C). Choose the layout that best highlights the point you want to make. (The label on panel B is incorrect; it's the proportion found on each island.)
+With two categories (species and island), you can use colours for one and the x-axis for the other. The three visualizations below all use the same data. The variable used for colour can be shown as total counts divided into categories by stacking (panel A), by stacked proportions (B), or by side-by-side bars (C). Choose the layout that best highlights the point you want to make. (The label on panel B is incorrect; it's the proportion found on each island.)
 
 ```{r}
 p1 <- penguins |> ggplot(aes(x = species, fill=island)) + geom_bar() + my_theme
@@ -109,7 +109,7 @@ p1 + p2 + plot_layout(guides = "collect")
 
 ## Two quantitative variables
 
-The most common way to show two quantitative variables is the scatter plot. These are often read as implying a cause-and-effect relationship, perhaps because of the way the x and y axes are used in math class. These plots are simply showing data. Sometimes it is worth swapping your x and y asthetics, just to change your perspective.
+The most common way to show two quantitative variables is the scatter plot. These are often read as implying a cause-and-effect relationship, perhaps because of the way the x and y axes are used in math class. These plots are simply showing data. Sometimes it is worth swapping your x and y aesthetics, just to change your perspective.
 
 If data for the x or y aesthetic is missing, the point is not shown. Discrete scales (colours and shapes) can show missing data easily. By default a missing value used for colour is shown in gray and a missing value for shape is not shown. Sex is missing for some penguins, so here I show how to pick a shape for those observations.
 

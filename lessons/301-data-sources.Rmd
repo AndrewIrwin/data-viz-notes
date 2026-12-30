@@ -102,7 +102,7 @@ cpi %>% filter(`Products and product groups` == "All-items",
 
 ### Causes of death worldwide
 
-[Our world in data](https://ourworldindata.org/) has many compliations of data across many countries. [Here](https://ourworldindata.org/causes-of-death) is a table listing causes of death over time and countries. There is a link to a csv file on that page that can be easily read with R. As is often the case, this is a large table (nearly 7000 observations of 37 variables). You will need to explore the data a bit to understand it. Here is one simple plot that can be made.
+[Our world in data](https://ourworldindata.org/) has many compilations of data across many countries. [Here](https://ourworldindata.org/causes-of-death) is a table listing causes of death over time and countries. There is a link to a csv file on that page that can be easily read with R. As is often the case, this is a large table (nearly 7000 observations of 37 variables). You will need to explore the data a bit to understand it. Here is one simple plot that can be made.
 
 ```{r}
 death <- read_csv("static/annual-number-of-deaths-by-cause.csv", guess_max = 10000)

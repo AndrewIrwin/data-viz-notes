@@ -64,7 +64,7 @@ gapminder |> filter(year == 2007) |>
   ggplot(aes(y=lifeExp, x=gdpPercap)) + 
   geom_point() +
   scale_x_continuous(trans = "log2") +
-  xlab("Income per person, GCP/capita in $/year adjusted for inflation and prices") + 
+  xlab("Income per person, GDP/capita in $/year adjusted for inflation and prices") + 
   ylab("") + 
   ggtitle("Life Expectancy (2007)") 
 ```
@@ -78,7 +78,7 @@ gapminder |> filter(year == 2007) |>
   ggplot(aes(y=lifeExp, x=gdpPercap, color=continent)) + 
   geom_point() +
  scale_x_continuous(trans = "log2") +
-  xlab("Income per person, GCP/capita in $/year adjusted for inflation and prices") + 
+  xlab("Income per person, GDP/capita in $/year adjusted for inflation and prices") + 
   ylab("") + 
   ggtitle("Life Expectancy (2007)") 
 ```
@@ -91,7 +91,7 @@ gapminder |> filter(year == 2007) |>
   geom_point(alpha=0.5) +
   geom_point(shape=1, color="black") +
   scale_x_continuous(trans = "log2") +
-  xlab("Income per person, GCP/capita in $/year adjusted for inflation and prices") + 
+  xlab("Income per person, GDP/capita in $/year adjusted for inflation and prices") + 
   ylab("") + 
   ggtitle("Life Expectancy (2007)") +
   scale_color_manual(values = c("blue", "green", "pink", "yellow", "red")) 
@@ -105,7 +105,7 @@ gapminder |> filter(year == 2007) |>
   geom_point(alpha=0.5) +
   geom_point(shape=1, color="black") +
   scale_x_continuous(trans = "log2") +
-  xlab("Income per person, GCP/capita in $/year adjusted for inflation and prices") + 
+  xlab("Income per person, GDP/capita in $/year adjusted for inflation and prices") + 
   ylab("") + 
   ggtitle("Life Expectancy (2007)") +
   scale_color_manual(values = c("blue", "green", "pink", "yellow", "red")) +
@@ -166,7 +166,7 @@ gapminder |> filter(year == 2007) |>
   geom_point(shape=1, color="black") +
   geom_label_repel(aes(label=country), data = gapminder |> filter(year ==2007, country=="Canada"), color="black", fill="green", 
                    segment.size=1, segment.color="green", box.padding=3) +
-  xlab("Income per person, GCP/capita in $/year adjusted for inflation and prices") + 
+  xlab("Income per person, GDP/capita in $/year adjusted for inflation and prices") + 
   ylab("") + 
   ggtitle("Life Expectancy (2007)") +
   scale_color_manual(values = c("blue", "green", "pink", "yellow", "red")) +

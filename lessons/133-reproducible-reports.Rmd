@@ -25,7 +25,7 @@ You may have had the experience during the course of preparing your work, trying
 
 We have stressed the value of communication in this course. For some purposes you will just want to communicate by sending someone your report. When you work in a team, communication is not just about the rendered report, but it includes the instructions needed to recreate the report. Quarto is great for this. Most analyses will require more than just one quarto file. They will require data. This is why we have also learned to use R projects, version control, and to share files using GitHub. Now you can write a document to show someone else how to reproduce your work, from gathering data to making a report, and you can be confident that they will be able to make all the steps work and even add to your work in a time-efficient way.
 
-## What are barriers to reproducibility and how I can overcome them?
+## What are barriers to reproducibility and how can I overcome them?
 
 ### File paths
 
@@ -35,13 +35,13 @@ If you have a complex project, you will have multiple directories (or folders), 
 
 because there is no way that will work on someone else's computer! If you reorganize your Documents folder, it won't even work on your computer! What should you do instead?
 
-We have been using R packages and organizing all files for a project in a folder (and sub-folders) created just for that project. This is a good first step. The `here` package provides a useful function that allows you refer to a file relative to the directory where your `.Rproj` file is stored. This is [important](https://malco.io/2018/11/05/why-should-i-use-the-here-package-when-i-m-already-using-projects/) to make your R code work on someone else's computer. Here's how you use it:
+We have been using R packages and organizing all files for a project in a folder (and sub-folders) created just for that project. This is a good first step. The `here` package provides a useful function that allows you to refer to a file relative to the directory where your `.Rproj` file is stored. This is [important](https://malco.io/2018/11/05/why-should-i-use-the-here-package-when-i-m-already-using-projects/) to make your R code work on someone else's computer. Here's how you use it:
 
     my_data <- read_csv(here("data", "annual-number-of-deaths-by-cause.csv"))
 
 This tells R to find a folder called `data` in your project, then look for a file called `annual-number-of-deaths-by-cause.csv` in that folder. If this code works on your computer, with your R project, and you give the whole folder to a collaborator, you don't need to worry how they organize their files.
 
-Sometimes you will think a dataset is too large to put in your project folder. Or the data may be used by multiple projects, and you don't want to have multiple copies. What should you do? The best options are: put the common data files in a GitHub repository (public or private), deposit the data in an online repository such as [osf.io](https://osf.io/), or create an [R data package](https://r-pkgs.org/data.html) of your own to manage the data on your computer and the computers of your collaborators. The R data package can be pubic, available to anyone, or you can keep it completely private on your own computer. All of these methods have the advantage of separating the data collection and validating process from the analysis and visualization process. Which method you prefer will depend on many factors including the size of the data, how often it changes, whether it is public, or if you are allowed to redistribute it.
+Sometimes you will think a dataset is too large to put in your project folder. Or the data may be used by multiple projects, and you don't want to have multiple copies. What should you do? The best options are: put the common data files in a GitHub repository (public or private), deposit the data in an online repository such as [osf.io](https://osf.io/), or create an [R data package](https://r-pkgs.org/data.html) of your own to manage the data on your computer and the computers of your collaborators. The R data package can be public, available to anyone, or you can keep it completely private on your own computer. All of these methods have the advantage of separating the data collection and validating process from the analysis and visualization process. Which method you prefer will depend on many factors including the size of the data, how often it changes, whether it is public, or if you are allowed to redistribute it.
 
 ### Finding and installing R packages
 
@@ -99,7 +99,7 @@ Rendering (quarto, or knitting for Rmd) a document usually stops when an error i
 1 + "A"
 ```
 
-You can output graphics in multiple file formats by adding `dev = c("png", "pdf")` (and other formats) to the chunk options. These files will be deleted unless you [reqest they be kept](https://bookdown.org/yihui/rmarkdown-cookbook/keep-files.html#keep-files), which is easily done by caching the results of at least one code chunk.
+You can output graphics in multiple file formats by adding `dev = c("png", "pdf")` (and other formats) to the chunk options. These files will be deleted unless you [request they be kept](https://bookdown.org/yihui/rmarkdown-cookbook/keep-files.html#keep-files), which is easily done by caching the results of at least one code chunk.
 
 ```{r cache_test_2, cache=TRUE, dev=c('png', 'pdf')}
 mpg |> ggplot(aes(displ, hwy)) + geom_point()
@@ -118,7 +118,7 @@ You can also stop the code from being evaluated by setting `eval=FALSE`.
 
 If you have multiple lines of code with output in your chunk, the knitted document will contain several blocks of code and output with space between the blocks. These blocks can be combined into one by setting `collapse=TRUE`.
 
-R code that is formatted in standardized way is easier for others to read. You can get your code automatically reformatted using `tidy=TRUE` and the `formatR` package. The `styler` package is another approach to automatic reformatting of R code. Use `tidy='styler'` in the code chunk options.
+R code that is formatted in a standardized way is easier for others to read. You can get your code automatically reformatted using `tidy=TRUE` and the `formatR` package. The `styler` package is another approach to automatic reformatting of R code. Use `tidy='styler'` in the code chunk options.
 
 You can change the size of a figure using `fig.width = 6` and `fig.height = 4` where 6 and 4 are lengths in inches. You can also use `out.width="85%"` to set the width of the figure as a proportion of the document width. You can center a figure horizontally using `fig.align='center'`.
 
@@ -175,7 +175,7 @@ What does using other tools have to do with making your work reproducible? Quart
 
 In addition to `tidyverse` and `gapminder`, code in this lesson uses the packages
 
-* `report` which is availbale on github and can be installed using `remotes::install_github("easystats/report")` for the `cite_packages` function,
+* `report` which is available on github and can be installed using `remotes::install_github("easystats/report")` for the `cite_packages` function,
 * `here` to help find files in a project, even when you move the project to a new computer,
 * `styler` for formatting R code,
 * `dbplyr` and `RSQLite` for working with databases.

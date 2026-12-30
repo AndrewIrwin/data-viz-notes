@@ -19,9 +19,9 @@ There are existing conventions for the use of colour in many disciplines. For ex
 
 ## How will the colour be displayed?
 
-Your visualizations will most likely be displayed in one of three ways: on a computer monitor up to one meter from one person's eyes, on a projector many metres away from the eyes of a group of people, or on paper. Within each of these media, there is considerable variation -- computer montors differ in how they display colour, projectors may be located in a bright or dark room, and paper can be matte or glossy -- but the differences across these media are huge.
+Your visualizations will most likely be displayed in one of three ways: on a computer monitor up to one meter from one person's eyes, on a projector many metres away from the eyes of a group of people, or on paper. Within each of these media, there is considerable variation -- computer monitors differ in how they display colour, projectors may be located in a bright or dark room, and paper can be matte or glossy -- but the differences across these media are huge.
 
-When you look at a visualation on your own computer monitor, you are able to perceive fine colour differences and small features such as relatively minor differences in line thickness and symbol size. Many of these differences are "washed out" when images are displayed on a projector, either because of the projector itself or because of the environment in the room such as other light sources or the distance between the image and the observer. Light colours will look nearly white and various dark colours will be difficult to distinguish when projected. The differences that arise when colour is printed are even more dramatic. This is partly due to the fact that the mechanism of showing the colour is so different: on a computer display, light shines through a filter or is emitted in a particular colour combination, but on paper, dyes absorb incident light and must be layered and blended together. Yellow-white combinations that look great on a computer display may not work on a sign in front of a business (see figure).
+When you look at a visualization on your own computer monitor, you are able to perceive fine colour differences and small features such as relatively minor differences in line thickness and symbol size. Many of these differences are "washed out" when images are displayed on a projector, either because of the projector itself or because of the environment in the room such as other light sources or the distance between the image and the observer. Light colours will look nearly white and various dark colours will be difficult to distinguish when projected. The differences that arise when colour is printed are even more dramatic. This is partly due to the fact that the mechanism of showing the colour is so different: on a computer display, light shines through a filter or is emitted in a particular colour combination, but on paper, dyes absorb incident light and must be layered and blended together. Yellow-white combinations that look great on a computer display may not work on a sign in front of a business (see figure).
 
 ```{r fig.cap="A store front with a yellow-on-white sign. I bet it looked great on the computer screen.", echo=FALSE}
 knitr::include_graphics("static/kwik-way.jpg")
@@ -34,7 +34,7 @@ In order to use a colour, you must identify it in some way. There are many ways 
 
 On computers, colours are often identified using a particular colour model:
 
-* red-green-blue ([RGB](https://en.wikipedia.org/wiki/RGB_color_model)), which refers to the three colours in the pixels of your montior and the wavelength of greatest sensitivity of the colour sensors in your eye; 
+* red-green-blue ([RGB](https://en.wikipedia.org/wiki/RGB_color_model)), which refers to the three colours in the pixels of your monitor and the wavelength of greatest sensitivity of the colour sensors in your eye; 
 * cyan-magenta-yellow-black ([CMYK](https://en.wikipedia.org/wiki/CMY_color_model)) which refers to the four colours used in basic ("4 colour") printing;
 * hue-saturation-brightness ([HSB](https://en.wikipedia.org/wiki/HSL_and_HSV)), which separates dimensions of perception of colour; 
 * hue-chroma-lightness (HCL), such as the [Munsell](https://en.wikipedia.org/wiki/Munsell_color_system) color system;
@@ -43,13 +43,13 @@ On computers, colours are often identified using a particular colour model:
 A key difference between these schemes is that RGB and CMYK are about mixing different amounts of colour together, while HSB and similar schemes have separate values for very different perceptual features: [hue](https://en.wikipedia.org/wiki/Hue), [saturation](https://en.wikipedia.org/wiki/Colorfulness) (or chroma, colourfulness), and [brightness](https://en.wikipedia.org/wiki/Brightness) (or lightness).
 
 
-While names are required to identify a colour, none of these names are particularly helpful when selecting a colour, as that is a perceptual problem: you need to know what the colour looks like, and what it looks like in combination with other colours you selected. This the the palette problem: what set of colours will you use. The easiest solution to use a palette someone else has created already. A list of many palettes available in R is provided by the [paletteer](https://github.com/EmilHvitfeldt/paletteer) package. These palettes are collected in a GitHub [repository](https://github.com/EmilHvitfeldt/r-color-palettes).
+While names are required to identify a colour, none of these names are particularly helpful when selecting a colour, as that is a perceptual problem: you need to know what the colour looks like, and what it looks like in combination with other colours you selected. This is the palette problem: what set of colours will you use. The easiest solution is to use a palette someone else has created already. A list of many palettes available in R is provided by the [paletteer](https://github.com/EmilHvitfeldt/paletteer) package. These palettes are collected in a GitHub [repository](https://github.com/EmilHvitfeldt/r-color-palettes).
 
 Here are some online interactive tools for selecting colours:
 
 * [Color Brewer 2](https://colorbrewer2.org/) shows a colour palette on a map and lets you select discrete and quantitative scales with options for the hues and number of colours in the palette.
-* [HCL wizard](http://hclwizard.org/hclcolorpicker/) is good tool to famiiarize yourself with the HCL colour encoding
-* [Coolors](https://coolors.co/) emphsizes perceptual and artistic elements you might use to select colours for a palette
+* [HCL wizard](http://hclwizard.org/hclcolorpicker/) is a good tool to familiarize yourself with the HCL colour encoding
+* [Coolors](https://coolors.co/) emphasizes perceptual and artistic elements you might use to select colours for a palette
 
 
 
@@ -77,7 +77,7 @@ penguins |> ggplot(aes(flipper_length_mm, bill_length_mm,
   scale_color_paletteer_d("ggthemes::hc_default")
 ```
 
-To make a custom scale use `scale_color_manual`. You need to give the right number of colours (or some extras which will be ignored), or a function which takes and integer and returns that many colours.
+To make a custom scale use `scale_color_manual`. You need to give the right number of colours (or some extras which will be ignored), or a function which takes an integer and returns that many colours.
 
 ```{r warning=FALSE, dev='svglite'}
 penguins |> ggplot(aes(flipper_length_mm, bill_length_mm, 
@@ -88,11 +88,11 @@ penguins |> ggplot(aes(flipper_length_mm, bill_length_mm,
 
 ## Quantitative variables
 
-Quantitative data can be effectively displayed using colour on a monochromatic scale to show larger-smaller values, but be aware that your ability to convey quantiative values is very limited. Even the apparently simple task of showing the ordering of quantitative values is difficult because you perceive colour and shading in a local context, as demonstrated by the [checker shadow](https://en.wikipedia.org/wiki/Checker_shadow_illusion) illusion. 
+Quantitative data can be effectively displayed using colour on a monochromatic scale to show larger-smaller values, but be aware that your ability to convey quantitative values is very limited. Even the apparently simple task of showing the ordering of quantitative values is difficult because you perceive colour and shading in a local context, as demonstrated by the [checker shadow](https://en.wikipedia.org/wiki/Checker_shadow_illusion) illusion. 
 
 Quantitative data that are separated into positive and negative, or above or below a mean or reference value, are effectively displayed by diverging colour scales (red-blue, green-brown, etc.), sometimes with a neutral colour (white or black) in the middle. One reason this works so well is that it converts a quantitative scale into a categorical two-valued scale, with some residual variation shown with brightness, so be sure that there is a good reason to divide the scale into two classes.
 
-Quantitative data are almost always best shown as position on an axis, so when would you want to use colour brightness to show a quantitative variable? A common reason is that you are putting points on a map (or heatmap) and the location in the visualization is being used to describe the location on the map. A related reason is that you are trying to display a third quantitative varaible. Here we will use the penguin data and show body mass as colour.
+Quantitative data are almost always best shown as position on an axis, so when would you want to use colour brightness to show a quantitative variable? A common reason is that you are putting points on a map (or heatmap) and the location in the visualization is being used to describe the location on the map. A related reason is that you are trying to display a third quantitative variable. Here we will use the penguin data and show body mass as colour.
 
 Quantitative values can be mapped onto colour in a "continuous" way or in a "binned" way. Of course there are only a finite number of colours so this is a matter of degree. Do you want colours to change smoothly (continuously) or do you want a small number of discrete colours (binned). Examples of both are shown below.
 
@@ -144,13 +144,13 @@ penguins |> mutate(highlight =
 
 [Wilke](https://clauswilke.com/dataviz/multi-panel-figures.html#compound-figures) has some excellent ideas about using colour effectively and consistently across figures and in multi-panel figures. Key points are
 
-* if the same information (species, highlights) occurr in multiple figures, use the same colours to mean the same thing in each figure
-* if you have figures that show the data in contrasting ways, for example with species in one figure and no species in a different figure, use **different** colour pallettes in the two figures to avoid confusion.
+* if the same information (species, highlights) occur in multiple figures, use the same colours to mean the same thing in each figure
+* if you have figures that show the data in contrasting ways, for example with species in one figure and no species in a different figure, use **different** colour palettes in the two figures to avoid confusion.
 
 
 ## Annotation to avoid legends
 
-Particularly in a oral presentation you want your figure to be decoded rapidly. A legend off to one side slows down your reader and requires focus to move back and forth between the data and the legend. You can use coloured text labels on the plot to reduce the need for legends.
+Particularly in an oral presentation you want your figure to be decoded rapidly. A legend off to one side slows down your reader and requires focus to move back and forth between the data and the legend. You can use coloured text labels on the plot to reduce the need for legends.
 
 
 ```{r warning=FALSE}
@@ -165,7 +165,7 @@ penguins |> ggplot(aes(flipper_length_mm, bill_length_mm,
 
 ## Colour vision deficiency
 
-You should be aware that not everyone peceives colour in the same way. In particular, avoid combining red and green on the same plot. Here are a few links to help you learn more:
+You should be aware that not everyone perceives colour in the same way. In particular, avoid combining red and green on the same plot. Here are a few links to help you learn more:
 
 * [Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/)
 * [NIH statistics and other data](https://ghr.nlm.nih.gov/condition/color-vision-deficiency)
@@ -197,7 +197,7 @@ In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I'v
 * Colour in Healy [Chapter 8](https://socviz.co/refineplots.html#use-color-to-your-advantage)
 * Colour in Wilke [Chapter 4](https://clauswilke.com/dataviz/color-basics.html)
 * [Which color scale to use?](https://blog.datawrapper.de/which-color-scale-to-use-in-data-vis/) a 4-part blog posting
-* [Paleteer R package](https://github.com/EmilHvitfeldt/paletteer) 
+* [Paletteer R package](https://github.com/EmilHvitfeldt/paletteer) 
 * [Catalog of palettes](https://github.com/EmilHvitfeldt/r-color-palettes)
 * [Color Brewer 2](https://colorbrewer2.org/) interactive website to select and illustrate use of color scales on maps.
 * [HCL wizard](http://hclwizard.org/hclcolorpicker/)

@@ -23,7 +23,7 @@ Opening and closing talk
 Communicating with data
 
 Efficiency
-OptimaiAtion
+Optimization
 Standardization
 
 Binary vs ASCII
@@ -49,9 +49,9 @@ Up goer five
 Simplified English Wikipedia
 
 Why r
-Why not some other langauge
+Why not some other language
 Why not some other data format
-SQL and the tidyvwrse
+SQL and the tidyverse
 NA and -999
 
 

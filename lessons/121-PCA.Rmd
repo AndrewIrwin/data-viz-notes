@@ -164,7 +164,7 @@ penguins_no_na %>%
 ```
 
 
-Here is a customized ggplot of the PCA results. I simplifed the work in the first example by not using the conventional scaling; instead I just picked scales for the arrows that looked good.
+Here is a customized ggplot of the PCA results. I simplified the work in the first example by not using the conventional scaling; instead I just picked scales for the arrows that looked good.
 
 ```{r}
 rotation2 <- pca2 |>
@@ -191,7 +191,7 @@ pca2 |>
 In addition to `tidyverse`, `kableExtra` and `palmerpenguins`, in this lesson we used 
 
 * `broom`
-* `ggfortify` for PCA autoplot. Thera are autoplot methods for many kinds of data analysis, but there is no package with all the `autoplot` functions. Autoplot is a function defined in the tidyverse package, but you often need an additional package. For principal component analysis, you want the autoplot in the packge “ggfortify”.
+* `ggfortify` for PCA autoplot. There are autoplot methods for many kinds of data analysis, but there is no package with all the `autoplot` functions. Autoplot is a function defined in the tidyverse package, but you often need an additional package. For principal component analysis, you want the autoplot in the package “ggfortify”.
 * `GGally` for ggpairs
 * `ggrepel` to add labels that don't overlap data points
 

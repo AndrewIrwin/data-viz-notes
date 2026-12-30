@@ -6,7 +6,7 @@ In this lesson I'll describe the basics of collaborating on a project with GitHu
 
 For the collaborative project, I will create a repository for each team and give each team member write access to the repository. You should start, as always by creating (cloning) the project onto your computer from GitHub.
 
-There are now at least three copies of the repository: the remote on GitHub, a copy on your computer, and a copy on your teammate's computer. These are all independent of each other. When you edit a file, you make changes to files on your computer in the "working directory". Eventually you stage and commit your changes to your local repository. You then need to sychronize your changes with GitHub and, eventually, your teammate needs to get your changes too.
+There are now at least three copies of the repository: the remote on GitHub, a copy on your computer, and a copy on your teammate's computer. These are all independent of each other. When you edit a file, you make changes to files on your computer in the "working directory". Eventually you stage and commit your changes to your local repository. You then need to synchronize your changes with GitHub and, eventually, your teammate needs to get your changes too.
 
 ## Push and pull
 
@@ -45,7 +45,7 @@ knitr::include_graphics("static/collaboration-06-message.png")
 
 You need to edit the file to fix the problems. Git doesn't supervise you here, so there are no outside rules. Just read both versions, decide what you want, and delete anything you don't want. Then stage, commit, and push your changes.
 
-Note, the "conflict" resolution doesn't help you and your partner if you actually disagree about something! That is not a problem that can be solved by software. Git simply helps you manage editing the same file and knowing if your proposed changes disagree.
+Note, the "conflict" resolution doesn't help you and your partner if you actually disagree about something! That is not a problem that can be solved by software. Git simply helps you manage editing the same file and know if your proposed changes disagree.
 
 ## Reviewing diffs
 

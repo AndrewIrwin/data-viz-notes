@@ -26,7 +26,7 @@ This is a large dataset, with over 50,000 rows. There are 7 quantitative variabl
 
 ## Aesthetic mappings and geometries
 
-We usually pick the aesthetic mappings once we've thought about what geometry we want to use. In this lesson we will demonstrate the following plots: histogram, boxplot, and scatterplot. For a survey of other common geometries, consult [Wilke, chapter 5](https://clauswilke.com/dataviz/directory-of-visualizations.html). Even these three geometries give us lots of room to show of the power of the grammar of graphics.
+We usually pick the aesthetic mappings once we've thought about what geometry we want to use. In this lesson we will demonstrate the following plots: histogram, boxplot, and scatterplot. For a survey of other common geometries, consult [Wilke, chapter 5](https://clauswilke.com/dataviz/directory-of-visualizations.html). Even these three geometries give us lots of room to show off the power of the grammar of graphics.
 
 ## Histogram
 
@@ -40,7 +40,7 @@ diamonds |>
 
 If you don't specify the number of bins to use or the width of each bin, R will display a warning message. Ignore the warning for now.
 
-This is  very skewed distribution, Most observations are at the low end of the price range.
+This is a very skewed distribution. Most observations are at the low end of the price range.
 
 Maybe one of the categorical variables will help us see features in the data. Let's break the bars down by `cut` using colour. We will use the `fill` aesthetic to fill the bars with a colour according to this variable.
 
@@ -50,7 +50,7 @@ diamonds |>
   geom_histogram()
 ```
 
-For skewed distribution of positive numbers, a log transform can sometimes help reveal patterns. Let's change the scale to see if that works.
+For a skewed distribution of positive numbers, a log transform can sometimes help reveal patterns. Let's change the scale to see if that works.
 
 ```{r warning=FALSE}
 diamonds |> 
@@ -61,7 +61,7 @@ diamonds |>
 
 Stacked bar graphs like this are interesting, but they can be hard to read because it's hard to make quantitative comparisons across bars at the top of each stack. Is the distribution the same for all the cuts? Or are there more Premium and Very Good cuts for the more expensive diamonds? Let's try a few different ways to split the histogram.
 
-We can modify the geometry by modifing the histogram geom. It's helpful to have fewer bars in this histogram, so I've set the number of bars to 10 using `bins=10`. I've also rearranged the bars to be side-by-side instead of stacked using the notation `position="dodge"`.
+We can modify the geometry by modifying the histogram geom. It's helpful to have fewer bars in this histogram, so I've set the number of bars to 10 using `bins=10`. I've also rearranged the bars to be side-by-side instead of stacked using the notation `position="dodge"`.
 
 ```{r warning=FALSE}
 diamonds |> 
@@ -101,7 +101,7 @@ To my eye it looks like price increases gradually with improvements in cut or cl
 
 ## Scatter plot
 
-For our third geom, we will use `geom_point` to make a scatter plot. Just knowing the name of the geometry tells you all you need to know to create the plot below by modifying the code above. In the code below, I changed `geom_boxplot` to `geom_point`, changed `fill` to `color` and changed `clarity` to `carat` to have a second quantative variable on the y axis.
+For our third geom, we will use `geom_point` to make a scatter plot. Just knowing the name of the geometry tells you all you need to know to create the plot below by modifying the code above. In the code below, I changed `geom_boxplot` to `geom_point`, changed `fill` to `color` and changed `clarity` to `carat` to have a second quantitative variable on the y axis.
 
 ```{r}
 diamonds |> 
@@ -142,7 +142,7 @@ diamonds |>
 
 We said that in addition to connecting variables to aesthetic features, we could use statistical transformations to create new derived variables for our plots. So let's try that!
 
-Instead of plotting a point for each diamond in the dataset, let's compute averages and standard errors for all the diamonds group by clarity.
+Instead of plotting a point for each diamond in the dataset, let's compute averages and standard errors for all the diamonds grouped by clarity.
 
 ```{r}
 diamonds |> 
@@ -239,7 +239,7 @@ s |>
   geom_text(aes(label = clarity ))
 ```
 
-There's a few problems with that graph! The labels are coloured too. The color scale for "cut" looks strange. The text labels are on top of the points.
+There are a few problems with that graph! The labels are coloured too. The color scale for "cut" looks strange. The text labels are on top of the points.
 
 The colour of the labels comes from the inheritance of the aesthetics. That's easy to fix. Only map clarity to a colour in the geom_point.
 

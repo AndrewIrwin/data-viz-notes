@@ -20,7 +20,7 @@ Data visualization is used to help tell [stories](https://clauswilke.com/dataviz
   
 ## Course Goals {#goals .unnumbered}
 
-By the end of the course you will be familiar with several aspects of data visualzation.
+By the end of the course you will be familiar with several aspects of data visualization.
 
 *Visual impact and aesthetic aspects of graphics*
 

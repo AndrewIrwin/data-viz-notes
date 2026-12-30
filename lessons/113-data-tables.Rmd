@@ -42,7 +42,7 @@ t1 |> kable(col.names = c("Species", "Island", "Count",  "Body mass (g)"))
 
 ## Column alignment
 
-Commonly numbers are right justified and text is left justified. That's what's done automatically. You can specify each column as left, centre, or right justified using the letters l, c, or r for each column. Here we'll center the justify the numbers to demonstrate.
+Commonly numbers are right justified and text is left justified. That's what's done automatically. You can specify each column as left, centre, or right justified using the letters l, c, or r for each column. Here we'll center the numbers to demonstrate.
 
 ```{r}
 t1 |> kable(align = "llcc")
@@ -127,7 +127,7 @@ gapminder |> filter(lifeExp > 75) |>
 
 ## Adding grouping for rows and columns
 
-Sometimes it is desirable to add a grouping label over a series of columns. For example, the in the table showing totals above, we can add a header "Continent" over the appropriate columns. We do this to a `kable` formatted table using the function `add_header_row`. This function takes an argument which is a vector of pairs: labels for each column and the number of columns that label should span. There must be enough lables to span all the columns. We will add a blank label for the first and last column (spanning 1 column each), and a label "Continent" spanning the 5 continents.
+Sometimes it is desirable to add a grouping label over a series of columns. For example, in the table showing totals above, we can add a header "Continent" over the appropriate columns. We do this to a `kable` formatted table using the function `add_header_row`. This function takes an argument which is a vector of pairs: labels for each column and the number of columns that label should span. There must be enough labels to span all the columns. We will add a blank label for the first and last column (spanning 1 column each), and a label "Continent" spanning the 5 continents.
 
 ```{r}
 t1 |> adorn_totals(where = "col") |>

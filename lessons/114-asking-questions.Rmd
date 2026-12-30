@@ -38,7 +38,7 @@ Using the incognito mode in google to get results not influenced by my search hi
 
 The web pages I find most helpful have lots of examples. Sometimes I realize that there are many ways to interpret the idea in my head and the examples help me figure out what I really want. I will often search three or more google links until I find an example I like -- the output looks right and the code doesn't look too complicated.
 
-I also look for an example that looks like the code I write myself. There are many different ways to solve some tasks, but some of those methods will be harder for you to understand. So if you find a "solution", but it's too hard to understand---there might be a way that's easier for you to understand. In this course we are using a style called "tidyverse" which emphasizes descriptive function names. Other styles include "base" and "data table". If you see a lot of pipes (`%>%` or `|>`) and familiar functions (`ggplot`, `summarize`, `select`, `group_by`), it's tidyverse style. If you see a lot of dollar signs (`$`) or square brackets (`[`, `]`) it's probably a different coding style and you can expect it to be harder to understand from your current perspective. Go ahead and learn other  styles if you are excited to explore more!
+I also look for an example that looks like the code I write myself. There are many different ways to solve some tasks, but some of those methods will be harder for you to understand. So if you find a "solution", but it's too hard to understand---there might be a way that's easier for you to understand. In this course we are using a style called "tidyverse" which emphasizes descriptive function names. Other styles include "base" and "data table". If you see a lot of pipes (`%>%` or `|>`) and familiar functions (`ggplot`, `summarize`, `select`, `group_by`), it's tidyverse style. If you see a lot of dollar signs (`$`) or square brackets (`[`, `]`) it's probably a different coding style and you can expect it to be harder to understand from your current perspective. Go ahead and learn other styles if you are excited to explore more!
 
 ### Look at the documentation
 
@@ -48,7 +48,7 @@ R help pages all have the same format and the part most useful to beginners is t
 
 ### Reproduce an example
 
-Cut and paste an example from a help page or web page into your R session. If it doesn't work right away, check that (a) you have installed the package and typed the required "library()" function, and (b) you have defined any objects needed for the task -- sometimes these are defined near the top of a web or the examples on a help page. For example, on the "labs" help page, the first example creates a plot and stores it in the object called `p`. If you skip that first part of the example, the rest of the examples won't work.
+Cut and paste an example from a help page or web page into your R session. If it doesn't work right away, check that (a) you have installed the package and typed the required "library()" function, and (b) you have defined any objects needed for the task -- sometimes these are defined near the top of a web page or the examples on a help page. For example, on the "labs" help page, the first example creates a plot and stores it in the object called `p`. If you skip that first part of the example, the rest of the examples won't work.
 
 ### Modify the example
 
@@ -98,7 +98,7 @@ ggplot(my_summarySE, aes(x=dose, y=mean_len, colour=supp)) +
     geom_point()
 ```
 
-Now, drop in my favourite data, the Palmer penguins, making only the changes that are absolutely necessary. I had the overlapping points problem mentioned on the help page, so I borrowed it's `position_dodge` idea. I also noticed that the web page used `se` instead of the larger `ci` to draw the error bars, so I changed that too.
+Now, drop in my favourite data, the Palmer penguins, making only the changes that are absolutely necessary. I had the overlapping points problem mentioned on the help page, so I borrowed its `position_dodge` idea. I also noticed that the web page used `se` instead of the larger `ci` to draw the error bars, so I changed that too.
 
 ```{r}
 library(palmerpenguins)
@@ -115,7 +115,7 @@ ggplot(my_summarySE, aes(x=species, y=mean_mass, colour=island)) +
     geom_point(position=pd)
 ```
 
-## Asking question in this course
+## Asking questions in this course
 
 Asking good questions can be challenging, especially when you are working on your own. In a classroom, it's fairly easy: Can you give another example? Why did you do that calculation? What does the answer mean? Many questions you might ask in person don't translate well to other contexts: email, office hours, or online forums, because the immediate context of group discussion is missing. So it's up to you to add that context when you ask a question.
 
@@ -132,9 +132,9 @@ As you start to write R commands and make R markdown documents you will encounte
 
 ### Problem solving
 
-Once you have developed some fluency for working with R, you will start to learn to solve problems. This means that you are trying to accomplish a data visualization task, such as make a single plot, use colour in some way, change the kind of plot, add text to an axis, or thousands of other tasks. At the start you will be just doing tasks I've given you and later on you will be trying to achieve your own goals by solving problems. The method described above is useful here: when you have a working example, change it in some way and predict the result. Make changes that you think will lead to good outcomes, but also make playful or "silly" changes that will lead to poor quality graphs but still help you learn to use the tools. This kind of experimentation is essential for develop a robust and accurate mental model of how R (or any other) computer software works.
+Once you have developed some fluency for working with R, you will start to learn to solve problems. This means that you are trying to accomplish a data visualization task, such as make a single plot, use colour in some way, change the kind of plot, add text to an axis, or thousands of other tasks. At the start you will be just doing tasks I've given you and later on you will be trying to achieve your own goals by solving problems. The method described above is useful here: when you have a working example, change it in some way and predict the result. Make changes that you think will lead to good outcomes, but also make playful or "silly" changes that will lead to poor quality graphs but still help you learn to use the tools. This kind of experimentation is essential for developing a robust and accurate mental model of how R (or any other) computer software works.
 
-### Learning new methods R
+### Learning new methods in R
 
 The tools available within R are so extensive that you can never learn them all by being taught by a course or a textbook or a website. To really master R you need to learn how to learn new tools.
 
@@ -144,7 +144,7 @@ Many R packages have **vignettes**. These are extended documents intended to exp
 
 We are focussing on the tidyverse set of packages. The [tidyverse](https://www.tidyverse.org/) website contains help, examples, and reference documentation for these packages. These web pages combine the features of [books](https://www.tidyverse.org/learn/), tutorials, vignettes, and help pages. All are worth your time! Keep an eye out for [cheatsheets](https://rstudio.com/resources/cheatsheets/) that are especially helpful after you learn the basics of a package.
 
-One of the many reasons we are using git and GitHub in this course is that it will make it easier for you to ask me a question. If you have a problem with an R markdown document or making a function work the way you think it should or you just don't know how to interpret the results of a calculation, you can ask me. But how do you know how much information to give me? And how do you make that easy? Send an email with the question -- what are you trying to do, what is the problem or error message, and why do you think might be going wrong. Or, you can put the computer code into an R markdown document, commit the changes to your project, and push it to Github. Then tell me the name of the repository and file and I'll have the full set of code that lead to your problem. That will make it much easier for me to help you. (Note that I can only see private repositories that we both have access to, for example course work repositories. So use those repositories to share files and ask questions.)
+One of the many reasons we are using git and GitHub in this course is that it will make it easier for you to ask me a question. If you have a problem with an R markdown document or making a function work the way you think it should or you just don't know how to interpret the results of a calculation, you can ask me. But how do you know how much information to give me? And how do you make that easy? Send an email with the question -- what are you trying to do, what is the problem or error message, and what do you think might be going wrong. Or, you can put the computer code into an R markdown document, commit the changes to your project, and push it to Github. Then tell me the name of the repository and file and I'll have the full set of code that led to your problem. That will make it much easier for me to help you. (Note that I can only see private repositories that we both have access to, for example course work repositories. So use those repositories to share files and ask questions.)
 
 
 ## Solving computer problems ("Debugging")
@@ -152,7 +152,7 @@ One of the many reasons we are using git and GitHub in this course is that it wi
 There are two kinds of computer problems,
 
 * your code does something, but not what you want, and
-* your code gives you and error, no result, and you don't know why.
+* your code gives you an error, no result, and you don't know why.
 
 Both problems can be frustrating, but the second kind is especially difficult when you are starting out.
 
@@ -177,7 +177,7 @@ A few [suggestions](https://jvns.ca/blog/good-questions/):
 
 If you are trying to solve a problem with R, and the code is not working as you expect, make the smallest possible example of the problem that you can. This is called a "reproducible example" -- meaning that you have provided enough information that the person you are asking for help can make the problem repeat on their computer. There is an R package to help you create these examples called [reprex](https://www.tidyverse.org/help/#reprex), but you don't need to do this in our course.
 
-The reprex function tests your code to see if you've included all the necessary to enable someone else to understand your code. This includes which libraries you are using and any variables that must be defined. Select your code that demonstrates the problem, then copy it to the clipboard. Type `reprex()` in the R Console. If your example is complete, it will appear in the preview window on the lower right. This can be cut and pasted into an email.
+The reprex function tests your code to see if you've included all the information necessary to enable someone else to understand your code. This includes which libraries you are using and any variables that must be defined. Select your code that demonstrates the problem, then copy it to the clipboard. Type `reprex()` in the R Console. If your example is complete, it will appear in the preview window on the lower right. This can be cut and pasted into an email.
 
 ### What does this unknown function do?
 
@@ -188,7 +188,7 @@ You might be wondering what `position_dodge` does. It's fairly obvious from the 
 
 ## How to learn material in this course
 
-The course goals are summarized in the [welcome](#goals) to the course. One of the most important is learning how to learn to use new tools for data visualization. This sort of learning is [hard](https://jvns.ca/blog/2018/09/01/learning-skills-you-can-practice/) but very worthwhile. It's also a great transferrable skill. If you can master the material in this course and learn how to keep learning, you'll be able to apply what you learned to a wide range of computing skills.
+The course goals are summarized in the [welcome](#goals) to the course. One of the most important is learning how to learn to use new tools for data visualization. This sort of learning is [hard](https://jvns.ca/blog/2018/09/01/learning-skills-you-can-practice/) but very worthwhile. It's also a great transferable skill. If you can master the material in this course and learn how to keep learning, you'll be able to apply what you learned to a wide range of computing skills.
 
 ## Getting help
 

@@ -15,7 +15,7 @@ Facetted plots are often useful with datasets that have one or more categorical 
 glimpse(diamonds)
 ```
 
-As a consequence of years of relentless advertising, you may be aware of four widely reported characteristics of diamonds that influence their price: cut, colour, clarity, and carats. Let's make a plot of price vs carets (mass) showing all the data. Since there are so many points, we will make each point smaller.
+As a consequence of years of relentless advertising, you may be aware of four widely reported characteristics of diamonds that influence their price: cut, colour, clarity, and carats. Let's make a plot of price vs carats (mass) showing all the data. Since there are so many points, we will make each point smaller.
 
 ```{r}
 p1 <- diamonds |> ggplot(aes(x=carat, y=price, color=cut)) + geom_point(size=0.4)
@@ -23,7 +23,7 @@ p1
 ```
 ## Facets indexed by one variable
 
-If you want to display many levels of a categorical variable across many facets, the `facet_wrap` function is available. We'll do this here for just one colour using `filter` to select it. The `facet_wrap` function requires you to give a "formula" for how the facets are constructed. Here we write `~ clarity` meaning that the levels of the categorical variable `clarity` is used to facets. One facet is drawn for each value of the variable and only points with that value of clarity are shown on the corresponding facet.
+If you want to display many levels of a categorical variable across many facets, the `facet_wrap` function is available. We'll do this here for just one colour using `filter` to select it. The `facet_wrap` function requires you to give a "formula" for how the facets are constructed. Here we write `~ clarity` meaning that the levels of the categorical variable `clarity` are used to define the facets. One facet is drawn for each value of the variable and only points with that value of clarity are shown on the corresponding facet.
 
 ```{r}
 diamonds |> 
@@ -33,7 +33,7 @@ diamonds |>
   facet_wrap( ~ clarity) 
 ```
 
-Notice that the x and y scales are the same on each facet. A single colour scale is used for `cut` and this is the same for each facet as well. We can see that there is a similar non-linear relationship between price and carat on each panel. The price is higher at any particular size (carat) in the panels near the bottom compared to the panels near the top. Cut makes a compartively small difference to the price. 
+Notice that the x and y scales are the same on each facet. A single colour scale is used for `cut` and this is the same for each facet as well. We can see that there is a similar non-linear relationship between price and carat on each panel. The price is higher at any particular size (carat) in the panels near the bottom compared to the panels near the top. Cut makes a comparatively small difference to the price. 
 
 ## Facets indexed by two variables
 
@@ -85,9 +85,9 @@ In addition to `tidyverse` and `gapminder`, in this lesson we used
 ## Further reading
 
 * The [ggplot book](https://ggplot2-book.org/facet.html) has a longer tutorial on using facets.
-* The [R cookbook](http://www.cookbook-r.com/Graphs/Facets_(ggplot2)/) has more examples of facetted plots, including instructions for chaging the way the facets are labelled.
+* The [R cookbook](http://www.cookbook-r.com/Graphs/Facets_(ggplot2)/) has more examples of facetted plots, including instructions for changing the way the facets are labelled.
 * The [patchwork](https://patchwork.data-imaginist.com/) documentation can help you with many more tasks.
-* The [cowplot](https://cran.r-project.org/web/packages/cowplot/vignettes/introduction.html#:~:text=The%20cowplot%20package%20is%20a,or%20mix%20plots%20with%20images.) package package is designed to help with many plotting tasks, including combining many figures into one using `plot_grid`. "cow" stands for Claus O Wilke, the author of one of our textbooks.
+* The [cowplot](https://cran.r-project.org/web/packages/cowplot/vignettes/introduction.html#:~:text=The%20cowplot%20package%20is%20a,or%20mix%20plots%20with%20images.) package is designed to help with many plotting tasks, including combining many figures into one using `plot_grid`. "cow" stands for Claus O Wilke, the author of one of our textbooks.
 
 ```{r echo=FALSE}
 source("helper.R")

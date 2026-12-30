@@ -14,7 +14,7 @@ library(rnaturalearth)
 register_stadiamaps("d652822b-6da3-4f0c-9cb5-d4e17f2a12d0")
 ```
 
-Many online services generate tile maps. Generally a small number of maps are available for free and then further maps require a subscription. For causal use the free service tier is almost always sufficient. To keep track of your usage you sometimes need to sign up for an API key. The first example below is unusual because you can use these maps without any account. Tools and services for this sort of mapping change frequently, so this lesson shows how to use two different services.
+Many online services generate tile maps. Generally a small number of maps are available for free and then further maps require a subscription. For casual use the free service tier is almost always sufficient. To keep track of your usage you sometimes need to sign up for an API key. The first example below is unusual because you can use these maps without any account. Tools and services for this sort of mapping change frequently, so this lesson shows how to use two different services.
 
 ## Tiled maps with leaflet
 
@@ -60,7 +60,7 @@ m3 <- leaflet(data = cities) |>
 m3
 ```
 
-It's common to see "chloropleth" maps of the USA in which geographic regions are coloured to show a quantitative or categorical variable, such as population density or election results. These maps are less common in Canada due to two main factors: the geographic concentration of the population in cities means that area maps are even less informative than for the USA and the latitude range of Canada makes for some severe challenges when plotting whole-country chloropleth maps on commonly used projections. Nevertheless, it is possible. Here's a demonstration with some random numbers for "data".
+It's common to see "choropleth" maps of the USA in which geographic regions are coloured to show a quantitative or categorical variable, such as population density or election results. These maps are less common in Canada due to two main factors: the geographic concentration of the population in cities means that area maps are even less informative than for the USA and the latitude range of Canada makes for some severe challenges when plotting whole-country choropleth maps on commonly used projections. Nevertheless, it is possible. Here's a demonstration with some random numbers for "data".
 
 ```{r message=FALSE, eval=TRUE}
 canada <- ne_states(country = "canada", returnclass = "sf")

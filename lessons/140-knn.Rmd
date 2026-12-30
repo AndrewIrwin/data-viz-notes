@@ -11,11 +11,11 @@ library(janitor)
 
 ## Introduction
 
-The k-nearest neighbours algorithm can be used to classify an observation or predict a response variable by combining observations of a set (of size $k$) of the nearest observations. The result is a very flexible method for prediction which incorprates information near a point. Changing the number of nearby neighbours used adjusts the amount of smoothing done, but if the observations are very unevenly spread out this can lead to surprising results. Similarly, prediction for points that are far from other data points suffers from some of the same problems as extrapolation and may have undesirable outcomes.
+The k-nearest neighbours algorithm can be used to classify an observation or predict a response variable by combining observations of a set (of size $k$) of the nearest observations. The result is a very flexible method for prediction which incorporates information near a point. Changing the number of nearby neighbours used adjusts the amount of smoothing done, but if the observations are very unevenly spread out this can lead to surprising results. Similarly, prediction for points that are far from other data points suffers from some of the same problems as extrapolation and may have undesirable outcomes.
 
 ## Example
 
-Let's apply the method to a the Palmer Penguin data. I will use some measurements on the penguins to determine the species of a few observations. I've concealed the species identity of a few observations, labeled as "missing" in this plot. There are some missing values for sex, but I won't use those in my model, so I'll remove them.
+Let's apply the method to the Palmer Penguin data. I will use some measurements on the penguins to determine the species of a few observations. I've concealed the species identity of a few observations, labeled as "missing" in this plot. There are some missing values for sex, but I won't use those in my model, so I'll remove them.
 
 ```{r echo=FALSE, warning=FALSE}
 penguins |>

@@ -83,7 +83,7 @@ bind_cols(cities, as_tibble(mds1)) |>
 
 [Morse code](https://en.wikipedia.org/wiki/Morse_code) is a way of sending text messages using just two symbols: dot and dash, which was designed to be transmitted by a person clicking a key to make sounds and the receiver listening to the sounds and translating the message as it arrives. 
 
-The dataset below was created as part of an experiment to measure the rate at which patterns of sounds for one symbol were confused with sounds for a different symbol. The matrix is symmetric dissimilarity measure. Rows and columns vary across the 36 symbols tested (26 letters and 10 numeric digits). All diagonals are 0s. The off diagonal values are large if the sounds are not likely to be confused. Smaller dissimilarities correspond to symbols that are more likely to be confused. A small excerpt of the table is shown.
+The dataset below was created as part of an experiment to measure the rate at which patterns of sounds for one symbol were confused with sounds for a different symbol. The matrix is a symmetric dissimilarity measure. Rows and columns vary across the 36 symbols tested (26 letters and 10 numeric digits). All diagonals are 0s. The off diagonal values are large if the sounds are not likely to be confused. Smaller dissimilarities correspond to symbols that are more likely to be confused. A small excerpt of the table is shown.
 
 ```{r}
 morse.dist <- read.delim('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/morsecodes-dist.txt',
@@ -120,7 +120,7 @@ NMDS[c("dist", "dhat", "iidx", "jidx")] |> as_tibble() |>
    theme_bw()
 ```
 
-You can also access the points from the ordination and make the plot using ggplot. The relative position of points on the plat is the only thing that matters -- any rotation or translation of the plot contains the same information.
+You can also access the points from the ordination and make the plot using ggplot. The relative position of points on the plot is the only thing that matters -- any rotation or translation of the plot contains the same information.
 
 ```{r}
 NMDS$points |> as_tibble(rownames = "Symbol") |>

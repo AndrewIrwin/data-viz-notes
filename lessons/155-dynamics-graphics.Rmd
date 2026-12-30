@@ -22,7 +22,7 @@ We will use the javascript plotly package, which is easily combined with ggplot 
 
 ## Example
 
-The javascript package plot_ly can be used with R, both in Rstudio and in knitted HTML output. It automatically shows the coordinates of any point you aim your pointer at. It also provides the ability to pan and zoom the plot to focus in on part of the data. When you mouse is over the plot area, a menu appears at the top of the graph. Experiment with each control until you know what they all do.
+The javascript package plot_ly can be used with R, both in Rstudio and in knitted HTML output. It automatically shows the coordinates of any point you aim your pointer at. It also provides the ability to pan and zoom the plot to focus in on part of the data. When your mouse is over the plot area, a menu appears at the top of the graph. Experiment with each control until you know what they all do.
 
 plot_ly is a bit slow with a large dataset, so I'll use a subset of the diamonds data.
 

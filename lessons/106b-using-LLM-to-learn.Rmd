@@ -9,23 +9,23 @@ Artificial intelligence (AI), particularly in the form of large language models 
 * Ensure the computer helps you extend and expand your knowledge, rather than just replacing your brain (the GPS problem), and
 * Develop strategies to determine if the solutions provided by the computer are correct.
 
-AI assistants are changing frequently and you should anticipate that strategies to use them
+AI assistants change frequently and you should anticipate that strategies to use them
 effectively will need to change over time. This lesson focusses on core skills and
 metacognition strategies that should be helpful as you use AI to learn new skills and do work.
 
 ## Introduction
  
-Over the past few months I have made an effort to get various LLM (chat gpt, copilot, gemini, deepseek) to help me with data analysis and visualization tasks by writing computer code to perform the following tasks:
+Over the past few months I have made an effort to get various LLMs (ChatGPT, Copilot, Gemini, DeepSeek) to help me with data analysis and visualization tasks by writing computer code to perform the following tasks:
 
 * generate points along a [geodesic](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) to plot a path on a map,
-* parse a [AIS messages](https://en.wikipedia.org/wiki/Automatic_identification_system) from commercial ships, which are encoded in a complicated, nested data structure,
+* parse [AIS messages](https://en.wikipedia.org/wiki/Automatic_identification_system) from commercial ships, which are encoded in a complicated, nested data structure,
 * compute prime numbers using a [sieve wheel](https://en.wikipedia.org/wiki/Sieve_of_Pritchard),
 * write a complicated statistical model in a [probabilistic programming language](https://en.wikipedia.org/wiki/Probabilistic_programming), and
 * assign students to projects based on a set of [preference scores](https://en.wikipedia.org/wiki/Assignment_problem).
 
-In each case the computer generated code which would take me about an hour to produce with about a minute's work. Also in each case the code was non-functional. In some cases the LLM could be asked to fix the problem, but often while it agreed with me that there was a problem, the correction it provided did not work. The lesson here is that LLM can write computer code, but it is essential that you understand the code so you can check it for errors, fix errors, and extend or expand the functionality of the code.
+In each case the computer generated code in about a minute that would have taken me about an hour to write. Also in each case the code was non-functional. In some cases the LLM could be asked to fix the problem, but often while it agreed with me that there was a problem, the correction it provided did not work. The lesson here is that LLMs can write computer code, but it is essential that you understand the code so you can check it for errors, fix errors, and extend or expand the functionality of the code.
 
-I asked an AI to explain some code I had written more than a decade ago to me. It explained the code very well and suggested some improvements to the code that made it easier to read and faster. You may find asking LLMs to help explain code to increase your understanding of a piece computer code very helpful.
+I asked an AI to explain some code I had written more than a decade ago to me. It explained the code very well and suggested some improvements to the code that made it easier to read and faster. You may find asking LLMs to help explain code to increase your understanding of a piece of computer code very helpful.
 
 I asked an AI to help me finish some code I had written, but hadn't got to work yet, to simulate a board game I used to play. It found three real errors in my code and suggested corrections, which worked. If you start to work on code to solve a problem, then providing the code and a description to the LLM can increase the chances of getting output you find useful. This makes sense: the combination of sample code and a written description helps define the problem you are trying to solve.
 
@@ -41,7 +41,7 @@ Weaknesses:
 
 * will assert code is tested and works, but may be wrong,
 * may use packages (libraries) that don't exist or are outdated methods, and
-* hidden miss-communication between you and the LLM may lead to the wrong problem being solved.
+* hidden miscommunication between you and the LLM may lead to the wrong problem being solved.
 
 Risks I've experienced:
 
@@ -49,18 +49,18 @@ Risks I've experienced:
 * not paying attention to how the proposed code works, misunderstanding it, and failing to learn from the opportunity,
 * not thinking clearly and wasting time,
 * developing false confidence in the LLM results,  and
-* developing an over reliance on prompts instead of thinking for myself.
+* developing an over-reliance on prompts instead of thinking for myself.
 
 
 What's the goal for this course? Learn and develop new skills and capacities. 
 
 ## LLMs to try
 
-Each LLM has its own strengths and weaknesses. And they all are changing and being updated frequently. There is no need to use them all, but you should try at least two. I am only using the freely available versions of each, except for Microsoft copilot which is provided as a subscription by our university.
+Each LLM has its own strengths and weaknesses. And they all are changing and being updated frequently. There is no need to use them all, but you should try at least two. I am only using the freely available versions of each, except for Microsoft Copilot, which is provided as a subscription by our university.
 
 * [Claude](https://claude.ai/chat/)
 * [ChatGPT](https://chatgpt.com/)
-* Microsoft co-pilot
+* Microsoft Copilot
 * [Gemini](https://gemini.google.com/)
 * [DeepSeek](https://chat.deepseek.com/)
 

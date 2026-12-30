@@ -10,7 +10,7 @@ library(unglue)
 library(glue)
 ```
 
-In this lesson I'll show you how to work with the most common non-numeric data. Text (called [strings](https://en.wikipedia.org/wiki/String_(computer_science))) is composed of a sequence of characters (letters plus spaces, numbers, punctuation, emoij, and other symbols) that is not interpreted by R. In data visualization and statistics, strings can be interpreted as [categorical data](https://en.wikipedia.org/wiki/Categorical_variable) which usually means that there is a mapping from a set of text strings to natural numbers. The categories can be considered as ordered or unordered; when they are unordered, R usually arranges them in alphabetical order. Dates and times have familiar purposes in natural language, but there are many ways to represent them. Working with dates and times in computing is surprisingly complicated.
+In this lesson I'll show you how to work with the most common non-numeric data. Text (called [strings](https://en.wikipedia.org/wiki/String_(computer_science))) is composed of a sequence of characters (letters plus spaces, numbers, punctuation, emoji, and other symbols) that is not interpreted by R. In data visualization and statistics, strings can be interpreted as [categorical data](https://en.wikipedia.org/wiki/Categorical_variable) which usually means that there is a mapping from a set of text strings to natural numbers. The categories can be considered as ordered or unordered; when they are unordered, R usually arranges them in alphabetical order. Dates and times have familiar purposes in natural language, but there are many ways to represent them. Working with dates and times in computing is surprisingly complicated.
 
 There are an almost limitless number of tasks to perform with strings, factors, and dates or times. I will show you some of the manipulations I find most useful when visualizing data.
 
@@ -36,7 +36,7 @@ str_to_sentence(my_string2)
 str_to_title(my_string2)
 ```
 
-* If there are particular letters or symbols you want to remove, the `str_remove` function can accomplish this. You can match literal strings or on [patterns](https://en.wikipedia.org/wiki/Regular_expression). Patterns allow for the use of character classes, selecting specific sequences, and more complex symbolic descriptions of strings. I will give a couple of simple examples of patterns. `str_remove` matches only once; `str_remove_all` matches the pattern as many times as possible.
+* If there are particular letters or symbols you want to remove, the `str_remove` function can accomplish this. You can match literal strings or [patterns](https://en.wikipedia.org/wiki/Regular_expression). Patterns allow for the use of character classes, selecting specific sequences, and more complex symbolic descriptions of strings. I will give a couple of simple examples of patterns. `str_remove` matches only once; `str_remove_all` matches the pattern as many times as possible.
 
 ```{r}
 str_remove(my_string2, "cat")
@@ -86,7 +86,7 @@ unglue_unnest(my_strings1,
 
 ## Working with factors
 
-Factors are categorical variables in which a set of text labels are the possible values of a variable. These are sometimes interpreted as integers and sometimes interpreted as text. In data visualization, our primary concern is mapping factors on to sequence of colours, shapes, or locations on an axis. In R, if a factor is not given an explicit order by the analyst, but must have an order (on a scale), this is usually alphabetical. This ordering is rarely the best one for visualizations!
+Factors are categorical variables in which a set of text labels are the possible values of a variable. These are sometimes interpreted as integers and sometimes interpreted as text. In data visualization, our primary concern is mapping factors on to a sequence of colours, shapes, or locations on an axis. In R, if a factor is not given an explicit order by the analyst, but must have an order (on a scale), this is usually alphabetical. This ordering is rarely the best one for visualizations!
 
 The [forcats](https://forcats.tidyverse.org/) package has a series of functions for reordering factors. These can be used to explicitly reorder a factor by value (level) or a quantitative value can be used to reorder a factor. 
 
@@ -106,7 +106,7 @@ mpg |> ggplot(aes(x = cty,
   geom_boxplot() 
 ```
 
-You should to practice working with strings and factors to develop flexible methods of customizing your display of categorical variables.
+You should practice working with strings and factors to develop flexible methods of customizing your display of categorical variables.
 
 Next we extract the number of gears from the transmission and reorder transmission on this basis.
 
@@ -122,7 +122,7 @@ mpg |> unglue_unnest(trans, "{trans_desc}({trans_code})",
   geom_boxplot() 
 ```
 
-When there are too many cateogories to display on a graph, it can be helpful to pick out the ones with the most observations and to group the remaining observations together in an "other" category. Here's how you can accomplish that.
+When there are too many categories to display on a graph, it can be helpful to pick out the ones with the most observations and to group the remaining observations together in an "other" category. Here's how you can accomplish that.
 
 ```{r}
 mpg |> 
@@ -132,7 +132,7 @@ mpg |>
   labs(y = "Transmission (minor categories grouped together)")
 ```
 
-You can also use this function to keep the rare categories and lump the common ones, or group all categories appearing more or less often that some proportion of all observations. See the help for this function for details.
+You can also use this function to keep the rare categories and lump the common ones, or group all categories appearing more or less often than some proportion of all observations. See the help for this function for details.
 
 ### Relabelling factors on plots
 

@@ -17,7 +17,7 @@ This course builds on the knowledge and generosity of many people.
 
 The software described in this course is all open source: free to use, modify, and extend by all. I started to learn to use these tools as a graduate student with the commercial product [S-PLUS](https://en.wikipedia.org/wiki/S-PLUS). Participants in the open software development model have created an incredible set of resources for students to learn and use.
 
-I have referenced three textbooks extensively in these notes. All are commercially available books, but the the authors and publishers have made these resources available online in a free to use format, which is wonderful for students and makes it easy for me to refer to specific sections, ideas, and skills demonstrated in these books.
+I have referenced three textbooks extensively in these notes. All are commercially available books, but the authors and publishers have made these resources available online in a free to use format, which is wonderful for students and makes it easy for me to refer to specific sections, ideas, and skills demonstrated in these books.
 
 Many people are actively engaged in making new resources for learning, supporting the creation of courses, and collecting data for interesting data visualization projects. Many of these are linked throughout these notes and used with much appreciation.
 
@@ -42,7 +42,7 @@ readLines(here::here("attached-packages")) |> unique() |> sort() |> paste(collap
 
 These course notes and supporting materials are all copyright by Andrew Irwin. Material linked or quoted from other sources are, naturally, owned by the original creators.
 
-Original materials are licensed under a creative commons license that encourages non-commerical reuse and adaptation. For other uses, please contact the author.
+Original materials are licensed under a creative commons license that encourages non-commercial reuse and adaptation. For other uses, please contact the author.
 
 <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://andrewirwin.github.io/data-visualization">Data Visualization course notes</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.mmab.ca">Andrew Irwin</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution-NonCommercial 4.0 International<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"></a></p>
 

@@ -9,7 +9,7 @@ library(ggthemes)
 library(ggtext)
 ```
 
-The theme of a plot refers to all the parts that are not linked to data. This includes titles, axis lables, as well as the labelling of the axis labels or legends (also known as guides). It also includes text characteristics (font, size, colour, bold, italics) and the colour and placement of axes, tick marks, boxes around the plot and legend.
+The theme of a plot refers to all the parts that are not linked to data. This includes titles, axis labels, as well as the labelling of the axis labels or legends (also known as guides). It also includes text characteristics (font, size, colour, bold, italics) and the colour and placement of axes, tick marks, boxes around the plot and legend.
 
 There is a single function, `theme` that controls most of these features, with many options. I'll give examples showing how to control many aspects of the theme.
 
@@ -72,7 +72,7 @@ Compare this with the original version of the plot and play "spot the difference
 
 ## Customizing borders, ticks, axis labels
 
-There are many elements on a plot drawn with lines. These too can be customized all at once using `theme(line = ...)` or element by element using, for example `theme(axis.line.x=...)` or `theme(axis.ticks.y=...)`. The grid lines can be adjusted using `panel.grid.major` and `panel.grid.minor`. These elements are named and controlled hierarchically as well. The right hand size of the expressions above must have an `element_line` function which allows you to control color, size, linetype and other features like arrows. 
+There are many elements on a plot drawn with lines. These too can be customized all at once using `theme(line = ...)` or element by element using, for example `theme(axis.line.x=...)` or `theme(axis.ticks.y=...)`. The grid lines can be adjusted using `panel.grid.major` and `panel.grid.minor`. These elements are named and controlled hierarchically as well. The right hand side of the expressions above must have an `element_line` function which allows you to control color, size, linetype and other features like arrows. 
 
 ```{r}
 p2 + theme(line = element_line(size = 1),

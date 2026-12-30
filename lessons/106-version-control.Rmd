@@ -28,7 +28,7 @@ Course work and evaluation from this lesson onward in the course will require yo
 
 ## Introduction to git
 
-Git organizes data in a *repository*, commonly called a *repo*. The repo contains a copy of all the files you ask git to track and it tracks all changes you make to the files. Once you create a repository you must *stage* or add files to the repository. Staging is a declaration that the current version of a file is the one you want to added to the repository. Each file must be staged as a separate step. (In Rstudio this just means checking a box.) Once you have staged all the files you want, you *commit* them to the repository. This updates the repository, moving files from the staged area. Complete copies of new files are stored, but if a file has been changed, only the differences between the old and new versions are retained. All of these changes happen on your own computer, in a sub-folder called `.git` used by git to keep track of the repository. If you are using a service like github you can then *push* your changes to the *remote* location so that they can easily be obtained by others.
+Git organizes data in a *repository*, commonly called a *repo*. The repo contains a copy of all the files you ask git to track and it tracks all changes you make to the files. Once you create a repository you must *stage* or add files to the repository. Staging is a declaration that the current version of a file is the one you want added to the repository. Each file must be staged as a separate step. (In Rstudio this just means checking a box.) Once you have staged all the files you want, you *commit* them to the repository. This updates the repository, moving files from the staged area. Complete copies of new files are stored, but if a file has been changed, only the differences between the old and new versions are retained. All of these changes happen on your own computer, in a sub-folder called `.git` used by git to keep track of the repository. If you are using a service like github you can then *push* your changes to the *remote* location so that they can easily be obtained by others.
 
 ## Using git with Rstudio
 
@@ -138,8 +138,8 @@ The necessary files will be copied from GitHub onto your computer and in a few m
 ### Stage and commit your changes
 
 -   Click the "Git" tab in the upper right of the Rstudio window.
--   You should see the Rmd file you just created with a status "M" (in blue) that means the file has been modified.
--   Check the "Staged" box beside all the file. You have now told git you want to add these to your local repository when you next commit changes.
+-   You should see the Rmd file you just edited with a status "M" (in blue) that means the file has been modified.
+-   Check the "Staged" box beside the file. You have now told git you want to add these to your local repository when you next commit changes.
 -   Click "Commit". A pop-up window will show you the files you are committing with changes. You are asked for a "commit message" in the upper right. Type a short informative message here. This is a valuable record of what you were hoping to achieve with these changes. I'll type "learning git and making my first commit to my first repository".
 -   Click "Commit". A message box appears showing you what happened. I don't usually read this.
 -   Click "Close".
@@ -175,7 +175,7 @@ For all coursework you will use repositories I have created. That is the workflo
 -   Start Rstudio.
 -   If you are already working on some other files, choose: Session \> New session
 -   Use the Rstudio menu: File \> New Project... \> New Directory \> New Project
--   Give the directory for your new project and place in a deliberate place on your computer (e.g., on the Desktop, in a folder called STAT2430, or whatever you prefer.). Make sure "Create a git repository" is checked. Then click "Create Project".
+-   Give the directory for your new project and put it in a deliberate place on your computer (e.g., on the Desktop, in a folder called STAT2430, or whatever you prefer.). Make sure "Create a git repository" is checked. Then click "Create Project".
 
 ### Create a new markdown file
 
@@ -188,7 +188,7 @@ For all coursework you will use repositories I have created. That is the workflo
 ### Stage and commit your changes
 
 -   Click the "Git" tab in the upper right of the Rstudio window.
--   You should see three files -- the Rmd file you just created plus ".gitignore" and and Rproj file that stores information about your project.
+-   You should see three files -- the Rmd file you just created plus ".gitignore" and an Rproj file that stores information about your project.
 -   Check the "Staged" box beside all three files. You have now told git you want to add these to your local repository when you next commit changes.
 -   Click "Commit". A pop-up window will show you the files you are committing with changes (everything, since we're making our first commit). You are asked for a "commit message" in the upper right. Type a short informative message here. This is a valuable record of what you were hoping to achieve with these changes. I'll type "learning git and making my first commit to my first repository".
 -   Click "Commit". A message box appears showing you what happened. I don't usually read this.
@@ -222,7 +222,7 @@ Repositories on github can be public (so anyone can see them) or private (so tha
 -   Click the green button "Create repository"
 -   Copy the third last line of code on the next screen: `git branch -M main`.
 -   Go back to Rstudio. Paste the git command into the "Terminal" window and hit enter.
--   Copy the second last line of code on the next screen. On my example its `git remote add origin https://github.com/AndrewIrwin/my-first-repository.git`. Yours will have your github name and repository name. Paste it into the Terminal window.
+-   Copy the second last line of code on the next screen. On my example it's `git remote add origin https://github.com/AndrewIrwin/my-first-repository.git`. Yours will have your github name and repository name. Paste it into the Terminal window.
 -   Do the same thing with the last line of code: `git push -u origin main`
 -   Go back to github and refresh your window. You should see your three files from your R project there in the web browser now.
 

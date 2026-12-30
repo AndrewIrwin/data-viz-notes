@@ -18,7 +18,7 @@ We will always make linear models with variables from a data frame. Designate on
 
 Once your data frame is created, write the linear model as a "formula" object, meaning as an equation but with a `~` instead of an `=` to indicate that you are modelling the left hand side and allowing for a specific model for the mismatch between predictors and response.
 
-We have seen that the price of a diamond increases a bit faster than linearly as the mass of the diamond increases, we will try both a linear model and a quadratic model for data in the `diamonds` dataframe.
+We have seen that the price of a diamond increases a bit faster than linearly as the mass of the diamond increases, so we will try both a linear model and a quadratic model for data in the `diamonds` dataframe.
 
 ```{r}
 linear_model1 <- lm(price ~ carat, data = diamonds)
@@ -32,7 +32,7 @@ linear_model2 <- lm(price ~ carat + clarity + color,
 summary(linear_model2)
 ```
 
-You can write the formulas for the regression lines using the `equatiomatic` package. This package must be installed from GitHub using `remotes::install_github("datalorax/equatiomatic")`. To get the equations formatted properly, you need to add `results='asis'` to the `{r}` line in your R markdown document. The equations display correctly in the knitted document, but are show as LaTeX code in the Rstudio preview. At present this does not work correctly for functions with mathematical transformations like `log`, `exp`, `poly(x, 2)`, so I'll only show the linear models here.
+You can write the formulas for the regression lines using the `equatiomatic` package. This package must be installed from GitHub using `remotes::install_github("datalorax/equatiomatic")`. To get the equations formatted properly, you need to add `results='asis'` to the `{r}` line in your R markdown document. The equations display correctly in the knitted document, but are shown as LaTeX code in the Rstudio preview. At present this does not work correctly for functions with mathematical transformations like `log`, `exp`, `poly(x, 2)`, so I'll only show the linear models here.
 
 ```{r results = "asis"}
 library(equatiomatic)
@@ -108,7 +108,7 @@ diamonds |> filter(cut == "Ideal", color == "G") |>
 
 ## Quantitative model output
 
-The `broom` package has functions to obtain model coefficients and compute residuals, predictions, and confindence intervals. Healy also shows how to use `broom` to fit many models (such as a model for each facet) in his [Section 6.6](https://socviz.co/modeling.html#grouped-analysis-and-list-columns), but I will skip those steps.
+The `broom` package has functions to obtain model coefficients and compute residuals, predictions, and confidence intervals. Healy also shows how to use `broom` to fit many models (such as a model for each facet) in his [Section 6.6](https://socviz.co/modeling.html#grouped-analysis-and-list-columns), but I will skip those steps.
 
 Get the coefficients (and standard errors, t-statistic, p-value and confidence intervals) from your model using `tidy`.
 
@@ -155,7 +155,7 @@ augment(linear_model1, newdata = new_data, interval = "prediction") |>
   geom_line(color="blue")
 ```
 
-Of course, this is overly complicated for plotting a straight line, but the method can be adopted to many other models.
+Of course, this is overly complicated for plotting a straight line, but the method can be adapted to many other models.
 
 ### Revisiting models from the previous lesson
 
@@ -233,10 +233,10 @@ residuals |> ggplot(aes(x = residual)) +
   geom_histogram(bins=20) + facet_grid(model ~ .)
 ```
 
-We can see that the distribution (histogram) of the residuals is fairly similar for all three models. There are defintely negative residuals larger in magnitude than any of the positive residuals. The modal residuals are bigger than zero. This suggests there are some points where the model "over predicts" (model prediction larger than observed data) and the most common result is an under prediction (model prediction is smaller than observed value.)
+We can see that the distribution (histogram) of the residuals is fairly similar for all three models. There are definitely negative residuals larger in magnitude than any of the positive residuals. The modal residuals are bigger than zero. This suggests there are some points where the model "over predicts" (model prediction larger than observed data) and the most common result is an under prediction (model prediction is smaller than observed value.)
 
 
-More commonly you will want to compare the residuals to one of the independent variable, dependent variable, or predicted values. This is easy to do by adding predictions and residuals to the original data.
+More commonly you will want to compare the residuals to one of the independent variables, the dependent variable, or predicted values. This is easy to do by adding predictions and residuals to the original data.
 
 ```{r}
 gp1 <- gp |> mutate(linear_residuals = residuals(m1),
@@ -296,7 +296,7 @@ Notes:
 ## Further reading
 
 * Healy [Chapter 6 Work with models](https://socviz.co/modeling.html#modeling)
-* Documentation for [equationomatic](https://github.com/datalorax/equatiomatic) including instructions for installation.
+* Documentation for [equatiomatic](https://github.com/datalorax/equatiomatic) including instructions for installation.
 
 ```{r echo=FALSE}
 source("helper.R")
