@@ -8,7 +8,7 @@ library(RColorBrewer)
 
 In the previous lesson you learned the computer skills to make a huge variety of plots. Here we will focus on how to use colors, shapes, lines, and text effectively on a visualization.
 
-In [Section 1.3](https://socviz.co/lookatdata.html#perception-and-data-visualization) Healy discusses perceptual features of shapes, colours, and lines, in scatter and line plots in particular. Depending on the number of data points and their spatial pattern, colours and lines in particular can be effective tools for creating spatial structure and helping a message "pop" off the page. I'll draw a few graphs -- and you should experiment with creating some versions of your own -- and then discuss which work best.
+In [Section 1.3](https://socviz.co/01-look-at-data.html#perception-and-data-visualization) Healy discusses perceptual features of shapes, colours, and lines, in scatter and line plots in particular. Depending on the number of data points and their spatial pattern, colours and lines in particular can be effective tools for creating spatial structure and helping a message "pop" off the page. I'll draw a few graphs -- and you should experiment with creating some versions of your own -- and then discuss which work best.
 
 We'll make some scatter plots with the `palmerpenguin` data because there are several quantitative variables and several categorical variables with different kinds of structure.
 
@@ -194,8 +194,8 @@ penguins |> ggplot(aes(x = bill_length_mm, y= bill_depth_mm,
 ## Further reading
 
 * Wilke. [Chapter 4. Color scales](https://clauswilke.com/dataviz/color-basics.html).
-* Healy. [Section 8.1 Using color to your advantage](https://socviz.co/refineplots.html#use-color-to-your-advantage)
-* Healy. [Sections 1.3-1.5. Perception and Decoding](https://socviz.co/lookatdata.html#perception-and-data-visualization)
+* Healy. [Section 8.1 Using color to your advantage](https://socviz.co/08-polishing.html#use-color-to-your-advantage)
+* Healy. [Sections 1.3-1.5. Perception and Decoding](https://socviz.co/01-look-at-data.html#perception-and-data-visualization)
 
 ```{r echo=FALSE}
 source("helper.R")

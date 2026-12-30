@@ -76,7 +76,7 @@ It's helpful to create informative names for files. If two files are related, us
 
 ## Resources
 
-* Healy. Appendix. [Managing projects and files](https://socviz.co/appendix.html#managing-projects-and-files)
+* Healy. [Create a project](https://socviz.co/02-intro.html#create-a-project)
 * How to avoid using directory paths that won't exist on someone else's computer when you share files by using the [Here package](https://here.r-lib.org/) ([github](https://github.com/jennybc/here_here)).
 * R for Data Science notes on [scripts and projects](https://r4ds.hadley.nz/workflow-scripts.html)
 * If you are worried about versions of packages changing, you can keep track of the packages you used and their versions using [renv](https://rstudio.github.io/renv/)

@@ -328,7 +328,7 @@ s |> ggplot(aes(x= price, y = carat, color = cut)) + scale_x_log10() +
 
 ## Further reading
 
-* Healy Chapter 3 on [making plots](https://socviz.co/makeplot.html#makeplot)
+* Healy Chapter 3 on [making plots](https://socviz.co/03-ggplot-basics.html)
 * A chapter on these ggplot concepts from a [data science course](https://rafalab.github.io/dsbook/ggplot2.html)
 * A ggplot [cheatsheet](https://rstudio.github.io/cheatsheets/data-visualization.pdf) summarizing a huge amount of information in two pages
 * A guide to themes from the [ggplot2 book](https://ggplot2-book.org/polishing.html)

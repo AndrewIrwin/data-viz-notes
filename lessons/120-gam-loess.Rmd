@@ -87,7 +87,7 @@ It is often useful to compute residuals and extract predicted values.
 co2 |> add_residuals(g1) |> add_fitted(g1) |> kable() |>  scroll_box(height = "200px")
 ```
 
-If we generate new data (dates), we can plot predictions too. Since the model is a piecewise cubic function, extrapolations are often dramatically unreliable. The downward facing cubic in the last "bump" is simply continued, with comically bad results. Extrapolation of models, and especially smooths, is somewhere between risky and foolish!
+If we generate new data (dates), we can plot predictions too. The model knows nothing about what happens outside the range of the data, so extrapolations are often dramatically unreliable. Beyond the last observation this kind of spline simply continues in a straight line with the slope it had at the end of the data. Here the data end during a seasonal decline, so the model predicts that CO2 will keep falling, with comically bad results. Extrapolation of models, and especially smooths, is somewhere between risky and foolish!
 
 ```{r warning=FALSE}
 new_data <- tibble(decimal_date = seq(2017, 2022, by = 0.05))

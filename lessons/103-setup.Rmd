@@ -32,7 +32,7 @@ If you use linux, adapt the instructions below to install the software and conta
 
 * To download and install git: 
   * on Windows, go to [git-scm.com](https://git-scm.com) and click on the link to [download a version for Windows](https://git-scm.com/download/win)
-  * on Macintosh, use the [Terminal app](https://www.dummies.com/computers/macs/mac-operating-systems/unix-terminal-application-on-your-macbook/) or the [Terminal tab](https://support.rstudio.com/hc/en-us/articles/115010737148-Using-the-RStudio-Terminal-in-the-RStudio-IDE) in Rstudio and type `xcode-select --install` to download and install git. There should be two minus signs in front of "install"; some web browsers may display this incorrectly as a dash (one symbol).
+  * on Macintosh, use the [Terminal app](https://support.apple.com/guide/terminal/welcome/mac) or the [Terminal tab](https://support.posit.co/hc/en-us/articles/115010737148-Using-the-RStudio-Terminal-in-the-RStudio-IDE) in Rstudio and type `xcode-select --install` to download and install git. There should be two minus signs in front of "install"; some web browsers may display this incorrectly as a dash (one symbol).
 
 ## posit.cloud {#posit-cloud}
 

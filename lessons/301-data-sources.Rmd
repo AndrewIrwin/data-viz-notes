@@ -45,7 +45,7 @@ Each week a new data set is posted and participants experiment to create new vis
 
 There are many packages designed primarily to provide access to large collections of data. Here are a few examples.
 
-* [OECD](https://cran.r-project.org/web/packages/OECD/vignettes/oecd_vignette_main.html) for data from the [OECD](https://stats.oecd.org/)
+* [OECD](https://cran.r-project.org/web/packages/OECD/index.html) for data from the [OECD](https://data-explorer.oecd.org/)
 * [cansim](https://cran.r-project.org/web/packages/cansim/vignettes/cansim.html) for data from [Statistics Canada](https://www150.statcan.gc.ca/n1/en/type/data)
 * [cancensus](https://cran.r-project.org/web/packages/cancensus/vignettes/cancensus.html) for data from the Canadian census and National household survey. You need to create an account and get an API key to use this package. The package documentation shows you how.
 

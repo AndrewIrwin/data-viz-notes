@@ -6,7 +6,7 @@ You will learn about some factors that influence how you should visualize data, 
 
 ## Introduction
 
-We're learning to make data visualizations, so naturally we want to make good ones. What makes one visualization good and another bad? Are there specific qualities to emulate or avoid? How can we meaningfully discuss visualization quality without emphasizing personal preferences and taste? [Healy, Chapter 1](https://socviz.co/lookatdata.html#lookatdata) has many good answers to these questions, while recognizing that the subject is somewhat subjective.
+We're learning to make data visualizations, so naturally we want to make good ones. What makes one visualization good and another bad? Are there specific qualities to emulate or avoid? How can we meaningfully discuss visualization quality without emphasizing personal preferences and taste? [Healy, Chapter 1](https://socviz.co/01-look-at-data.html) has many good answers to these questions, while recognizing that the subject is somewhat subjective.
 
 In this lesson we will try to develop some tentative answers to the following questions:
 
@@ -14,11 +14,11 @@ In this lesson we will try to develop some tentative answers to the following qu
 -   What makes a good visualization?
 -   What features of human visual perception should be considered when designing data visualizations?
 
-There is much more in [Healy, Chapter 1](https://socviz.co/lookatdata.html#lookatdata) than the highlights in this lesson. I suggest you read the chapter carefully and return to it several times throughout the course.
+There is much more in [Healy, Chapter 1](https://socviz.co/01-look-at-data.html) than the highlights in this lesson. I suggest you read the chapter carefully and return to it several times throughout the course.
 
 ## Problems with numerical summaries
 
-Numerical summaries of data (e.g., mean, median, quantiles, standard deviation) are very useful but sometimes conceal more than they reveal. Discussions of financial aspects of life in the news -- whether incomes, taxes, or [assets](https://en.wikipedia.org/wiki/Distribution_of_wealth) -- often suffer from these problems because distributions of the underlying data are skewed. It's exceedingly rare to discuss the distribution of data explicitly except in specialized publications, probably because the concepts are not widely understood and difficult to communicate in writing. By contrast, a visualization can sometimes show the distribution of data in an informative and impactful way. Similarly, numerical summaries of relationships between two or more variables (e.g., correlation, linear regression parameters) can be misleading in the presence of outliers (see [Healy](https://socviz.co/lookatdata.html#lookatdata) Figure 1.2, 1.3) or unexplored features of the relationship.
+Numerical summaries of data (e.g., mean, median, quantiles, standard deviation) are very useful but sometimes conceal more than they reveal. Discussions of financial aspects of life in the news -- whether incomes, taxes, or [assets](https://en.wikipedia.org/wiki/Distribution_of_wealth) -- often suffer from these problems because distributions of the underlying data are skewed. It's exceedingly rare to discuss the distribution of data explicitly except in specialized publications, probably because the concepts are not widely understood and difficult to communicate in writing. By contrast, a visualization can sometimes show the distribution of data in an informative and impactful way. Similarly, numerical summaries of relationships between two or more variables (e.g., correlation, linear regression parameters) can be misleading in the presence of outliers (see [Healy](https://socviz.co/01-look-at-data.html) Figure 1.2, 1.3) or unexplored features of the relationship.
 
 The main problem with numerical summaries is that complex data are distilled to a very small set of numbers. Visualizing data allows many more data to be represented and exploits the human visual system to interpret the relationships, without any statistical pre-filtering (e.g., by selecting an average or a linear model).
 
@@ -60,27 +60,27 @@ knitr::include_graphics("static/cbc-2019-oct-21-election.jpg")
 
 ### Distracting colours, images or shapes
 
-Good visualizations don't have to be minimalist black and white, but the use of colour, shape and other elements should be chosen deliberately to enhance the message told by the data. Colour can be used to highlight contrasts or create groups. Shapes are harder to distinguish, especially if there are many parts. Healy examined many of these perceptual aspects of plots in Sections [1.4](https://socviz.co/lookatdata.html#visual-tasks-and-decoding-graphs) and [1.5](https://socviz.co/lookatdata.html#channels-for-representing-data). These perceptual elements were explored in a recent [popular magazine article](https://knowablemagazine.org/article/mind/2019/science-data-visualization).
+Good visualizations don't have to be minimalist black and white, but the use of colour, shape and other elements should be chosen deliberately to enhance the message told by the data. Colour can be used to highlight contrasts or create groups. Shapes are harder to distinguish, especially if there are many parts. Healy examined many of these perceptual aspects of plots in Sections [1.4](https://socviz.co/01-look-at-data.html#visual-tasks-and-decoding-graphs) and [1.5](https://socviz.co/01-look-at-data.html#channels-for-representing-data). These perceptual elements were explored in a recent [popular magazine article](https://knowablemagazine.org/article/mind/2019/science-data-visualization).
 
 ### Bad data
 
 Data can be wrong in many ways, but even if the data underlying a figure are correct, you must be sure that the message conveyed by the data matches the presentation of the figure. A survey of how people spend their time reported in Our World In Data is typical -- does the plot really tell you what it looks like at first glance? Or is it more about age distributions, gender roles, and other sociological factors than the experience of a "typical person" in each country? If it's too hard to tell, the visualization doesn't work.
 
-![Source: OECD [time use database](https://stats.oecd.org/Index.aspx?DataSetCode=TIME_USE), [Our World in Data](https://ourworldindata.org/time-use-living-conditions) and tweet by \@simongerman600 on 2020-12-13.](static/time-survey.jpeg){#fig-oecd-time-use-data}
+![Source: OECD [time use database](https://data-explorer.oecd.org/), [Our World in Data](https://ourworldindata.org/time-use-living-conditions) and tweet by \@simongerman600 on 2020-12-13.](static/time-survey.jpeg){#fig-oecd-time-use-data}
 
 ## Perception guidelines and cautions
 
 Many features of a visualization can make it harder to interpret than you, as a designer, intend. Once you know the message of a graph, it may be difficult to see problems with visualizations you create, since you know the intended message. So you must keep an eye out for unintended messages and difficult to decode graphs.
 
-Stacked bar charts ([Healy](https://socviz.co/lookatdata.html#what-makes-bad-figures-bad) Figure 1.11) make some comparisons across groups difficult because the baseline of one colour does not line up to the corresponding region from one bar to the next.
+Stacked bar charts ([Healy](https://socviz.co/01-look-at-data.html#what-makes-bad-figures-bad) Figure 1.13) make some comparisons across groups difficult because the baseline of one colour does not line up to the corresponding region from one bar to the next.
 
-![Healy, Fig. 1.11. A stacked bar chart, where comparisons across groups is difficult.](https://socviz.co/dataviz-pdfl_files/figure-html4/ch-01-preception-data-1.png){#fig-stacked-bar}
+![Healy, Fig. 1.13. A stacked bar chart, where comparisons across groups is difficult.](https://socviz.co/generated-figures/fig-ch-01-preception-data.png){#fig-stacked-bar}
 
-The aspect ratio ([Healy](https://socviz.co/lookatdata.html#what-makes-bad-figures-bad) Figure 1.12) can make a small change look large, and the reverse by exploiting our perceptions.
+The aspect ratio ([Healy](https://socviz.co/01-look-at-data.html#what-makes-bad-figures-bad) Figure 1.14) can make a small change look large, and the reverse by exploiting our perceptions.
 
-![Healy, Fig. 1.12. A demonstration of the effect of aspect ratio on the appearance of rate of change.](https://socviz.co/dataviz-pdfl_files/figure-html4/ch-01-perception-curves-1.png){#fig-aspect-ratio}
+![Healy, Fig. 1.14. A demonstration of the effect of aspect ratio on the appearance of rate of change.](https://socviz.co/generated-figures/fig-ch-01-perception-curves.png){#fig-aspect-ratio}
 
-The checkerboard illusion ([Healy](https://socviz.co/lookatdata.html#perception-and-data-visualization) Figure 1.14) is an example of how our brains process brightness in the context of neighbouring parts of the image. The squares labeled A and B are the same colour, represented by the same underlying data, but look completely different. Colour or greyscale brightness, as a result, is not always a reliable way to indicate a quantity to be compared across regions of a plot. (By contrast, a small number of colours can be very effective at distinguishing a small number of categories.)
+The checkerboard illusion ([Healy](https://socviz.co/01-look-at-data.html#perception-and-data-visualization) Figure 1.17) is an example of how our brains process brightness in the context of neighbouring parts of the image. The squares labeled A and B are the same colour, represented by the same underlying data, but look completely different. Colour or greyscale brightness, as a result, is not always a reliable way to indicate a quantity to be compared across regions of a plot. (By contrast, a small number of colours can be very effective at distinguishing a small number of categories.)
 
 ![The checker shadow illusion. [Wikipedia](https://en.wikipedia.org/wiki/Checker_shadow_illusion).](static/checker-shadow-illusion.png){#fig-checker-shadow}
 
@@ -89,7 +89,7 @@ The checkerboard illusion ([Healy](https://socviz.co/lookatdata.html#perception-
 
 Data are generally described as quantitative or categorical. Each type of data has its own suite of representations and challenges with perception.
 
-For quantitative data, the most direct representation is the position of a symbol on a line, like the 'number line' of elementary school math classes. Other comparisons such as the lengths of a line, slopes of a line or angles in a pie chart, colour brightness and saturation, and area or volume are more difficult to judge quantitatively (roughly in that order from easiest to hardest). These orderings are reasonably intuitive, once explained, but are also supported by quantitative experimental data ([Healy](https://socviz.co/lookatdata.html#visual-tasks-and-decoding-graphs) Figures 1.22-1.24).
+For quantitative data, the most direct representation is the position of a symbol on a line, like the 'number line' of elementary school math classes. Other comparisons such as the lengths of a line, slopes of a line or angles in a pie chart, colour brightness and saturation, and area or volume are more difficult to judge quantitatively (roughly in that order from easiest to hardest). These orderings are reasonably intuitive, once explained, but are also supported by quantitative experimental data ([Healy](https://socviz.co/01-look-at-data.html#visual-tasks-and-decoding-graphs) Figures 1.24-1.26).
 
 The options for categorical data are somewhat simpler: position is still useful, then colour hue, and shape (Figure 1.25). The number of categories should be kept small, particularly for colour and shape, or your message will likely be lost in the detail of the visualization.
 
@@ -140,7 +140,7 @@ Almost all decisions about data visualizations come down to this: what is the be
 
 Both of these chapters are strongly recommended. This lesson is a brief introduction to a complex topic. The papers below provide empirical data for some of the claims about perception of visualizations.
 
--   [Healy Chapter 1](https://socviz.co/lookatdata.html#lookatdata)
+-   [Healy Chapter 1](https://socviz.co/01-look-at-data.html)
 -   [Wilke Chapter 1](https://clauswilke.com/dataviz/introduction.html) emphasizes the difference between ugly, bad, and wrong figures, echoing many of the observations made here. The rest of his book addresses these questions in considerable detail from the perspective of someone training students in good and bad features of graphics, focusing on many of the same perceptual issues introduced here.
 -   Visualization of biomedical data [@odonoghue2018]
 -   Rainbow colours on hydrological maps mislead readers [@stoelzle2021]

@@ -125,7 +125,7 @@ diamonds |> filter(cut == "Ideal", color == "G") |>
 
 ## Quantitative model output
 
-The `broom` package has functions to obtain model coefficients and compute residuals, predictions, and confidence intervals. Healy also shows how to use `broom` to fit many models (such as a model for each facet) in his [Section 6.6](https://socviz.co/modeling.html#grouped-analysis-and-list-columns), but I will skip those steps.
+The `broom` package has functions to obtain model coefficients and compute residuals, predictions, and confidence intervals. Healy also shows how to use `broom` to fit many models (such as a model for each facet) in his [Section 6.6](https://socviz.co/06-modeling.html#split-apply-combine), but I will skip those steps.
 
 Get the coefficients (and standard errors, t-statistic, p-value and confidence intervals) from your model using `tidy`.
 
@@ -178,7 +178,7 @@ Of course, this is overly complicated for plotting a straight line, but the meth
 
 While `tidy`, `glance` and `augment` are very convenient, you will sometimes want simpler methods to get at model results. Here I will show you how to make models and predictions for each of the model types from the previous lesson.
 
-Each of these models can be fitted independently of making a plot. If you do this, you get a complex object called a fitted model that can be used to give you a lot of information about your model. Healy [discusses](https://socviz.co/modeling.html#look-inside-model-objects) how to look at the model output, but we will skip over this with two exceptions. We will look at the difference between model and data (called residuals) and making predictions with models.
+Each of these models can be fitted independently of making a plot. If you do this, you get a complex object called a fitted model that can be used to give you a lot of information about your model. Healy [discusses](https://socviz.co/06-modeling.html#look-inside-model-objects) how to look at the model output, but we will skip over this with two exceptions. We will look at the difference between model and data (called residuals) and making predictions with models.
 
 Here we will fit each of the models generated above and look at the `summary` output from each model. I'll start by computing log(GDP) and the number of years since 1950 to use as variables in my models.
 
@@ -325,7 +325,7 @@ Notes:
 
 ## Further reading
 
-* Healy [Chapter 6 Work with models](https://socviz.co/modeling.html#modeling)
+* Healy [Chapter 6 Work with models](https://socviz.co/06-modeling.html)
 * Documentation for [equatiomatic](https://github.com/datalorax/equatiomatic)
 
 ```{r echo=FALSE}
