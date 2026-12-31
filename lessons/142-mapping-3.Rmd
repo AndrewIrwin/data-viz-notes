@@ -120,9 +120,3 @@ In addition to `tidyverse` I've used the following packages:
 ## Further reading
 
 * Healy [@healy2018data] Chapter 7 [Maps](https://socviz.co/07-maps.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

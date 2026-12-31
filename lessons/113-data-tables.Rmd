@@ -169,9 +169,3 @@ t1 |> adorn_totals(where = "col") |>
 * Vignette on using [kable and kableExtra](https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html)
 * [Tables in R markdown](https://people.ok.ubc.ca/jpither/modules/Tables_markdown.html) from UBC Okanagan
 * Other table packages: [gt](https://gt.rstudio.com/), [flextable](https://davidgohel.github.io/flextable/), and [DT](https://rstudio.github.io/DT/)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

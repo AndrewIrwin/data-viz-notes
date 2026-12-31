@@ -15,8 +15,25 @@ Versions for previous offerings are tagged on github.
 
 Other information about the course can be accessed by registered students through Brightspace at Dalhousie.
 
-To install all necessary packages do the following:
+## Installing packages
 
-* view the file attached-packages in raw format
-* use the `datapasta` package to paste this as a vector (`package_vector`) in the console
-* `install.packages(unique(package_vector))`
+To install all the packages needed to create these notes, open the project in RStudio and run this in the console:
+
+```r
+source("install-packages.R")
+```
+
+Packages you already have are skipped. If you haven't downloaded the notes, use the web address of the script instead:
+
+```r
+source("https://raw.githubusercontent.com/andrewirwin/data-viz-notes/main/install-packages.R")
+```
+
+## Keeping the list of packages up to date
+
+There is no list to edit by hand. Each time the notes are rendered, Quarto runs `find-packages.R`, which reads the code in every chapter listed in `_quarto.yml` and writes the packages it finds to `packages.csv`, with the chapters that use each one. Commit `packages.csv` when it changes, because the installer reads it.
+
+Two kinds of packages need a line at the top of `find-packages.R`:
+
+* packages needed by a function but never named in the code, for example `mapproj` for `coord_map`
+* packages that are not on CRAN

@@ -187,12 +187,6 @@ In addition to `tidyverse` and `gapminder`, in this lesson we used
 * `rnaturalearth`
 * `rnaturalearthdata`
 
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
 ## Exercises
 
 1. Compare the final plot to the book cover. List the differences that remain. Which ones matter for the message?

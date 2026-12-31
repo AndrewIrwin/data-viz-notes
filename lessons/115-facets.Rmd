@@ -108,10 +108,3 @@ In addition to `tidyverse` and `gapminder`, in this lesson we used
 * The [R cookbook](http://www.cookbook-r.com/Graphs/Facets_(ggplot2)/) has more examples of facetted plots, including instructions for changing the way the facets are labelled.
 * The [patchwork](https://patchwork.data-imaginist.com/) documentation can help you with many more tasks.
 * The [cowplot](https://cran.r-project.org/web/packages/cowplot/vignettes/introduction.html#:~:text=The%20cowplot%20package%20is%20a,or%20mix%20plots%20with%20images.) package is designed to help with many plotting tasks, including combining many figures into one using `plot_grid`. "cow" stands for Claus O Wilke, the author of one of our textbooks.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
-

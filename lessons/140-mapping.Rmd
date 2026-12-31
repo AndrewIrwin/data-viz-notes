@@ -342,7 +342,7 @@ Map making is complex for at least two reasons: obtaining the data to describe c
 In addition to `tidyverse` which has ggplot and the `geom_map` function, I've used
 
 * `sf` for working with "simple features", meaning points, lines, regions and other features to draw on maps, e.g., functions `st_read`, `st_as_sf`
-* `rnaturalearth` for map data. The function `ne_states` also needs the `rnaturalearthhires` package, which is not on CRAN. Install it with `remotes::install_github("ropensci/rnaturalearthhires")`
+* `rnaturalearth` for map data. The function `ne_states` also needs the `rnaturalearthhires` package, which is not on CRAN. Install it with `install.packages("rnaturalearthhires", repos = "https://ropensci.r-universe.dev")`
 * `maps` and `mapproj` for map projections
 * `patchwork` for combining ggplots together
 
@@ -366,9 +366,3 @@ If you are not sure a package is needed, don't include it in your R markdown doc
 * Province and census division [shape files](https://www12.statcan.gc.ca/census-recensement/2011/geo/bound-limit/bound-limit-s-eng.cfm?year=19) from Statistics Canada
 * [Election data](https://cran.r-project.org/web/packages/mapcan/readme/README.html) for boundaries and choropleths and population weighted choropleths 
 * A map showing [wind turbines](https://discuss.ropensci.org/t/osmdata-rnaturalearth-and-magick-for-tidytuesday/2255) in Maritimes
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

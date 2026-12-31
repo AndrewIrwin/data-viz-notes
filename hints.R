@@ -8,26 +8,11 @@
 
 ## quarto publish gh-pages
 
-# to find all the libraries needed
-## find in files library()
-## or R snippet (to be written)
+# to find all the packages needed and update packages.csv (quarto does this before each render)
+## source("find-packages.R")
 
-
-# untested for completeness
-library(autoharp)
-getLessons <- function(directory = "lessons", all=TRUE) {
-  fl_qmd <- list.files(here::here(directory), "\\.[Rq]md$", full.names=TRUE, recursive = TRUE)
-  lessons <- lapply(fl_qmd, get_libraries) |> unlist() 
-  have <- installed.packages()[, "Package"]
-  if (!all) { lessons <- setdiff(lessons, have) }
-  lessons |> unique() |> sort()
-}
-
-pkgs  <- getLessons(all=FALSE)
-pkgs <- pkgs[!stringr::str_detect(pkgs, "quietly")]
-# install.packages(pkgs)
-
-# install.packages(c("vegan", "tidymodels", "statebins", "sf", "dlookr", "equatiomatic", "fields", "gapminder", "geojsonio", "caret", "leaflet", "ggvegan"))
+# to install any that are missing
+## source("install-packages.R")
 
 ## ggheatmap not available in R 4.5
 
@@ -51,7 +36,4 @@ getWordCount <- function(directory = "lessons") {
 # getWordCount() |> summarize(sumwords = sum(n_words_korp))
 # 49916 words (korp) as at 2022-09-03
 # 57477 words as at 2026-01-02
-
-# write a function to read all Rmd files in this directory and list all libraries needed to run the code
-
 

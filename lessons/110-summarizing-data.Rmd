@@ -236,9 +236,3 @@ Tables can be a useful way to visualize data and grouped summaries are often the
 ## Further reading
 
 * R4DS [@wickham2014r4ds]. Chapter 3 on [Data transformation](https://r4ds.hadley.nz/data-transform.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

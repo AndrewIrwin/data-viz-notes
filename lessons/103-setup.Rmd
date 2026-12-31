@@ -50,7 +50,17 @@ You are not done downloading and installing software yet! Most of the tools we w
 * Tell R you will be using the package (done each time you start R)
 * Learn how to use the package (a major goal of this course)
 
-I install new packages all the time on my machine. Right now I have 546 installed. It's also common to update to new versions. Rstudio tries to help you identify packages you need to install -- we'll see how later on. An optional task for today is to install packages suggested by Healy in his [Preface](https://socviz.co/index.html#install). (We'll use lots more packages than this, but this is a good start.) Cut and paste the following R code into the window marked "Console" in Rstudio.
+I install new packages all the time on my machine. Right now I have 546 installed. It's also common to update to new versions. Rstudio tries to help you identify packages you need to install -- we'll see how later on.
+
+You can install all the packages used in these notes at once. Cut and paste the following R code into the window marked "Console" in Rstudio.
+
+```r
+source("https://raw.githubusercontent.com/andrewirwin/data-viz-notes/main/install-packages.R")
+```
+
+This will take several minutes and display a lot of text. Most of the text is not important, even if some of it is red. The last message tells you if everything was installed, or lists any packages that were not. Packages you already have are skipped, so you can run this again if something goes wrong or if new packages are added to the notes. There is a list of the packages in the [Metadata](#metadata) section at the end of the notes.
+
+An optional task is to install the packages suggested by Healy in his [Preface](https://socviz.co/index.html#install), so that you can also follow the examples in his book.
 
 ```r
 my_packages <- c("tidyverse", "broom", "coefplot", "cowplot",
@@ -64,7 +74,7 @@ my_packages <- c("tidyverse", "broom", "coefplot", "cowplot",
 install.packages(my_packages)
 ```
 
-This will take several minutes and display a lot of text. Most of the text is not important, even if some of it is red. If you are asked whether to install packages "from source", answer "no".
+If you are asked whether to install packages "from source", answer "no".
 
 ## Check that everything works
 
@@ -84,9 +94,3 @@ Github is a web service for sharing and publishing git repositories and many rel
 ## Exercises
 
 The task today is especially important. Get all these tools working on your computer by installing them or using posit.cloud before the next lesson.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

@@ -159,9 +159,3 @@ Tidymodels / parsnip
 * [Wikipedia page](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm)
 * UBC data science course on knn [classification](https://ubc-dsci.github.io/introduction-to-datascience/classification.html) and [regression](https://ubc-dsci.github.io/introduction-to-datascience/regression1.html)
 * Tidymodels documentation for [knn](https://parsnip.tidymodels.org/reference/nearest_neighbor.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

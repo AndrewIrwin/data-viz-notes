@@ -1,4 +1,9 @@
-# Metadata {.unnumbered}
+---
+execute:
+  freeze: false # always show the current list of packages
+---
+
+# Metadata {#metadata .unnumbered}
 
 ## About the author and course instructor {-}
 
@@ -31,10 +36,10 @@ These documents were prepared using `r version$version.string` on `r version$pla
 # sessionInfo()
 ```
 
-Here is a list of all packages used in any lesson:
+Here is a list of all packages used in any lesson. The [setup lesson](#setup) shows how to install them.
 
 ```{r results = 'asis', echo=FALSE}
-readLines(here::here("attached-packages")) |> unique() |> sort() |> paste(collapse=", ") |> cat()
+read.csv("../packages.csv")$package |> paste(collapse=", ") |> cat()
 ```
 
 

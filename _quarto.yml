@@ -1,6 +1,7 @@
 project:
   type: book
   output-dir: docs
+  pre-render: find-packages.R # updates packages.csv
   
 book:
   title: "Data Visualization notes"

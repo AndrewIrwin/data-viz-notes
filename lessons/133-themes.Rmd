@@ -175,9 +175,3 @@ In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I'v
 
 * [ggplot tidyverse documentation](https://ggplot2.tidyverse.org/reference/theme.html) - like the `theme` help page, but shows the results of the examples
 * Documentation for [ggtext](https://github.com/wilkelab/ggtext)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

@@ -327,9 +327,3 @@ Notes:
 
 * Healy [Chapter 6 Work with models](https://socviz.co/06-modeling.html)
 * Documentation for [equatiomatic](https://github.com/datalorax/equatiomatic)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

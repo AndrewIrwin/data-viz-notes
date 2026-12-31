@@ -333,9 +333,3 @@ In addition I have used functions from the following packages
 
 * A blog post about [missing values](https://www.njtierney.com/post/2020/09/17/missing-flavour/) and data types
 * [R for Data Science](https://r4ds.hadley.nz/) chapters on [strings](https://r4ds.hadley.nz/strings.html), [factors](https://r4ds.hadley.nz/factors.html), and [dates and times](https://r4ds.hadley.nz/datetimes.html).
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

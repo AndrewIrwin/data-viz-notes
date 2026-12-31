@@ -222,9 +222,3 @@ In addition to `tidyverse` and `kableExtra`, in this lesson we used
 
 * [LOESS (Wikipedia)](https://en.wikipedia.org/wiki/Local_regression)
 * [Generalized additive models (Wikipedia)](https://en.wikipedia.org/wiki/Generalized_additive_model)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

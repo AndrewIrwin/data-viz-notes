@@ -161,9 +161,3 @@ If you want to distribute an analysis of data or redistribute the original data,
 * [Importing data](https://r4ds.hadley.nz/data-import.html) from R4DS
 * Roger Peng's notes on [importing data](https://bookdown.org/rdpeng/rprogdatascience/getting-data-in-and-out-of-r.html)
 * An older but comprehensive guide to [importing data](https://cran.r-project.org/doc/manuals/r-release/R-data.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

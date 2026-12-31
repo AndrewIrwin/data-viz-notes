@@ -147,9 +147,3 @@ In addition to the `tidyverse`, this lesson used
 
 -   In the next lesson we look at linear models in a bit more detail, showing how to extract residuals, predictions, and confidence intervals.
 -   Healy [Chapter 6 Working with models](https://socviz.co/06-modeling.html), [@healy2018data]
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

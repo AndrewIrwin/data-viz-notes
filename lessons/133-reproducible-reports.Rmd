@@ -202,9 +202,3 @@ In addition to `tidyverse` and `gapminder`, code in this lesson uses the package
 -   [Generating SQL with dbplyr](https://emilyriederer.netlify.app/post/sql-generation/)
 -   Peng. Reproducible research in computational science. [@peng2011]
 -   LeVeque et al. [Reproducible research for scientific computing](https://www.bitss.org/wp-content/uploads/2014/06/reproducible-research-for-scientific-computing-tools-and-strategies-for-changing-the-culture1.pdf) [@leveque2012]
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
