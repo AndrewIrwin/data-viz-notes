@@ -1,11 +1,20 @@
 # Alternatives to maps {#mapping-3}
 
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain why a map can be a misleading way to show geographic data,
+* make a heatmap that shows a variable across regions and a second category, and
+* choose an alternative to a map that suits your message.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(cansim)
-library(tidyheatmaps) 
+library(tidyheatmaps)
 ```
 
 Sometimes geospatial data doesn't need to be shown on a map. If there are a small number of categories -- for example the provinces of Canada -- a regular boxplot or dotplot (scatterplot with a categorical axis) can work just fine. We are very used to seeing [coloured maps of the United States](https://www.esri.com/en-us/maps-we-love/gallery/popular-vote), but these distort data in ways that people [rarely recognize](https://xkcd.com/2399/). For example, we often care about the number of people affected by a factor and maps serve to [confuse area and population](https://xkcd.com/1138/). There are [tricks](https://www.businessinsider.com/2016-election-results-maps-population-adjusted-cartogram-2016-11) (and [more tricks](https://stats.stackexchange.com/questions/136007/data-visualization-alternatives-to-choropleth-maps-for-spatial-data-and-statist)) like shading and adjusting regions to the population size, but perceptual problems persist. We rarely see maps like this for Canada because the way population and political power is distributed is very different in Canada compared to the USA.
@@ -14,7 +23,9 @@ In this lesson we will look at ways to show data with spatial dimensions in ways
 
 ## Heatmaps
 
-Suppose we want to show a combination of spatial and temporal data. The geographic data is important, but the location on a map is not the most important feature. As an example, consider this data on total cases of COVID-19 in 5 regions of Canada reported on 2021-01-21. In the code below I select the number of cases identified broken down into age classes and geographic regions. The number of cases is presented as a shade of blue using `geom_tile`.
+A heatmap is a grid of coloured tiles. Two categorical variables determine the row and column of each tile and a quantitative variable determines its colour.
+
+Suppose we want to show a combination of spatial and temporal data. The geographic data is important, but the location on a map is not the most important feature. As an example, consider these data from Statistics Canada on cases of COVID-19 in 5 regions of Canada. In the code below I select the number of cases attributed to community exposure, broken down into age classes and geographic regions. The number of cases is presented as a shade of blue using `geom_tile`.
 
 ```{r covid-data, cache=TRUE}
 covid <- cansim::get_cansim("13-10-0775-01")
@@ -46,7 +57,7 @@ covid_ss3 |>
   theme(axis.text.x = element_text(angle = 90))
 ```
 
-A second approach is to group the rows and columns so that similar patterns are side by side. This can be accomplished with `tidyheatmap` and using the `cluster_rows` and `cluster_cols` options.
+A second approach is to group the rows and columns so that similar patterns are side by side. This can be accomplished with the function `tidyheatmap` from the package `tidyheatmaps`, using the `cluster_rows` and `cluster_cols` options.
 
 
 ```{r message=FALSE}
@@ -55,23 +66,25 @@ covid_ss3 |>
               cluster_rows = TRUE, cluster_cols = TRUE)
 ```
 
-From this analysis you can tell that the number of cases is structured by age (see the tree on left side of the plot) and geographically. The number of people in each region is very different, so you might want to account for that in some way. One approach would be to compute the cases per capita in each region, but I don't have those data handy. An alternative is to allocate the number of cases to age classes as proportions, by dividing the number of cases in each region and age group by the total in each region. We can use `scale` to accomplish that scaling. Now the color represents the proportion of COVID-19 cases in each age class, scaled within a region.
+From this analysis you can tell that the number of cases is structured by age (see the tree on left side of the plot) and geographically. The number of people in each region is very different, so you might want to account for that in some way. One approach would be to compute the cases per capita in each region, but I don't have those data handy. An alternative is to allocate the number of cases to age classes as proportions, by dividing the number of cases in each region and age group by the total in each region. We can do that with a grouped `mutate`. Now the color represents the proportion of COVID-19 cases in each age class within a region.
 
-```{r message=FALSE, }
+```{r message=FALSE}
 covid_ss3 |>
-  tidyheatmap(rows = `Age group`, columns = `GEO`, values = VALUE,
-              cluster_rows = TRUE, cluster_cols = TRUE, 
-              scale = "column")
+  group_by(GEO) |>
+  mutate(proportion = VALUE / sum(VALUE)) |>
+  ungroup() |>
+  tidyheatmap(rows = `Age group`, columns = `GEO`, values = proportion,
+              cluster_rows = TRUE, cluster_cols = TRUE)
 ```
 
-Matching the previous visualization, we see that the proportion of cases is higher in people age 60 and older compared to younger groups. We now also see that the highest proportion of cases (about 20% or more) was in individuals aged 80 and over in Quebec and in the 20-29 age group in BC and Yukon. The distribution of cases across ages was most similar between Ontario + Nunavut and BC + Yukon.
+Matching the previous visualization, we see that in most regions the proportion of cases is lower in people aged 60 and older compared to younger groups. We now also see that Quebec is different from the other regions: the largest share of its cases was in individuals aged 80 and over. The tree at the top of the plot shows which regions have the most similar distributions of cases across ages.
 
-Change the `scale` option to `row`. Make a guess about what the heatmap will show before you draw the figure.
+The `tidyheatmap` function also has a `scale` option. Using `scale = "column"` or `scale = "row"` converts the values in each column or row to z-scores (subtract the mean and divide by the standard deviation), so the colours show which values are above or below average, not proportions. Add `scale = "row"` to the plot. Make a guess about what the heatmap will show before you draw the figure.
 
 ## Specialized maps of the USA
 
 Customization of any visualization is always possible, but takes time to develop. Maps of the USA are very common, so a huge number of variations have been developed. Here is a [kind of heatmap](https://www.washingtonpost.com/wp-srv/special/business/states-most-threatened-by-trade/):
-each state is the same size and the states are arranged in an approximate geographic representation of the USA. (Example adapted from Healy Section 7.3.)
+each state is the same size and the states are arranged in an approximate geographic representation of the USA. (Example adapted from Healy Section 7.4.)
 
 ```{r}
 library(statebins)
@@ -90,20 +103,20 @@ Maps are commonly used in data visualization to display data (quantitative or ca
 
 For these reasons, you should consider alternatives to maps even when your data are clearly geographic. All the visualizations we have used in this course that permit a categorical variable can be useful. In this lesson we added one more, the heatmap, which is like a map, except all the regions are the same area and the "geographic" trend is arranged along one axis.
 
+## Exercises
+
+1. Show the percentage of votes from the `election` data without a map, for example using a dot plot with the states in order. What can you see that is hard to see on the map? What is lost?
+2. Make a heatmap using the `gapminder` data showing life expectancy for the countries in one continent (rows) over time (columns). Choose a useful order for the countries.
+3. Find a choropleth map in a news story. Is the area of each region related to the message? Suggest an alternative.
+
 ## Packages used
 
 In addition to `tidyverse` I've used the following packages:
 
 * `cansim` for Statistics Canada data
-* `tidyheatmaps` 
+* `tidyheatmaps` for heatmaps with clustered rows and columns
 * `statebins` for drawing maps with one block per state
 
 ## Further reading
 
-* Healy [@healy2018data] Chapter 7 [Maps](https://socviz.co/maps.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+* Healy [@healy2018data] Chapter 7 [Maps](https://socviz.co/07-maps.html)

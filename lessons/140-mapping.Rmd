@@ -1,20 +1,33 @@
 # Making maps {#mapping-1}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* draw a map from a set of region boundaries,
+* colour regions according to a variable,
+* explain what a map projection is and change the projection of a map, and
+* add points to a map.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(sf) # for st_read, st_as_sf
-# library(ggmap)
-# library(mapproj)
 library(patchwork)
-# library(geojsonio)
-# library(leaflet)
-# library(maps)
 library(rnaturalearth)
 ```
 
 There are many ways to make maps with R. The two general types are: **vector maps** where regions are represented by a set of points and lines around region boundaries and **tile maps** where a pre-drawn map is downloaded from a cloud service such as Google maps. In both cases, points, lines, and colour tiles can be added to display data on the map. Vector maps are drawn from a series of points and so can be drawn using many different projections, giving you the freedom to choose the projection most suitable for your map. Tile maps are images and can't be reprojected, but can have a lot of information on them in the form of colours for terrain, labels, and points of interest. Tile maps can be used in a pan-and-zoom mode like many familiar online mapping tools.
 
 In this lesson we will look at drawing vector maps.
+
+A few words you will need:
+
+* **Longitude** is the position east (positive) or west (negative) of Greenwich, UK. **Latitude** is the position north (positive) or south (negative) of the equator. Longitude goes on the x axis and latitude goes on the y axis. It's easy to mix them up!
+* A **projection** is a method for drawing the curved surface of the Earth on a flat page.
+* A **coordinate reference system** (CRS) is a precise description of what the numbers for x and y mean, including the projection. Many of these have an **EPSG** code number. For example, 4326 is ordinary longitude and latitude.
+* **Simple features** (`sf`) are a standard way to store points, lines, and regions in a data table, with one row for each feature.
 
 ## Vector map
 
@@ -26,7 +39,7 @@ crimes <- USArrests |> rownames_to_column("state") |> mutate(state = str_to_lowe
 ggplot(crimes, aes(map_id = state)) +
     geom_map(aes(fill = Murder), color = "white", linewidth = 0.2, map = states_map) +
     expand_limits(x = states_map$long, y = states_map$lat) +
-  coord_map("albers", 23, 100)
+  coord_map("albers", 39, 45)
 ```
 
 The `geom_map` function makes it easy to draw a vector map. Sometimes we need a different approach using the simple features (`sf`) library. Here is another way to draw the same map.
@@ -35,22 +48,21 @@ The `geom_map` function makes it easy to draw a vector map. Sometimes we need a 
 states_sf <- st_as_sf(maps::map("state", plot = FALSE, fill = TRUE))
 map_data <- states_sf |> left_join(crimes, by = c("ID" = "state"))
 ggplot(map_data) +
-  geom_sf(aes(fill = Murder), color = "white", size = 0.2) +
+  geom_sf(aes(fill = Murder), color = "white", linewidth = 0.2) +
   coord_sf(crs = st_crs(5070))  # Albers Conic Equal Area
 ```
 
 The `map_data` function works with maps from the `maps` package, including two world maps (`world` and `world2`) and detailed maps of France, Italy, New Zealand, the USA and its states. The `maps` package has several other datasets including a list of Canadian cities with population greater than about 1000. The world is a large and complex place and you will often need to obtain data and map boundaries for regions which are not readily available in this package. Some guidance appears at the end of the lesson, but this can be a challenging task.
 
 The surface of the Earth is curved, so choices need to be made when plotting it on a flat surface. These choices are called [projections](https://en.wikipedia.org/wiki/List_of_map_projections).
-Here's a map of France using an azimuthal equidistant projection (see `mapproj::mapproject()` for more examples):
+Here's a map of France using the Lambert conformal conic projection adopted for official maps of France. The projection is identified by its number (2154) in a widely used catalogue of coordinate systems called [EPSG](https://epsg.io/2154). The comments in the code show how to describe a different projection, centred on the middle of France.
 
 ```{r} 
 france_sf <- st_as_sf(maps::map("france", plot = FALSE, fill = TRUE))
 
-# Define the Azimuthal Equidistant projection centered on France (approx 46.5°N, 2.5°E)
-# Alternatively, use a standard EPSG like 2154 (Lambert-93) for official French maps
+# Alternative: azimuthal equidistant projection centered on France (approx 46.5°N, 2.5°E)
 # crs_france <- "+proj=aeqd +lat_0=46.5 +lon_0=2.5 +units=m"
-crs_france <- st_crs(2154)
+crs_france <- st_crs(2154)  # Lambert-93
 
 ggplot(data = france_sf) +
   geom_sf(fill = "white", color = "#7f7f7f") +
@@ -68,8 +80,7 @@ ggplot(data = lakes_sf) +
 ```
 
 
-Incidentally, a frequently used projection for the USA is the Bonne. Revise the USA map to use that projection by adding the following code `+ coord_map("bonne", 45)`. (Albers:  `coord_map("albers", 40, 100)`  and Lambert: `coord_map("lambert", 40, 100)`
-are also used, although Lambert makes the USA look very wide in the North.)
+Try changing the projection used for the first USA map, which is Albers equal area, `coord_map("albers", 39, 45)`. The two numbers are the latitudes where the projection has the least distortion. Two alternatives are Lambert conformal conic, `coord_map("lambert", 33, 45)`, and Bonne, `coord_map("bonne", 40)`.
 
 Political boundaries for the world are available as "world" (centred on the Atlantic Ocean) or "world2" (centered on the Pacific Ocean.)
 
@@ -92,7 +103,7 @@ You can select a specific country if you want, for example, Canada. This is a re
 canada_sf <- st_as_sf(maps::map("world", "Canada", plot = FALSE, fill = TRUE))
 
 ggplot(data = canada_sf) +
-  geom_sf(fill = "#5C4033", color = "white", size = 0.2) +
+  geom_sf(fill = "#5C4033", color = "white", linewidth = 0.2) +
   # coord_sf using the official Canada Atlas Lambert projection (EPSG:3978)
   coord_sf(crs = st_crs(3978)) +
   theme(
@@ -109,7 +120,7 @@ Here is a list of 252 regions available in the world map (abbreviated here to th
 WorldData |> pull(region) |> unique() |> sort() |> head(40) |> cat(sep = ", ")
 ```
 
-The map of the globe and even of Canada does not look good at high latitudes, especially if either pole is included. Here is a projection that is a bit more suitable for those regions. The `geom_map` function is not perfect; it creates stray lines when a region is clipped by the projection.
+The map of the globe and even of Canada does not look good at high latitudes, especially if either pole is included. Here is a projection that is a bit more suitable for those regions. (If you try this with `geom_map` you will get stray lines where a region is clipped by the projection. The `geom_sf` function does a better job.)
 
 ```{r}
 world_sf <- st_as_sf(maps::map("world", plot = FALSE, fill = TRUE)) |> 
@@ -146,7 +157,7 @@ If (when!) you run into difficulties, LLM tools can often provide useful fixes t
 Detailed maps of Canada are not part of the `maps` package in R, but map data are available in many places on the internet. I obtained a "shapefile" from Statistics Canada and transformed it to work with R. The packages needed to do this have been reworked recently, so lots of advice on the internet is out of date. Look for the packages `sf`, `stars`, `terra`, `geojsonio` and `rmapshaper`.
 
 I used shape files for the 2011 census divisions in Canada. There are many [other options](https://www12.statcan.gc.ca/census-recensement/2011/geo/bound-limit/bound-limit-2016-eng.cfm).
-Choose ARCGis .shp file format. Pick the cartographic boundary file. You should get a zip file called `gpr_000b11a_e`.
+Choose ArcGIS .shp file format. Pick the cartographic boundary file. You should get a zip file called `gpr_000b11a_e`.
 The shapefiles are very detailed and need to be simplified before being plotted with R. You can obtain the simplified files [here](https://github.com/AndrewIrwin/data-viz-notes/blob/e0c7796a09fcaddd125a4b96a8fda6e7f2e197e4/lessons/static/canada_cd_sim.geojson).
 
 ### Draw the map
@@ -178,7 +189,8 @@ theme_map <- function(base_size=9, base_family="") {
 			  panel.spacing=unit(0, "lines"),
 			  plot.background=element_blank(),
 			  legend.justification = c(0,0),
-			  legend.position = c(0,0)
+			  legend.position = "inside",
+			  legend.position.inside = c(0,0)
 		)
 }
 ```
@@ -232,7 +244,7 @@ ggplot() +
 	guides(fill = "none") +
 	theme_map() +
 	theme(panel.grid.major = element_line(color = "white"),
-	  	  legend.key = element_rect(color = "gray40", size = 0.1))
+	  	  legend.key = element_rect(color = "gray40", linewidth = 0.1))
 ```
 
 It's easy to focus in on the Maritimes region of Canada -- just filter the data to include only the province or census districts you want. Here are some of the names in the map data that you can use for filtering.
@@ -253,10 +265,10 @@ ggplot() +
 	          filter(PRNAME %in% c("Nova Scotia / Nouvelle-Écosse", "New Brunswick / Nouveau-Brunswick", "Prince Edward Island / Île-du-Prince-Édouard"))) +
 	coord_sf(crs = crs_string2) +
 	scale_fill_manual(values = map_colors) +
-	guides(fill = FALSE) +
+	guides(fill = "none") +
 	theme_map() +
 	theme(panel.grid.major = element_line(color = "white"),
-		  legend.key = element_rect(color = "gray40", size = 0.1))
+		  legend.key = element_rect(color = "gray40", linewidth = 0.1))
 
 ```
 
@@ -298,8 +310,7 @@ ggplot() +
 Here is a map with province boundaries that can be used without showing the census district regions. I've added a latitude-longitude grid to the map.
 
 ```{r}
-# Fetch provincial/territorial boundaries
-# 'community' level provides provinces/states
+# Fetch provincial/territorial boundaries; requires the rnaturalearthhires package
 canada_prov <- ne_states(country = "canada", returnclass = "sf")
 
 ggplot(data = canada_prov) +
@@ -319,12 +330,19 @@ ggplot(data = canada_prov) +
 
 Map making is complex for at least two reasons: obtaining the data to describe complex political boundaries and using suitable projections for your data. This lesson introduced you to some simple solutions to both problems and gave a starting point for learning more about the complexity of making customized maps.
 
+## Exercises
+
+1. Colour the map of the USA using a different variable from `USArrests`, and choose a different colour scale.
+2. Draw a map of one country, other than Canada, using three different projections. What changes? Which would you choose and why?
+3. Add the location of your home town to one of the maps of Canada, or to a map of another country, with a label.
+4. The variables in `USArrests` are rates per 100,000 people. Why is a rate a better choice than the total number of arrests for a map like this?
+
 ## Packages used
 
 In addition to `tidyverse` which has ggplot and the `geom_map` function, I've used
 
 * `sf` for working with "simple features", meaning points, lines, regions and other features to draw on maps, e.g., functions `st_read`, `st_as_sf`
-* `rnaturalearth` for map data
+* `rnaturalearth` for map data. The function `ne_states` also needs the `rnaturalearthhires` package, which is not on CRAN. Install it with `install.packages("rnaturalearthhires", repos = "https://ropensci.r-universe.dev")`
 * `maps` and `mapproj` for map projections
 * `patchwork` for combining ggplots together
 
@@ -333,24 +351,18 @@ If you are not sure a package is needed, don't include it in your R markdown doc
 ## Further reading
 
 * [Wilke](https://clauswilke.com/dataviz/geospatial-data.html)
-* [Healy](https://socviz.co/maps.html#maps)
+* [Healy](https://socviz.co/07-maps.html)
 * Mapping example in our [MDS](#mds) lesson.
 * A collection of maps from a [30 day challenge](https://github.com/AlexandraKapp/30daymapchallenge)
 * Maps using [ggmap + openstreetmaps](https://www.earthdatascience.org/courses/earth-analytics/lidar-raster-data-r/ggmap-basemap/)
 * The [PROJ](http://www.euref.eu/documentation/Tutorial2019/t-01-Evers.pdf) tool for projecting map coordinates
 * R journal article on [mapping with mapmisc](https://journal.r-project.org/archive/2016-1/brown.pdf)
 * Finding and fixing problems with [simple feature geometry](https://www.r-spatial.org/r/2017/03/19/invalid.html) and a [book](https://keen-swartz-3146c4.netlify.app/), especially section 8.4
-* There are a huge number of map projections. Here is an [introduction](http://geokov.com/education/map-projection.aspx) to some of the kinds of projections.
+* There are a huge number of map projections. Here is an [introduction](https://en.wikipedia.org/wiki/Map_projection) to some of the kinds of projections.
 
 ### Maps of Canada
 
 * The [blog](https://tengl.net/blog/2020/1/7/drawing-canada-maps-in-r) I used as source material for the detailed maps of Canada
 * Province and census division [shape files](https://www12.statcan.gc.ca/census-recensement/2011/geo/bound-limit/bound-limit-s-eng.cfm?year=19) from Statistics Canada
-* [Election data](https://cran.r-project.org/web/packages/mapcan/readme/README.html) for boundaries and choropleths and populated weighted choropleths 
+* [Election data](https://cran.r-project.org/web/packages/mapcan/readme/README.html) for boundaries and choropleths and population weighted choropleths 
 * A map showing [wind turbines](https://discuss.ropensci.org/t/osmdata-rnaturalearth-and-magick-for-tidytuesday/2255) in Maritimes
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

@@ -1,11 +1,21 @@
 # Graphics formatting {#output-files}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* adapt a visualization for a poster, presentation, or report,
+* explain the difference between raster and vector graphics and choose a suitable file format, and
+* save a plot to a file with a specific size and resolution.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(ggthemes)
 library(palmerpenguins)
 library(svglite)
-library(ragg) # May require github version: devtools::install_github('r-lib/ragg')
+library(ragg)
 ```
 
 This lesson is about a grab-bag of concepts related to presenting, storing, and repurposing visualizations. First, and most directly linked to the rest of the course, we will consider how a visualization might be changed according to its particular application, whether it is on a poster, in an oral presentation, in a written document, or as part of a technical report. Second we will explore the various notions of the size of a visualization and what that tends to do to parts that are easily scaled and parts that need to be scaled differently. Third we will review formats for storing images, both the general differences between vector and raster formats, and the particulars of various often used file formats and why they matter. Finally I'll lead you to some resources on dealing with text in non-Latin scripts.
@@ -86,7 +96,7 @@ The JPEG file format was designed to store photographic images compactly. Image 
 
 The PNG format, by contrast, is excellent at high contrast lines and shapes and has none of these problems. It is also good at photographic images. This is the format you should use for `ggplot` visualizations if, for some reason, you need to produce a raster image. One reason to produce a raster image is that you will know exactly what it will look like when it is displayed or printed. You don't know what size it will be, but you can know the relative placement of all elements on the figure.
 
-A third application for rendering visualizations is the one we have been using in this course since the very first lesson: in an interactive or rendered R markdown document. There are several options you can provide on the `{r}` line that opens a code block: fig.height and  fig.width which control the size in inches, fig.align (left, right, or center) to control placement left-to-right, and out.height and out.width for scaling to a percentage. For more, see [these notes](https://rmd4sci.njtierney.com/customising-your-figures.html) by Nicholas Tierney. You can also get a figure written to a file in any of the formats discussed above using the option dev. Here I'll demonstrate a few of these options. Some of these options only have an effect when your document is knitted.
+A third application for rendering visualizations is the one we have been using in this course since the very first lesson: in an interactive or rendered R markdown document. There are several options you can provide on the `{r}` line that opens a code block: `fig.height` and `fig.width` which control the size in inches, fig.align (left, right, or center) to control placement left-to-right, and out.height and out.width for scaling to a percentage. For more, see [these notes](https://rmd4sci.njtierney.com/customising-your-figures.html) by Nicholas Tierney. You can also get a figure written to a file in any of the formats discussed above using the option dev. Here I'll demonstrate a few of these options. Some of these options only have an effect when your document is knitted.
 
 ```{r warning = FALSE, fig.width = 6, fig.height= 4, fig.align="center", dev=c("png", "pdf"), out.width = "50%"}
 p1
@@ -99,6 +109,15 @@ The quality of a vector image (PDF, svg) should always be superior to a raster i
 ```{r dev = 'svglite', fig.align='center'}
 p1
 ```
+
+Here is a summary to help you choose.
+
+| Format | Type | Use it for |
+|:-------|:-----|:-----------|
+| PDF | vector | printed documents, posters |
+| SVG | vector | web pages |
+| PNG | raster | plots with a very large number of points, or when software won't accept a vector format |
+| JPEG | raster | photographs, but not plots |
 
 ## Size and resolution
 
@@ -127,19 +146,13 @@ Then you only need to specify these chunk options if you need to change them for
 
 ## A solution for scaling graphics
 
-When you show a figure on the screen, on a projector, printed page, or poster, you will want to redesign some elements. There is a relatively new solution to this resizing challenge. (So new it seems to not work sometimes.) 
+When you show a figure on the screen, on a projector, printed page, or poster, you will want to redesign some elements. The `ragg` package has a solution to this resizing challenge.
 Once you have made a graphic look just the way you want, you can adjust the scale of the elements of the figure without changing the “physical” size of the image. Here I make the graphic have a much larger "physical" size, but I also scale up all the elements of the graphic by a factor of three (using `scaling = 3`). This allows you to make a high resolution object you can include in a printed poster without redesigning a figure too much -- just set the scaling factor and adjust the width and height by the same factor.
 
-```{r eval=FALSE}
-# example not working
-pngfile <- fs::path(knitr::fig_path(),  "penguins-ragg.png")
-ggsave(pngfile, p2, device = agg_png, 
-        width = 45, height = 30, units = "cm", res = 300, scaling = 3,
-       create.dir=TRUE)
-knitr::include_graphics(pngfile)
-# agg_png("static/penguins-ragg.png", width = 45, height = 30, units = "cm", res = 300, scaling = 3)
-# p2
-# invisble(dev.off())
+```{r}
+ggsave("static/penguins-ragg.png", p2, device = agg_png, 
+       width = 45, height = 30, units = "cm", dpi = 300, scaling = 3)
+knitr::include_graphics("static/penguins-ragg.png")
 ```
 
 The `ragg` library and graphics output device also provides reliable rendering of text in many languages and a way to scale the size of images across different output formats. I had 
@@ -189,13 +202,13 @@ ggplot() +
 See the link below for more information.
 
 
+## Exercises
+
+1. Save one of your own plots as a PNG file twice, with width 10 cm and with width 30 cm. Insert both into a document at the same size. What is different?
+2. Save the same plot as a PNG, JPEG, and SVG or PDF file. Zoom in on the text in each file and compare the size of the files.
+3. Choose a plot you made for an assignment. Redesign it for someone who will see it for ten seconds from the back of a classroom.
+
 ## Further reading
 
-* Notes on [figure scaling in R Markdown](https://r4ds.had.co.nz/graphics-for-communication.html#figure-sizing) from R for Data Science.
+* Notes on [figure sizing](https://r4ds.hadley.nz/quarto.html#sec-figures) from R for Data Science.
 * For a demonstration of text in other languages, please see [here](https://www.tidyverse.org/blog/2021/02/modern-text-features/). For a discussion of scaling plots see [here](https://www.tidyverse.org/blog/2020/08/taking-control-of-plot-scaling/).
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

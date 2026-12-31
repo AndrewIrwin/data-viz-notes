@@ -1,16 +1,25 @@
 # Reproducible reports {#reproduce}
 
-We've seen throughout the course how to combine computer code, data, tabular and graphical results, and natural language writing to explain and communicate our work. Quarto (or R markdown) documents are a great tool for writing reports and ensuring they are reproducible. In this lesson we will examine a few more features of quarto and markdown to help customize your reports, make them easier to revise, and make them more effective data analysis communication tools.
+## Goals
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+By the end of this lesson you should be able to
+
+* explain what makes an analysis reproducible,
+* write file paths that work on another computer,
+* control how code and results appear in a report using chunk options, and
+* record the packages you used.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
-library(report)  # from easystats: remotes::install_github("easystats/report")
+library(report)  # from easystats; development version: remotes::install_github("easystats/report")
 library(here)
 library(gapminder)
 library(styler)
-# needs reticulate for python 
 ```
+
+We've seen throughout the course how to combine computer code, data, tabular and graphical results, and natural language writing to explain and communicate our work. Quarto (or R markdown) documents are a great tool for writing reports and ensuring they are reproducible. In this lesson we will examine a few more features of quarto and markdown to help customize your reports, make them easier to revise, and make them more effective data analysis communication tools.
 
 ## What is reproducibility and why should I care?
 
@@ -139,7 +148,7 @@ report::cite_packages()
 # See also report::report(sessionInfo())
 ```
 
-To absolutely guarantee you can use R code in the future, some applications will benefit from you keeping copies of all the required packages on your own computer system. The [packrat](https://rstudio.github.io/packrat/) and [checkpoint](https://github.com/RevolutionAnalytics/checkpoint) packages can help you manage packages. I have never felt the need to have this level of reproducibility, but I find it reassuring to know these tools exist.
+To absolutely guarantee you can use R code in the future, some applications will benefit from you keeping copies of all the required packages on your own computer system. The [renv](https://rstudio.github.io/renv/) package records the version of every package used in a project and can reinstall those versions on another computer. (You may see references to older tools for this task, such as packrat and checkpoint.) I have never felt the need to have this level of reproducibility, but I find it reassuring to know these tools exist.
 
 ## Using other languages
 
@@ -161,21 +170,27 @@ penguins_aggr <-
   group_by(species) |>
   summarize(
     N = n(),
-    across(ends_with("mm"), sum, .names = "TOT_{.col}"),
-    across(ends_with("mm"), mean, .names = "AVG_{.col}"),
+    across(ends_with("mm"), ~ sum(.x, na.rm = TRUE), .names = "TOT_{.col}"),
+    across(ends_with("mm"), ~ mean(.x, na.rm = TRUE), .names = "AVG_{.col}")
   )
 penguins_aggr
-capture.output(show_query(penguins_aggr))
-rm(con)
+show_query(penguins_aggr)
+DBI::dbDisconnect(con)
 ```
 
 What does using other tools have to do with making your work reproducible? Quarto is a flexible tool that lets you use more than just R, so if your workflow contains steps external to R, they can sometimes still be included in your report.
+
+## Exercises
+
+1. Trade a repository or project folder with a classmate. Can you render their document without any help? Make a list of anything that went wrong.
+2. Restart R and render one of your old assignments. Does it still work?
+3. Find a line of code you wrote that uses a file path. Rewrite it using `here`.
 
 ## Packages used
 
 In addition to `tidyverse` and `gapminder`, code in this lesson uses the packages
 
-* `report` which is available on github and can be installed using `remotes::install_github("easystats/report")` for the `cite_packages` function,
+* `report` (from the [easystats](https://easystats.github.io/easystats/) collection) for the `cite_packages` function,
 * `here` to help find files in a project, even when you move the project to a new computer,
 * `styler` for formatting R code,
 * `dbplyr` and `RSQLite` for working with databases.
@@ -187,9 +202,3 @@ In addition to `tidyverse` and `gapminder`, code in this lesson uses the package
 -   [Generating SQL with dbplyr](https://emilyriederer.netlify.app/post/sql-generation/)
 -   Peng. Reproducible research in computational science. [@peng2011]
 -   LeVeque et al. [Reproducible research for scientific computing](https://www.bitss.org/wp-content/uploads/2014/06/reproducible-research-for-scientific-computing-tools-and-strategies-for-changing-the-culture1.pdf) [@leveque2012]
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

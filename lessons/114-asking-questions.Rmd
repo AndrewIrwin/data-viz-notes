@@ -1,12 +1,33 @@
 # Getting help and asking questions {#help}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* follow a series of steps to find the answer to a question about R,
+* adapt an example from a help page or website to your own data,
+* simplify code that does not work until you find the problem, and
+* ask a question that includes enough context for someone else to help you.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 ```
 
 When you are learning a new subject or skill, you will have a lot of questions. Detailed questions about a particular skill. General questions about a topic. Big-picture questions about how to apply the material. Not knowing where to begin, how to make progress, or what questions to ask!
 
 Regardless of the question, asking questions well is a [superpower](https://jvns.ca/blog/2014/06/13/asking-questions-is-a-superpower/). Why? A question is a way of crystallizing the uncertainty in your mind about a specific topic. The more specific your question, the easier it is to answer, and the more likely it is that the response will be helpful to you. Often carefully posing a question will lead you to the answer yourself. Broad general questions are valuable too, primarily because they help you develop and organize more questions. Asking questions of yourself and struggling to answer them is an important part of learning and thinking.
+
+Here is a short checklist to use when you are stuck. The rest of the lesson explains these steps.
+
+1. Read the error message. Look for the name of a function or a variable that you recognize.
+2. Check for typos: missing brackets, commas, quotation marks, pipes, or upper and lower case letters.
+3. Check that you loaded the packages you need with `library`.
+4. Restart R (Session > Restart R) and run your code again from the top.
+5. Simplify your code until it works, then add one piece at a time.
+6. Search for the error message or ask an LLM to explain it.
+7. Ask a person, and tell them what you tried.
 
 ## Asking questions to learn
 
@@ -28,7 +49,7 @@ If I have no idea how to solve a problem, I go to google. It's often good to add
 
 I look for a link on the first page or two that uses a reference I've found helpful. I like the `tidyverse` and `ggplot2` documentation, the "R Graph Gallery" and some online courses (one at UBC linked below.)
 
-Using the incognito mode in google to get results not influenced by my search history, I recommend the following starting places (lots of the other links you'll find are fine too):
+Using a private (incognito) browser window to get results not influenced by my search history, I recommend the following starting places (lots of the other links you'll find are fine too):
 
 * [error bars](http://www.cookbook-r.com/Graphs/Plotting_means_and_error_bars_(ggplot2)/)
 * [plot colours](https://www.stat.ubc.ca/~jenny/STAT545A/block17_colorsGgplot2Qualitative.html)
@@ -102,14 +123,15 @@ Now, drop in my favourite data, the Palmer penguins, making only the changes tha
 
 ```{r}
 library(palmerpenguins)
-my_summarySE <- penguins %>% na.omit() %>%
-  group_by(species, island) %>%
+my_summarySE <- penguins |> na.omit() |>
+  group_by(species, island) |>
     dplyr::summarize(N = n(),
               mean_mass = mean(body_mass_g),
               sd = sd(body_mass_g),
               se = sd / sqrt(N),
-              ci = se * qt(0.975, N-1))
-pd <- position_dodge(0.2) # move them .05 to the left and right
+              ci = se * qt(0.975, N-1),
+              .groups = "drop")
+pd <- position_dodge(0.2) # move them 0.1 to the left and right
 ggplot(my_summarySE, aes(x=species, y=mean_mass, colour=island)) + 
     geom_errorbar(aes(ymin=mean_mass-ci, ymax=mean_mass+ci), width=.1, position = pd) +
     geom_point(position=pd)
@@ -138,7 +160,7 @@ Once you have developed some fluency for working with R, you will start to learn
 
 The tools available within R are so extensive that you can never learn them all by being taught by a course or a textbook or a website. To really master R you need to learn how to learn new tools.
 
-R functions have **help pages** -- accessed from the help tab in Rstudio or by prefacing the function with a '?' in the R console. These help pages have a very specific style and require practice to [learn how to read them](https://socviz.co/appendix.html#a-little-more-about-r). One of the best features of the help page, especially when you are starting out, is the examples at the bottom of the page. Usually these can be simply cut and pasted into the console and you can observe the results to see how the function author intended them to be used.
+R functions have **help pages** -- accessed from the help tab in Rstudio or by prefacing the function with a '?' in the R console. These help pages have a very specific style and require practice to [learn how to read them](https://socviz.co/09-appendix.html#how-to-read-an-r-help-page). One of the best features of the help page, especially when you are starting out, is the examples at the bottom of the page. Usually these can be simply cut and pasted into the console and you can observe the results to see how the function author intended them to be used.
 
 Many R packages have **vignettes**. These are extended documents intended to explain how to use a key feature of the package. You can find the vignettes on the web page where you found the software (CRAN or github) or using the vignette function. Read the help page -- and especially the examples -- to see how to use the `vignette` function.
 
@@ -189,6 +211,13 @@ You might be wondering what `position_dodge` does. It's fairly obvious from the 
 ## How to learn material in this course
 
 The course goals are summarized in the [welcome](#goals) to the course. One of the most important is learning how to learn to use new tools for data visualization. This sort of learning is [hard](https://jvns.ca/blog/2018/09/01/learning-skills-you-can-practice/) but very worthwhile. It's also a great transferable skill. If you can master the material in this course and learn how to keep learning, you'll be able to apply what you learned to a wide range of computing skills.
+
+## Exercises
+
+1. Use the steps in this lesson to learn how to rotate the labels on the x axis of a plot. Write down the search terms you used and the page that was most helpful.
+2. Open the help page for `geom_errorbar`. Copy one of the examples and modify it to use the penguins data.
+3. Remove one bracket or one comma from some code that works. Read the error message. Make a list of a few errors and the messages they cause, so you will recognize them later.
+4. Write a question about something in this course that you don't understand yet, following the suggestions for asking questions in this lesson.
 
 ## Getting help
 

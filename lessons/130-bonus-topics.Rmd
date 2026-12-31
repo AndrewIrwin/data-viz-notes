@@ -1,10 +1,18 @@
 # Working with text, factors, dates and times {#factors-dates}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(tidyverse)
-library(stringr)
-library(lubridate)
+## Goals
+
+By the end of this lesson you should be able to
+
+* clean up and extract information from text,
+* change the order and labels of a categorical variable on a plot,
+* convert text into dates and times, and format them on an axis, and
+* compute summaries when some data are missing.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse) # includes stringr, forcats, and lubridate
 library(kableExtra)
 library(unglue)
 library(glue)
@@ -58,6 +66,8 @@ text_and_numbers |> mutate(numbers = as.numeric(text),
 
 * If a pattern appears in a string, you might want to extract that information. `str_extract` allows you to write a pattern that matches part of the string and extract that from the source material.
 
+Patterns like these are called regular expressions. In the example below, `[0-9]` matches any digit and `[A-Z]` matches any upper case letter.
+
 ```{r}
 sets <- c("A1", "A2", "B1", "B4", "C5")
 str_extract(sets, "[0-9]")
@@ -98,7 +108,7 @@ mpg |> ggplot(aes(x = cty,
   geom_boxplot()
 ```
 
-Next we reorder the transmission categorical variable according to the minimum value of highway fuel economy. The three arguments to `fct_reorder` are the categorical variable to be reordered, the quantitative variable to use for the reordering, and a function that converts a vector of numbers to a single value for sorting (such as mean, median, min, max, length). The smallest value is plotted on the left of the horizontal axis or the bottom of the vertical axis. The option `.desc=TRUE` (descending = TRUE) is an easy way to reverse the order of factors and is especially useful for the vertical axis.
+Next we reorder the transmission categorical variable according to the median value of highway fuel economy. The three arguments to `fct_reorder` are the categorical variable to be reordered, the quantitative variable to use for the reordering, and a function that converts a vector of numbers to a single value for sorting (such as mean, median, min, max, length). The smallest value is plotted on the left of the horizontal axis or the bottom of the vertical axis. The option `.desc=TRUE` (descending = TRUE) is an easy way to reverse the order of factors and is especially useful for the vertical axis.
 
 ```{r}
 mpg |> ggplot(aes(x = cty,
@@ -127,7 +137,7 @@ When there are too many categories to display on a graph, it can be helpful to p
 ```{r}
 mpg |> 
   ggplot(aes(x = cty,
-             y = trans |> fct_lump(4) |> fct_rev() )) +
+             y = trans |> fct_lump_n(4) |> fct_rev() )) +
   geom_boxplot() + 
   labs(y = "Transmission (minor categories grouped together)")
 ```
@@ -190,7 +200,7 @@ Dates and times are complex data to work with. Dates are represented in many for
 
 The package `lubridate` contains many functions to help you work with dates and times. For data visualization purposes I mostly use functions to parse dates and times (converting text to a date-time object), perform arithmetic such as subtracting dates to find the time difference, extract components of a date, and format axis labels.
 
-To see some nicely formatted dates and times, use the `today` and `now` functions. When reporting times, you need to pick a time zone. This can be surprisingly complicated, especially since the time zone used in a particular location changes (daylight savings time) and according to changes in local regulations and legislation. For example, as I write these notes the "Atlantic/Halifax" time zone corresponds to AST (Atlantic Standard Time), but when you read the notes, the same time zone will be ADT (Daylight time.) We don't use the three letter codes for time zone (except as an abbreviation when displaying the time), because there are multiple meanings for some three letter codes. Many people report time in UTC (referenced to longitude 0, Greenwich UK, but without the complexity of daylight savings time) to make times a bit easier. Of course, the date in UTC may not be the date where you are right now (it could be 'yesterday' or 'tomorrow'), so be on the lookout for that!
+To see some nicely formatted dates and times, use the `today` and `now` functions. When reporting times, you need to pick a time zone. This can be surprisingly complicated, especially since the time zone used in a particular location changes (daylight savings time) and according to changes in local regulations and legislation. For example, as I write these notes the "America/Halifax" time zone corresponds to AST (Atlantic Standard Time), but when you read the notes, the same time zone will be ADT (Daylight time.) We don't use the three letter codes for time zone (except as an abbreviation when displaying the time), because there are multiple meanings for some three letter codes. Many people report time in UTC (referenced to longitude 0, Greenwich UK, but without the complexity of daylight savings time) to make times a bit easier. Of course, the date in UTC may not be the date where you are right now (it could be 'yesterday' or 'tomorrow'), so be on the lookout for that!
 
 ```{r}
 today()
@@ -200,7 +210,7 @@ now(tz = "UTC")
 
 ### Reading dates
 
-There are a family of functions `ymd`, `dmy`, `mdy`, and `ymd_hms` among others that are used to turn text (such as in a table you read from a file) into a date. I strongly encourage the use of [ISO 8601](https://xkcd.com/1179/) date formatting. Illegal dates are converted to NA_Date and displayed as `NA`.
+There are a family of functions `ymd`, `dmy`, `mdy`, and `ymd_hms` among others that are used to turn text (such as in a table you read from a file) into a date. I strongly encourage the use of [ISO 8601](https://xkcd.com/1179/) date formatting. Impossible dates, such as February 29 in a year that is not a leap year, are converted to `NA` with a warning.
 
 ```{r}
 dt1 <- tibble(text_date = c("1999-01-31", "2000-02-28", "2010-06-28",
@@ -256,7 +266,7 @@ Data are often missing. Missing data are encoded as `NA` in R, but occasionally 
 
 ### Reading from a file
 
-If you read data from a csv or spreadsheet, an empty cell (and sometimes "NA") will be interpreted as missing data. If some other value is used to represent NA, then you can use the option `na = ` in `read_csv` or `read_excel`. (`read_excel` only converts blank values into `NA` unless you specify that the text 'NA' is a missing value and should be turned into `NA`.)
+If you read data from a csv or spreadsheet, an empty cell (and, with `read_csv`, the text "NA") will be interpreted as missing data. If some other value is used to represent NA, then you can use the option `na = ` in `read_csv` or `read_excel`. (`read_excel` only converts blank values into `NA` unless you specify that the text 'NA' is a missing value and should be turned into `NA`.)
 
 ### Computations with NA
 
@@ -299,6 +309,13 @@ If you have missing data in one or more columns and want to remove all observati
 na.omit(dt3)
 ```
 
+## Exercises
+
+1. Use `str_extract` or `unglue` to find the number of gears for each car in the `mpg` data.
+2. Make a boxplot of `hwy` for each `manufacturer` in the `mpg` data, with the manufacturers in order of their median fuel economy.
+3. How many days old are you? How many days until your next birthday? Use `today` and `ymd` to find out.
+4. What does `sum(c(TRUE, FALSE, TRUE))` compute? Use this to explain why `sum(is.na(x))` counts missing values.
+
 ## Packages
 
 The string and date/time manipulation functions are part of the tidyverse. A full list of tidyverse packages is
@@ -315,10 +332,4 @@ In addition I have used functions from the following packages
 ## Further reading
 
 * A blog post about [missing values](https://www.njtierney.com/post/2020/09/17/missing-flavour/) and data types
-* [R 4 Data Science](https://r4ds.had.co.nz/) chapters on Strings, Factors, Dates and Times.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+* [R for Data Science](https://r4ds.hadley.nz/) chapters on [strings](https://r4ds.hadley.nz/strings.html), [factors](https://r4ds.hadley.nz/factors.html), and [dates and times](https://r4ds.hadley.nz/datetimes.html).

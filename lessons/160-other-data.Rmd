@@ -1,10 +1,16 @@
----
-title: "Beyond tidy data"
-output: html_document
----
+# Beyond tidy data {#beyond-tidy}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain when it is useful to divide data into several related tables, and combine them with a join,
+* read irregular data in JSON format and turn it into a table, and
+* describe the advantages and disadvantages of CSV files, and some alternatives.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(palmerpenguins)
 library(jsonlite)
@@ -118,11 +124,11 @@ Each of these data structures is more complicated than the simple tables that we
 
 ### Example with airline flight data
 
-Here we will work with data on flights in and out of New York City, in a database.
+Here we will work with data on flights departing from New York City, in a database.
 There are five separate tables: airlines, airports, planes, flights, and weather.
 
 ```{r message=FALSE}
-library(tidyverse, quietly = TRUE)
+library(tidyverse)
 library(dbplyr)
 library(nycflights13)
 nyc <- nycflights13_sqlite()
@@ -153,10 +159,10 @@ You should notice that there are common variables between some pairs of tables:
 These allow the details of each airport, airline, and airplane to be connected
 to data about each flight.
 
-We can use these tables to find all the United Airlines ("UA") flights to Minneapolis ("MSP")
+We can use these tables to find all the ExpressJet Airlines ("EV") flights to Minneapolis ("MSP")
 on an Embraer 145 (EMB-145, EMB-145LR, EMB-145XR).
 
-First, let's get the United Airlines flights to Minneapolis (operated by their subsidiary ExpressJet Airlines Inc.):
+First, let's get the ExpressJet flights to Minneapolis. (ExpressJet was a regional airline that operated flights for larger airlines, including United.)
 
 ```{r}
 flights_ev_msp <- flights |> filter(carrier == "EV", dest == "MSP")
@@ -168,7 +174,7 @@ We can get all the Embraer airplanes:
 airplanes |> filter(substr(model, 1, 3) == "EMB") |> head()
 ```
 
-Then we will use a join to get all the flights on one of these planes.
+Then we will use a join to get all the flights on one of these planes. An "inner join" keeps only the rows that have a match in both tables. The option `by = "tailnum"` says which column to use to match the rows.
 
 ```{r}
 inner_join(
@@ -210,7 +216,7 @@ json_example <- '[{
 }]'
 jsonExample <- fromJSON(json_example)
 jsonExample
-flatten(jsonExample)
+jsonlite::flatten(jsonExample)  # purrr has a different function called flatten
 jsonExample$friends[[1]]
 ```
 
@@ -242,7 +248,7 @@ sapply(data2, typeof)
 If you don't want to deal with the nested table, you can flatten it into a regular table. The new columns appear at the right side.
 
 ```{r eval=FALSE}
-flatten(data2)
+jsonlite::flatten(data2)
 ```
 
 
@@ -443,9 +449,9 @@ sw |> filter(a < 0.1, f > 0.9) |>
              mean_c = mean(c))
 ```
 
-It is good practice to close the connection to your SQLite database when you are done.
+It is good practice to close the connection to your SQLite database when you are done. (If you used the SQLite option above, run this line.)
 
-```{r}
+```{r eval=FALSE}
 dbDisconnect(con)
 ```
 
@@ -458,6 +464,12 @@ unlink("static/L160/test.csv")
 unlink("static/L160/test.csv.gz")
 unlink("static/L160/test.sqlite")
 ```
+
+## Exercises
+
+1. Use the nycflights13 tables to find the full names of the airlines (not just the two letter codes) with the most flights to Minneapolis.
+2. What does `left_join` do differently from `inner_join`? Try both with `flights` and `airplanes`, and count the number of rows in each result.
+3. Describe the tables, and the variables that connect them, that you would need to store information about your favourite sport, music, or hobby.
 
 ## Packages used
 
@@ -479,5 +491,5 @@ In addition to the `tidyverse` and `palmerpenguins`, in this lesson I have used
 * Another approach to improving CSV files is the CSV on the Web (CSVW) r package: [CSVWR](https://robsteranium.github.io/csvwr/)
 * The R4DS chapters on [databases](https://r4ds.hadley.nz/databases), [arrow format](https://r4ds.hadley.nz/arrow), and [hierarchical data](https://r4ds.hadley.nz/rectangling). In particular the chapter on hierarchical data has advice on working with JSON files.
 * For a more detailed approach to metadata, see [Dataspice](https://annakrystalli.me/rrresearchACCE20/dataspice.html)
-* Yet another approach to metadata is implemented by the [yamlet](https://cran.r-project.org/web/packages/yamlet/vignettes/yamlet-introduction.html) package
+* Yet another approach to metadata is implemented by the [yamlet](https://cran.r-project.org/web/packages/yamlet/vignettes/yamlet.html) package
 

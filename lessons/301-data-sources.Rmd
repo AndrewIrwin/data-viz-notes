@@ -1,6 +1,16 @@
 # Finding and accessing data {#data-sources}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* find data from R packages, websites, and government agencies,
+* read data from these sources and make a first plot, and
+* describe where a dataset came from and how it was collected.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(scales)
 ```
@@ -19,8 +29,9 @@ These are the go-to datasets that we have used for demonstrating many simple vis
 * penguins in palmerpenguins package
 * gapminder in gapminder package  (but see website too [Gapminder](https://www.gapminder.org/data/))
 * diamonds, mpg, economics, midwest, msleep in ggplot2 package
-* nycflights13 in dbplyr package
-* gss_sm, gss_cat, gss_sib, gss_lon and gss_lon in socviz package
+* flights, airlines, airports, planes, and weather in nycflights13 package
+* gss_cat in forcats package
+* gss_sm, gss_sib, and gss_lon in socviz package
 
 ### Tidy Tuesday
 
@@ -28,13 +39,13 @@ Tidy Tuesday is a project to encourage people to develop skills at data visualiz
 Each week a new data set is posted and participants experiment to create new visualizations. Some people share their work on GitHub and social media.
 
 * The Tidy Tuesday [website](https://github.com/rfordatascience/tidytuesday) describes the project and has a catalog of available datasets from previous weeks.
-* The R package to access the data is called `tidytuesdayR`. Examples of using the package are [here](https://github.com/thebioengineer/tidytuesdayR)
+* The R package to access the data is called `tidytuesdayR`. Examples of using the package are [here](https://github.com/dslc-io/tidytuesdayR)
 
 ### R packages for accessing data
 
 There are many packages designed primarily to provide access to large collections of data. Here are a few examples.
 
-* [OECD](https://cran.r-project.org/web/packages/OECD/vignettes/oecd_vignette_main.html) for data from the [OECD](https://stats.oecd.org/)
+* [OECD](https://cran.r-project.org/web/packages/OECD/index.html) for data from the [OECD](https://data-explorer.oecd.org/)
 * [cansim](https://cran.r-project.org/web/packages/cansim/vignettes/cansim.html) for data from [Statistics Canada](https://www150.statcan.gc.ca/n1/en/type/data)
 * [cancensus](https://cran.r-project.org/web/packages/cancensus/vignettes/cancensus.html) for data from the Canadian census and National household survey. You need to create an account and get an API key to use this package. The package documentation shows you how.
 
@@ -68,14 +79,14 @@ pop %>% filter(country %in% c("Canada", "China", "Chile", "Germany", "United Sta
   ggplot(aes(x = years, 
              y = population, 
              color = fct_reorder(country, population, max, .desc=TRUE))) +
-  geom_line(size=2) +
-  scale_y_log10(labels = trans_format("log10", math_format(10^.x))) +
+  geom_line(linewidth = 1) +
+  scale_y_log10(labels = label_log()) +
   labs(color = "Country")
 ```
 
 ### Consumer price index in Canada
 
-One measure of inflation is its effect on prices. Here is a table from Statistics Canada that reports over 1 million rows of data on this measure. Statistics Canada tables are an extreme version of "long" data, which usually require a lot of filtering to get just the rows you want. You will want to make use of `dpylr` functions `summarize` and `count` to study the structure of the data.
+One measure of inflation is its effect on prices. Here is a table from Statistics Canada that reports over 1 million rows of data on this measure. Statistics Canada tables are an extreme version of "long" data, which usually require a lot of filtering to get just the rows you want. You will want to make use of `dplyr` functions `summarize` and `count` to study the structure of the data.
 
 ```{r cansim, cache=TRUE}
 # Population and projection in a huge table with 2 million rows, 300 MB of data
@@ -104,7 +115,7 @@ cpi %>% filter(`Products and product groups` == "All-items",
 
 [Our world in data](https://ourworldindata.org/) has many compilations of data across many countries. [Here](https://ourworldindata.org/causes-of-death) is a table listing causes of death over time and countries. There is a link to a csv file on that page that can be easily read with R. As is often the case, this is a large table (nearly 7000 observations of 37 variables). You will need to explore the data a bit to understand it. Here is one simple plot that can be made.
 
-```{r}
+```{r warning=FALSE}
 death <- read_csv("static/annual-number-of-deaths-by-cause.csv", guess_max = 10000)
 death %>% filter(Entity %in% c("Canada", "China", "Germany", "United States"),
                  Year == 2015) %>%
@@ -116,10 +127,11 @@ death %>% filter(Entity %in% c("Canada", "China", "Germany", "United States"),
   ggplot(aes(x = Deaths, y = fct_reorder(Cause, Deaths), 
              color = Entity)) +
   geom_point() +
-  scale_x_log10()
+  scale_x_log10() +
+  labs(x = "Deaths in 2015 (log scale)", y = "", color = "Country")
 ```
 
-Of course, it would probably be more interesting to plot these as per capita deaths; or at least, that would enable a different sort of comparison.
+Causes with 0 deaths in a country appear on the left edge of the plot, since the logarithm of 0 is negative infinity. (R gives a warning about this, which I have hidden.) Of course, it would probably be more interesting to plot these as per capita deaths; or at least, that would enable a different sort of comparison.
 
 
 ## Other R packages related to data collection
@@ -137,14 +149,15 @@ Once you have done work to find data, you will also want to do some research to 
 
 If you want to distribute an analysis of data or redistribute the original data, please be sure to respect the terms of use of the data. Many people encourage the use of [FAIR](https://en.wikipedia.org/wiki/FAIR_data) data usage principles.
 
+## Exercises
+
+1. Choose one of the sources of data described above and find a dataset that interests you. Read it into R and make one plot.
+2. Write a short description of your dataset that answers the "5 Ws": who collected it, what was measured, and when, where, why, and how?
+3. Find the terms of use for your dataset. Are you allowed to share a copy? How should you give credit?
+4. Redraw the plot of causes of death using deaths per 100,000 people. (Hint: use a population for each country from `pop`.) How does the comparison between countries change?
+
 ## Further reading
 
 * [Importing data](https://r4ds.hadley.nz/data-import.html) from R4DS
 * Roger Peng's notes on [importing data](https://bookdown.org/rdpeng/rprogdatascience/getting-data-in-and-out-of-r.html)
 * An older but comprehensive guide to [importing data](https://cran.r-project.org/doc/manuals/r-release/R-data.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

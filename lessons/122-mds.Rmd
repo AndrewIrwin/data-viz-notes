@@ -1,19 +1,27 @@
 # Multidimensional scaling {#mds}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain how multidimensional scaling turns a table of distances into a plot,
+* perform metric (MDS) and non-metric (NMDS) multidimensional scaling in R, and
+* judge how well an ordination represents the original distances.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(fields)
-library(ggmap)
 library(vegan)
 library(ggrepel)
 library(broom)
 library(kableExtra)
-# library(ggvegan) # remotes::install_github("gavinsimpson/ggvegan") 
 ```
 
-Multidimensional scaling (MDS) is another approach to ordination. The purpose is similar to the goals of PCA, but the methods are a bit different. With MDS, the starting point is a similarity, or distance matrix, providing measurements between all pairs of data. Many different [functions](https://pages.mtu.edu/~shanem/psy5220/daily/Day16/MDS.html) can be used to compute this similarity matrix. Commonly distance functions are used. If quantitative data have very skewed distributions, or there is no good way to interpret the distance between points, the data may be converted to ranks (1, 2, 3, ...) before the similarity measure is computed; then the method is called non-metric multidimensional scaling (NMDS) in recognition of the fact that the information being presented is not related to a distance.
+Multidimensional scaling (MDS) is another approach to ordination. The purpose is similar to the goals of PCA, but the methods are a bit different. With MDS, the starting point is a dissimilarity (or distance) matrix, providing measurements between all pairs of data. Many different [functions](https://pages.mtu.edu/~shanem/psy5220/daily/Day16/MDS.html) can be used to compute this matrix. Commonly distance functions are used. If quantitative data have very skewed distributions, or there is no good way to interpret the distance between points, then only the rank order of the distances (which pair is closest, second closest, and so on) may be used instead of the distances themselves. This method is called non-metric multidimensional scaling (NMDS).
 
-### Cities on a map
+## Cities on a map
 
 An easy to understand example of MDS starts with a matrix giving the distance between each pair of cities in a set. The MDS visualization then scatters these points across the plane, reconstructing the geographic separation of the points. 
 
@@ -34,10 +42,11 @@ ggplot(cities, aes(x=lng, y=lat)) +
   geom_text_repel(aes(label=city), size=2) 
 ```
 
-```{r mds-map-cache, include=FALSE, message=FALSE, cache=TRUE, warning=FALSE}
+```{r mds-map-cache, message=FALSE, cache=TRUE, warning=FALSE}
 WorldData <- map_data('world') 
 ggplot() +
   geom_map(data = WorldData, map = WorldData, aes(map_id = region), fill = "white") +
+  expand_limits(x = c(-180, 180), y = c(-60, 85)) +
   geom_point(data = cities, aes(x=lng, y=lat)) +
   geom_text_repel(data = cities, aes(x=lng, y=lat, label=city), size=2) 
 ```
@@ -50,17 +59,17 @@ city_distance <- dist(cities |> dplyr::select(lng, lat) |> as.matrix())
   # https://en.wikipedia.org/wiki/Equirectangular_projection
 ```
   
-Perform [MDS](https://en.wikipedia.org/wiki/Multidimensional_scaling) (principal coordinates analysis). The direction of the 
-two main axes could be reversed relative to the original map; I've reversed the x and y axes to match our customary view of the world.
+Perform [MDS](https://en.wikipedia.org/wiki/Multidimensional_scaling) (principal coordinates analysis). The distances do not contain any information about which way is north or east, so the reconstructed map may be flipped relative to the original map. I multiply each axis by 1 or -1 (using the `sign` of its correlation with longitude or latitude) to match our customary view of the world.
 
 ```{r}
 mds1 <- cmdscale(city_distance)
 colnames(mds1) <- c("V1", "V2")
 bind_cols(cities, as_tibble(mds1)) |>
+  mutate(V1 = V1 * sign(cor(V1, lng)),
+         V2 = V2 * sign(cor(V2, lat))) |>
   ggplot(aes(x = V1, y = V2)) + 
   geom_point() + 
   geom_text_repel(aes(label = city), size=2) +
-  scale_x_reverse() + scale_y_reverse() +
   labs(title = "Map reconstructed from equirectangular distance matrix",
        x = "", y = "")
 ```
@@ -71,13 +80,16 @@ city_distance <- rdist.earth(cities |> dplyr::select(lng, lat) |> as.matrix(),
 mds1 <- cmdscale(city_distance)
 colnames(mds1) <- c("V1", "V2")
 bind_cols(cities, as_tibble(mds1)) |>
+  mutate(V1 = V1 * sign(cor(V1, lng)),
+         V2 = V2 * sign(cor(V2, lat))) |>
   ggplot(aes(x = V1, y = V2)) + 
   geom_point() + 
   geom_text_repel(aes(label = city), size=2) +
-  scale_x_reverse() + scale_y_reverse() +
   labs(title = "Map reconstructed from great-circle distance matrix",
        x = "", y = "")
 ```
+
+Compare the two reconstructed maps. The first is an exact copy of the original map (except that it may be rotated slightly) because the distances were computed from points on a plane. The second is distorted because distances on the surface of a sphere can't be reproduced exactly on a flat page. The same thing happens with most real data: a two dimensional plot is an approximation, and you should ask how good the approximation is.
 
 ## NMDS example
 
@@ -87,7 +99,7 @@ The dataset below was created as part of an experiment to measure the rate at wh
 
 ```{r}
 morse.dist <- read.delim('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/morsecodes-dist.txt',
-                          row.names = 1, head = T)
+                          row.names = 1, header = TRUE)
 names(morse.dist) <- rownames(morse.dist)
 morse.dist[1:5,1:5] |> kable() |> row_spec(0, monospace=TRUE) |> 
   column_spec(1, monospace=TRUE) |>
@@ -97,9 +109,10 @@ morse.dist[1:5,1:5] |> kable() |> row_spec(0, monospace=TRUE) |>
 Use the function `metaMDS` from the package `vegan` to perform the NMDS ordination. The `ordiplot` function shows the objects from the dissimilarity matrix on a two-dimensional "ordination plot". Points that are closer together are more likely to be confused (they are less dissimilar).  
 
 
-FIX ME.
+The computation starts from a random arrangement of points, so I use `set.seed` to get the same result each time. The "stress" measures how poorly the plot represents the original dissimilarities. Smaller is better; as a rough guide, a stress less than 0.1 is good and a stress more than 0.2 means you should be cautious interpreting the plot.
 
 ```{r message=FALSE}
+set.seed(2430)
 NMDS <- metaMDS(morse.dist, trace=0)
 NMDS
 plot(NMDS, type = "text", cex = 1.5)
@@ -125,17 +138,16 @@ You can also access the points from the ordination and make the plot using ggplo
 ```{r}
 NMDS$points |> as_tibble(rownames = "Symbol") |>
    ggplot(aes(x = MDS1, y = MDS2 )) +
-   geom_text(aes(label=Symbol)) + 
    theme_bw() + 
    geom_point(size = 0.5) + 
    geom_text_repel(aes(label = Symbol))
 ```
 
-You might want to understand the NMDS analysis in terms of some properties of the Morse Code signals. This table has the length (1-5) and the ratio of short to long (dots and dashes) signals in each symbol. The `envfit` function then finds the direction each of these variables increases most rapidly across the ordination plane. The `summary` reports the direction and the correlation between these variables and the position on the ordination plot. The arrow for "length" follows the pattern in the ordination very well, while the arrow for the ratio of short to long only accounts for about half of the variation in the ordination plot.
+You might want to understand the NMDS analysis in terms of some properties of the Morse Code signals. This table has the length (1-5) and the ratio of short to long (dots and dashes) signals in each symbol. The `envfit` function then finds the direction each of these variables increases most rapidly across the ordination plane. Printing the result reports the direction and the squared correlation (`r2`) between these variables and the position on the ordination plot. The arrow for "length" follows the pattern in the ordination very well, while the arrow for the ratio of short to long only accounts for about half of the variation in the ordination plot.
 
 ```{r}
 morse.attr <- read.delim('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/morsecodes-attr.txt',
-                        row.names = 1, head = T)
+                        row.names = 1, header = TRUE)
 ef <- envfit(NMDS, morse.attr)
 ef
 ```
@@ -159,24 +171,23 @@ as_tibble(NMDS$points, rownames = "code") |>
      theme_bw()
 ```
 
+## Exercises
+
+1. Remove most of the cities from the list, keeping only those in one country or continent, and repeat the MDS. Are the two reconstructed maps more similar to each other? Why?
+2. Which pairs of Morse code symbols are most likely to be confused? Find them on the ordination plot and in the original table.
+3. Compute a distance matrix for the four quantitative variables in the penguins data (scale them first), then use `cmdscale` to draw a plot. Compare the result to the PCA plot from the previous lesson.
+
 ## Packages used
 
 In addition to `tidyverse`, `kableExtra` and `broom`, this lesson uses functions from the packages:
 
 * `fields` (for computing a distance matrix)
 * `vegan` (for the ordination functions)
-* `ggmap` (for drawing maps)
 * `ggrepel` (for labelling points on the maps)
 
 ## Further reading
 
 * [Vegan](https://cran.r-project.org/web/packages/vegan/vignettes/intro-vegan.pdf) package and the [ggvegan](https://github.com/gavinsimpson/ggvegan) package
-* https://jonlefcheck.net/2012/10/24/nmds-tutorial-in-r/
-* https://rpubs.com/collnellphd/GWU_nmds
+* An [NMDS tutorial in R](https://jonlefcheck.net/2012/10/24/nmds-tutorial-in-r/)
+* Another [NMDS example](https://rpubs.com/collnellphd/GWU_nmds)
 * [Morse code](https://www.davidzeleny.net/anadat-r/doku.php/en:data:morse) experiment description and [analysis](https://www.davidzeleny.net/anadat-r/doku.php/en:pcoa_nmds_examples)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

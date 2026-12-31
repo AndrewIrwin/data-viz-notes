@@ -50,7 +50,7 @@ p1 + p2
 
 ## Multiple categorical variables
 
-With two categories (species and island), you can use colours for one and the x-axis for the other. The three visualizations below all use the same data. The variable used for colour can be shown as total counts divided into categories by stacking (panel A), by stacked proportions (B), or by side-by-side bars (C). Choose the layout that best highlights the point you want to make. (The label on panel B is incorrect; it's the proportion found on each island.)
+With two categories (species and island), you can use colours for one and the x-axis for the other. The three visualizations below all use the same data. The variable used for colour can be shown as total counts divided into categories by stacking (panel A), by stacked proportions (B), or by side-by-side bars (C). Choose the layout that best highlights the point you want to make. (The y-axis label on panel B is incorrect; it shows the proportion of each species found on each island, not a count.)
 
 ```{r}
 p1 <- penguins |> ggplot(aes(x = species, fill=island)) + geom_bar() + my_theme
@@ -66,7 +66,7 @@ With one quantitative variable, it's often desirable to show the distribution of
 
 This first set shows boxplots.
 
-```{r warning=FALSE, out.height=3}
+```{r warning=FALSE, fig.height=3}
 p1 <- penguins |> ggplot(aes(x = body_mass_g, y = sex)) + geom_boxplot() + my_theme
 p2 <- penguins |> ggplot(aes(x = body_mass_g, y = sex, color=species)) + geom_boxplot() + my_theme
 p1 + p2 
@@ -156,9 +156,3 @@ penguins |>
 
 * Directory of Visualizations in [Wilke Chapter 5](https://clauswilke.com/dataviz/directory-of-visualizations.html)
 * The [R Graph Gallery](https://www.r-graph-gallery.com/index.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

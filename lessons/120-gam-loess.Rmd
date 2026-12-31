@@ -1,7 +1,17 @@
 # GAM and LOESS smoothing {#smoothing}
 
-```{r include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* fit GAM and LOESS smooths to data,
+* control how closely a smooth follows the data,
+* plot fitted values and their uncertainty, and
+* explain why extrapolating a smooth is risky.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(broom)
 library(mgcv)
@@ -9,18 +19,17 @@ library(gratia)
 library(kableExtra)
 ```
 
-
 In this lesson I will show you how to create GAM and LOESS models and perform some basic tasks to interact with the R model objects that the functions create. In keeping with the goals of the course, we will primarily focus on using the models for visualization and not attempt a detailed statistical analysis of when and why you might use a particular model for inference. This means we will restrict our attention to some basic uses of these models using one predictor (x) and one response (y) variable.
 
 ## Generalized Additive Models
 
 Generalized additive models are a kind of linear regression, but instead of finding coefficients of predictor variables (e.g., intercepts, slopes), the model finds a "smooth" response function for each predictor. Typically this means that a piecewise cubic function (spline) is used to approximate the relationship between two variables. We can compute predicted values, confidence and prediction intervals, and show the smooth response function that arose from the model. We don't provide a simple list of coefficients like we did with linear regression, because the spline curve is defined by many numbers which are not usually informative on their own.
 
-Generalized additive models are most commonly used when there is no theoretical motivation for a functional relationship between the variables being studied. We'll look at the Mauna Loa atmospheric CO2 concentration. These data increase year over year and have well-established interannual oscillations, but there is no clear function for either of these patterns.
+Generalized additive models are most commonly used when there is no theoretical motivation for a functional relationship between the variables being studied. We'll look at the Mauna Loa atmospheric CO2 concentration. These data increase year over year and have a well-established seasonal cycle, but there is no clear function for either of these patterns.
 
-We will start by using the last decade of data from Lesson 1.
+We will start by using the last decade of data from [Lesson 1](#ch-invitation). The code below reads the [data file](static/co2_mm_mlo.txt), which has 53 lines of explanation before the data start, and computes the difference between each observation and the mean for that year (`co2_anomaly`). You can skip over the details for now.
 
-```{r echo=FALSE, message=FALSE, warning=FALSE}
+```{r message=FALSE, warning=FALSE}
 co2 <- read_table("static/co2_mm_mlo.txt", skip = 53,
                 col_names = c("year", "month", "decimal_date", "co2_avg", NA, NA, NA, NA)) |>
   dplyr::select(year, month, decimal_date, co2_avg) |>
@@ -57,7 +66,7 @@ g2 <- gam(co2_avg ~ s(decimal_date, bs="cs"),  data = co2)
 draw(g2, residuals=TRUE, rug=FALSE) 
 ```
 
-Depending on your goal, you may find that the second plot is too smooth -- the interannual oscillations are smoothed out completely. We can increase the number of "knots" (by setting `k=25`) in the spline to capture the oscillation, but this is not the way the smoothing is normally used:
+Depending on your goal, you may find that the second plot is too smooth -- the seasonal oscillations are smoothed out completely. We can increase the number of "knots" (by setting `k=25`) in the spline to capture the oscillation, but this is not the way the smoothing is normally used:
 
 ```{r}
 g3 <- gam(co2_avg ~ s(decimal_date, bs="cs", k = 25),  data = co2)
@@ -78,13 +87,13 @@ It is often useful to compute residuals and extract predicted values.
 co2 |> add_residuals(g1) |> add_fitted(g1) |> kable() |>  scroll_box(height = "200px")
 ```
 
-If we generate new data (dates), we can plot predictions too. Since the model is a piecewise cubic function, extrapolations are often dramatically unreliable. The downward facing cubic in the last "bump" is simply continued, with comically bad results. Extrapolation of models, and especially smooths, is somewhere between risky and foolish!
+If we generate new data (dates), we can plot predictions too. The model knows nothing about what happens outside the range of the data, so extrapolations are often dramatically unreliable. Beyond the last observation this kind of spline simply continues in a straight line with the slope it had at the end of the data. Here the data end during a seasonal decline, so the model predicts that CO2 will keep falling, with comically bad results. Extrapolation of models, and especially smooths, is somewhere between risky and foolish!
 
 ```{r warning=FALSE}
 new_data <- tibble(decimal_date = seq(2017, 2022, by = 0.05))
 new_data |> add_fitted(g3) |>
   ggplot(aes(decimal_date, .fitted)) + 
-  geom_line(color = "blue", size = 2) +
+  geom_line(color = "blue", linewidth = 2) +
   geom_point(aes(y= co2_avg), data = co2) + my_theme + xlim(2017, 2022)
 ```
 
@@ -115,6 +124,8 @@ a1 |>  ggplot(aes(decimal_date)) +
   geom_point(aes(y = co2_avg)) + 
   my_theme
 ```
+
+Notice that the prediction intervals come from a model that ignores the seasonal cycle. The seasonal variation is treated as though it was random noise, but we know it isn't. When you see a clear pattern in the residuals from a model, that is a sign there is something left to explain.
 
 For a spline that closely traces the data, increase `df` to 26 or more. This increases the numbers of knots or separate cubics used to approximate the data.
 
@@ -160,7 +171,7 @@ augment(l1, newdata = new_data, se_fit = TRUE) |>
   my_theme
 ```
 
-The LOESS function will not predict outside of the range of data provided, so I had to select the range of `new_data` above carefully to get the line to start and end near the first and last points.
+The LOESS function will not predict outside of the range of data provided, so I selected the range of `new_data` above to match the range of the data.
 
 Now we make two plots that contrast the results with different sized windows (`span`) and degree of the local regression models.
 
@@ -191,9 +202,16 @@ ggplot(a2, aes(x = decimal_date, y = .fitted)) +
 
 LOESS fits are slow and take a lot of memory compared to other methods (both time and storage requirements increase like the square of the number of points), so they are usually only used for small data sets.
 
+## Exercises
+
+1. Fit the model `g2` again with `k = 5`, `k = 25`, and `k = 50`. How does the plot change?
+2. Read all the CO2 data (since 1958) by removing the `filter` step from the code at the start of the lesson. Is the increase over time a straight line?
+3. Use the model `g3` to predict the CO2 concentration in 2030. Would you trust this prediction? What information would help you make a better one?
+4. Make a scatter plot of a dataset of your choice and add a LOESS smooth. Find a value of `span` that is too small and one that is too large, and explain how you decided.
+
 ## Packages used
 
-In addition to `tidyverse`, `kableExtra` and `gapminder`, in this lesson we used
+In addition to `tidyverse` and `kableExtra`, in this lesson we used
 
 * `broom`
 * `mgcv` for GAMs
@@ -204,9 +222,3 @@ In addition to `tidyverse`, `kableExtra` and `gapminder`, in this lesson we used
 
 * [LOESS (Wikipedia)](https://en.wikipedia.org/wiki/Local_regression)
 * [Generalized additive models (Wikipedia)](https://en.wikipedia.org/wiki/Generalized_additive_model)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

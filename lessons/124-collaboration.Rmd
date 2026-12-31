@@ -1,5 +1,13 @@
 # Collaborating with GitHub {#collaboration}
 
+## Goals
+
+By the end of this lesson you should be able to
+
+* share work with a teammate by pushing to and pulling from GitHub,
+* resolve a conflict when you and a teammate edit the same line of a file, and
+* look at the history of changes to a project.
+
 In this lesson I'll describe the basics of collaborating on a project with GitHub. This will be a very simple collaboration model; other more complex workflows are possible. (In particular, we won't be doing forks, branches, or pull requests. I encourage you to learn about those, but you don't need to for the simple collaboration we will be doing.) I'll assume you are able to work by yourself on a git repository hosted on GitHub using RStudio as we have for the assignments in the course.
 
 ## The basics
@@ -47,6 +55,18 @@ You need to edit the file to fix the problems. Git doesn't supervise you here, s
 
 Note, the "conflict" resolution doesn't help you and your partner if you actually disagree about something! That is not a problem that can be solved by software. Git simply helps you manage editing the same file and know if your proposed changes disagree.
 
+The conflicting lines are marked with three rows of symbols. For example:
+
+```
+<<<<<<< HEAD
+The version of the line on your computer
+=======
+The version of the line from GitHub
+>>>>>>> 1a2b3c4d
+```
+
+When you are done editing, make sure you have deleted all three marker lines (the ones starting with `<<<<<<<`, `=======` and `>>>>>>>`).
+
 ## Reviewing diffs
 
 When you sit down to work on your project, you should always start by pulling the remote version to your computer. This will make sure you have your partner's latest work. If you see the message "Already up to date." you know your partner didn't make changes since you worked on the files. If you see some other message, git will tell you what files were changed. You can review these changes using the "diff" tool in Rstudio's git pane.
@@ -82,6 +102,12 @@ There are several important differences. These are the most important for this c
 
 Synchronized editing tools like Google Docs help you manage multiple people working on a single document. But they are not designed to work with computer code or R and Rstudio.
 
+## Exercises
+
+1. With a partner, practice making a conflict on purpose. Both of you should edit the same line of a file in a shared repository, commit, and try to push. Work together to resolve the conflict.
+2. Look at the history of the shared repository. Can you tell who made each change and why? What makes a commit message helpful?
+3. Make a plan with your team: who will edit which files, how often will you push your work, and how will you let each other know?
+
 ## Further reading
 
 The exercises in the first link below are very helpful, although they are written using the git command line tutorial instead of the buttons in Rstudio.
@@ -89,5 +115,5 @@ The exercises in the first link below are very helpful, although they are writte
 * [Collaboration tutorial](https://uoftcoders.github.io/studyGroup/lessons/git/collaboration/lesson/) from University of Toronto, including our case of two people working together without a team lead managing changes
 * Software Carpentry [lessons on git and github](https://swcarpentry.github.io/git-novice/)
 * Using [github for collaboration](https://mitgcm-example.readthedocs.io/en/latest/contributing/contributing.html#using-git-and-github) on a software package (the MIT general circulation model)
-* [compareThis](https://github.com/miraisolutions/compareWith/) is an add-in for Rstudio to help you visualize and resolve merge conflicts.
+* [compareWith](https://github.com/miraisolutions/compareWith/) is an add-in for Rstudio to help you visualize and resolve merge conflicts.
 * [Using git with Rstudio](https://jennybc.github.io/2014-05-12-ubc/ubc-r/session03_git.html)

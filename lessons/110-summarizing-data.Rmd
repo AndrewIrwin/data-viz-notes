@@ -1,6 +1,17 @@
 # Summarizing data {#summarizing-data}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* create new variables with `mutate`,
+* choose rows with `filter` and columns with `select`,
+* compute summaries for groups of observations with `group_by` and `summarize`, and
+* combine these steps with the pipe to answer a question about a dataset.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 ```
 
@@ -13,9 +24,20 @@ The tidyverse packages provide powerful tools for transforming and summarizing d
 
 These tools mirror the methods used by database software for querying and summarizing data, such as the widely used SQL data query language. The correspondence is close enough that the tools can be used directly on databases by translating the tidyverse code into SQL with the `dbplyr` package. In databases, there are often links between two or more tables and information can be combined using "joins"; R has all the standard joins for [combining data from two or more tables](https://r4ds.hadley.nz/joins.html) into one.
 
+Here is a summary to refer back to.
+
+| Function | What it does | Rows | Columns |
+|:---------|:-------------|:-----|:--------|
+| `mutate` | compute new variables | same | adds or changes |
+| `filter` | keep rows that satisfy a condition | fewer | same |
+| `select` | keep some variables | same | fewer |
+| `arrange` | sort rows | same, reordered | same |
+| `group_by` | mark groups for later calculations | same | same |
+| `summarize` | compute summaries of each group | one per group | groups plus summaries |
+
 There are many other data manipulation and reduction tools to be learned, but these four functions are the foundation for a huge number of calculations to help you understand, simplify, summarize and communicate information about a dataset.
 
-We will work with the `diamonds` dataset; it's fairly large and has a combination of quantitative and categorical data which can be used to illustrate these methods. R4DS [chapter 5](https://r4ds.hadley.nz/data-transform.html) does many similar demonstrations with a large database of flight data. You should practice all these calculations on a data set of your choice (some ideas are [here](#data-sources)).
+We will work with the `diamonds` dataset; it's fairly large and has a combination of quantitative and categorical data which can be used to illustrate these methods. R4DS [chapter 3](https://r4ds.hadley.nz/data-transform.html) does many similar demonstrations with a large database of flight data. You should practice all these calculations on a data set of your choice (some ideas are [here](#data-sources)).
 
 ## Creating new variables with mutate
 
@@ -57,7 +79,7 @@ diamonds |> filter(color == "J", cut == "Premium", carat > 3.0)
 diamonds |> filter(color == "J" & cut == "Premium" & carat > 3.0)
 ```
 
-The second example is a convenient abbreviation of the first, but why would we want the third way? Because we can use a logical "or" instead of an and to make different kinds of selections. For example, we might want all the diamonds that meet *any* of three different tests.
+The second example is a convenient abbreviation of the first, but why would we want the third way? Because we can use a logical "or" instead of an "and" to make different kinds of selections. For example, we might want all the diamonds larger than 4 carats that are *either* color J or cut Premium (or both).
 
 ```{r}
 diamonds |> filter((color == "J" | cut == "Premium") & carat > 4.0)
@@ -78,7 +100,7 @@ You'll notice I've used `head` to get just the first 6 rows of the data table. Y
 A more general method for extracting rows by number is `slice`.
 
 ```{r}
-diamonds |> slice(c(1, 100, 200, 1000, 5000, 1000))
+diamonds |> slice(c(1, 100, 200, 1000, 5000, 10000))
 ```
 
 Sometimes with a large dataset I want to look at a random subset of all the rows. Use this variant of `slice_` for that task. (Try it yourself: you will get different rows each time.)
@@ -87,10 +109,10 @@ Sometimes with a large dataset I want to look at a random subset of all the rows
 diamonds |> slice_sample(n = 5)
 ```
 
-You can use `arrange` to sort the data by any number of columns before slicing or displaying the data.
+You can use `arrange` to sort the data by any number of columns before slicing or displaying the data. Use `desc` to sort from largest to smallest. (For numbers you can also use a minus sign, as in `arrange(-carat)`, but this doesn't work for categorical variables such as `color`.)
 
 ```{r}
-diamonds |> arrange(cut, -color, -carat) |> 
+diamonds |> arrange(cut, desc(color), desc(carat)) |> 
   slice_head(n = 10) |> 
   select(carat, cut, color, price)
 ```
@@ -191,6 +213,8 @@ When I did this calculation the first time, I forgot the first `arrange`. Why is
 
 The top 4 price per carat categories are all the best colour (D) and clarity (IF), but cut seems to be less important in determining this ratio. One of the top 10 categories has a lot of diamonds in it (763), while the other groups have very few diamonds relative to the size of the whole dataset (more than 50,000).
 
+A caution about comparing groups: an average for a group reflects everything that differs between the groups. For example, compute the mean price for each level of `cut`. The average price of Ideal cut diamonds (the best cut) is *lower* than the average for Fair cut diamonds (the worst cut)! This does not mean a better cut makes a diamond cheaper. Compute the mean of `carat` for each cut too, and you will see the reason: the Fair diamonds in this dataset tend to be larger.
+
 ## What does this have to do with data visualization?
 
 These tools are very useful for exploring data; they help you understand the structure of your data. This will help you make better visualizations. In particular, the humble `n` function which counts rows should be used frequently when you summarize with mean or median to let you know if you have very few observations or too many for a good plot.
@@ -201,12 +225,14 @@ Tables can be a useful way to visualize data and grouped summaries are often the
 
 
 
+## Exercises
+
+1. How many diamonds have a price more than $10,000? What proportion of all the diamonds is this?
+2. Compute the mean and median price and the number of diamonds for each colour. Which is larger, the mean or the median? Why?
+3. One carat is 0.2 g. Use `mutate` to create a variable with the mass in grams, then find the mean mass for each level of `clarity`. Arrange the results from largest to smallest.
+4. Compute `box_ratio` for all the diamonds and find its minimum, median, and maximum. Some values are not possible. Look at the rows with the most extreme values and explain what went wrong. (Hint: look for dimensions equal to 0.)
+5. Using the `gapminder` data, find the country with the largest life expectancy on each continent in 2007.
+
 ## Further reading
 
-* R4DS [@wickham2014r4ds]. Chapter 5 on [Data transformations](https://r4ds.had.co.nz/transform.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+* R4DS [@wickham2014r4ds]. Chapter 3 on [Data transformation](https://r4ds.hadley.nz/data-transform.html)

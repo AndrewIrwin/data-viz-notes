@@ -4,8 +4,17 @@ always_allow_html: true
 
 # Dynamic graphics {#dynamic}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* make a plot that readers can explore with their mouse using `plotly`,
+* make a simple animation using `gganimate`, and
+* decide whether interaction or animation helps you communicate.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(plotly)
 library(gganimate)
@@ -18,11 +27,13 @@ In this short lesson I'll introduce two kinds of dynamic graphics. The first is 
 
 Visualizations that are designed to respond to interactions (clicks, mouse movement) from the reader can show additional detail and provide opportunities for new ways of communication that are not possible with a static visualization. If you, as a creator of a visualization, require the reader to interact with your work to get the full meaning, you may find that your message is not communicated as effectively.
 
+A static version of a plot must still work on its own if your work will be printed or saved as a PDF.
+
 We will use the javascript plotly package, which is easily combined with ggplot graphics, to create some simple interactive visualizations.
 
 ## Example
 
-The javascript package plot_ly can be used with R, both in Rstudio and in knitted HTML output. It automatically shows the coordinates of any point you aim your pointer at. It also provides the ability to pan and zoom the plot to focus in on part of the data. When your mouse is over the plot area, a menu appears at the top of the graph. Experiment with each control until you know what they all do.
+The javascript package plotly can be used with R, both in Rstudio and in knitted HTML output. It automatically shows the coordinates of any point you aim your pointer at. It also provides the ability to pan and zoom the plot to focus in on part of the data. When your mouse is over the plot area, a menu appears at the top of the graph. Experiment with each control until you know what they all do.
 
 plot_ly is a bit slow with a large dataset, so I'll use a subset of the diamonds data.
 
@@ -45,16 +56,16 @@ First we'll make the plot for just one year. Then we will animate the plot chang
 gapminder %>% 
   filter(year == 1957) %>%
   ggplot() +
-  geom_text(aes(label = min(year)), x = 3.8, y = 50, size = 40, color = "lightgray") +
+  annotate("text", label = "1957", x = 6000, y = 50, size = 40, color = "lightgray") +
   geom_point(aes(x = gdpPercap,
              y = lifeExp,
              size = pop,
              color = continent)) +
   theme_bw() +
   scale_x_log10()
-```                     
+```
 
-Now we will use functions from the `gganimate` package to change year from one frame to the next. Here we use `transition_state` to change the plot along values of `year`. The animation is produced with just one function: `transition_time(year)` which uses the quantitative value of year to control the display of data over time. The code to show the year in the `geom_text` is not at all obvious.
+Now we will use functions from the `gganimate` package to change year from one frame to the next. The animation is produced with just one function: `transition_time(year)` which uses the quantitative value of year to control the display of data over time. The code to show the year in the `geom_text` is not at all obvious.
 
 The results are not shown here, but this code should work in Rstudio.
 
@@ -75,13 +86,13 @@ animation <- gapminder %>%
 animate(animation, nframes = 75)
 ``` 
 
+## Exercises
+
+1. Use `ggplotly` to make an interactive version of a plot you made for an earlier lesson. (Save the plot as `p`, then use `ggplotly(p)`.)
+2. Run the animation code in this lesson. Change the number of frames to make the animation slower or faster. (See the options `nframes` and `fps` for `animate`.)
+3. Show the same data without animation, for example using facets for a few different years. Which version communicates the message better? When would you use each one?
+
 ## Further reading
 
 * Documentation for [plot_ly](https://plotly.com/r/) graphics for R
 * Documentation for [gganimate](https://gganimate.com/index.html), the grammar of animations
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

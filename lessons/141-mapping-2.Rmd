@@ -4,14 +4,24 @@ always_allow_html: true
 
 # Mapping II {#mapping-2}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* make an interactive map with `leaflet` and add markers to it,
+* make a static map with a detailed background using `ggmap`, and
+* add your own data to both kinds of map.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(leaflet) # sliding maps
 library(ggmap) # static maps
 library(osmdata) # for geolocation
 library(rnaturalearth)
-register_stadiamaps("d652822b-6da3-4f0c-9cb5-d4e17f2a12d0")
+# Maps from Stadia need an API key. Don't write your key in a file you share! Run this once in the console
+# to store the key in your .Renviron file, then restart R: register_stadiamaps("YOUR-KEY", write = TRUE)
 ```
 
 Many online services generate tile maps. Generally a small number of maps are available for free and then further maps require a subscription. For casual use the free service tier is almost always sufficient. To keep track of your usage you sometimes need to sign up for an API key. The first example below is unusual because you can use these maps without any account. Tools and services for this sort of mapping change frequently, so this lesson shows how to use two different services.
@@ -30,7 +40,7 @@ m <- leaflet() |>
 m  # Print the map
 ```
 
-If you want to connect a name to a location, you can use the `getbb` function from `osmdata` (OpenStreetMap data). This gives the bounding box (upper left and lower right latitude and longitude coordinates):
+If you want to connect a name to a location, you can use the `getbb` function from `osmdata` (OpenStreetMap data). This gives the bounding box (minimum and maximum longitude, x, and latitude, y):
 
 ```{r}
 getbb('halifax')
@@ -51,8 +61,8 @@ There are several different [basemaps](https://rstudio.github.io/leaflet/basemap
 ```{r}
 m3 <- leaflet(data = cities) |>
   addTiles() |>
-  addCircleMarkers(~ lng, ~lat, label = ~city) %>%
-  addWMSTiles("http://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0r.cgi",
+  addCircleMarkers(~ lng, ~lat, label = ~city) |>
+  addWMSTiles("https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0r.cgi",
     layers = "nexrad-n0r-900913",
     options = WMSTileOptions(format = "image/png", transparent = TRUE),
     attribution = "Weather data © 2012 IEM Nexrad") |>
@@ -92,8 +102,7 @@ There are two steps. First download the tiles needed for your map by specifying
 Always start with a small zoom level -- if you make it too big you will download a lot of unnecessary data, which takes time and imposes a burden on the service. At zoom level 4, there are only 256 tiles for the whole globe and each tile is 22.5° wide. (There are 4 to the power of the zoom level number of tiles on the earth. At the "building" scale there are a billion tiles for the globe.)
 
 ```{r message=FALSE}
-# requires API key; read the help to get this set up on your computer
-# register_stadiamaps("API_key")
+# requires an API key, stored on your computer as described above
 bbox <- c(left = -145, bottom = 41, right = -50, top = 70) # Roughly Canada
 canada_map2 <- get_stadiamap(bbox, zoom = 4, maptype = "stamen_toner_lite")
 ggmap(canada_map2)  
@@ -120,6 +129,12 @@ mymap_halifax <- get_stadiamap(bbox = c(left = -63.6-0.1, bottom = 44.60,
 ggmap(mymap_halifax)  
 ```
 
+## Exercises
+
+1. Make a `leaflet` map with markers for five places that are important to you. Add a label for each one.
+2. Try a different basemap by using `addProviderTiles` in place of `addTiles`.
+3. Describe a message that would be best shown with an interactive map, and one that would be best shown with a static map.
+
 ## Packages used
 
 In addition to `tidyverse`, I've used the following packages
@@ -127,7 +142,7 @@ In addition to `tidyverse`, I've used the following packages
 * `leaflet` for making interactive (zoomable, draggable) maps
 * `ggmap` for `get_stadiamap`
 * `osmdata` for geolocation function `getbb`
-* `rnaturalearth`
+* `rnaturalearth` for provincial boundaries (`ne_states` also requires `rnaturalearthhires`; see the previous lesson)
 
 ## Further reading 
 
@@ -136,9 +151,3 @@ In addition to `tidyverse`, I've used the following packages
 * An article describing how [ggmap](https://journal.r-project.org/archive/2013-1/kahle-wickham.pdf) works
 * A [ggmap](https://github.com/dkahle/ggmap) tutorial, showing how to use Google map services including geocoding (turning an address into a location and the reverse) and routing.
 * Another well-developed approach to mapping: [mapview](https://r-spatial.github.io/mapview/index.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

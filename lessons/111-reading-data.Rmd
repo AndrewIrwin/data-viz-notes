@@ -1,8 +1,18 @@
 # Reading data {#reading-data}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* read data from text files (csv, tsv) and Excel spreadsheets,
+* check that the data were read correctly, and
+* recognize and fix common problems: missing or extra header rows, badly formatted values, dates, and missing data.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse) # includes readr
 library(readxl)
-library(readr)
 library(skimr)
 library(naniar)
 ```
@@ -15,7 +25,7 @@ An ideal data file is arranged as a perfect array with the same number of column
 
 ## Text files
 
-It's very common to distribute data from one computer user to another in a "text file". This means a file you can open with a text editor and read without further interpretation. This format takes more storage space than a binary file, because for example, a number written out like 14956.42 takes 8 characters, but might take considerably less in a "binary" format. Text formats are favoured for all but the very largest files because they can be checked by humans and do not need a lot of documentation.
+It's very common to distribute data from one computer user to another in a "text file". This means a file you can open with a text editor and read without further interpretation. This format takes more storage space than a binary file, because for example, a number written out like 14956.42 takes 8 characters, but a longer number such as 3.14159265358979 takes 16 characters, but every number takes just 8 bytes in a typical "binary" format. Text formats are favoured for all but the very largest files because they can be checked by humans and do not need a lot of documentation.
 
 Text files are commonly identified as either being written as a set of comma separated values (csv) or tab separated values (tsv). Other delimiters are possible as well. A notable case arises from the way numbers are written in different cultures: some use a . for the decimal marker, others use a ,. An approximation of $\pi$ might be written as 3.14159 in Canada and 3,14159 in Spain. This causes problems for csv files and gave rise to the csv2 file which uses semicolons (;).
 
@@ -43,7 +53,7 @@ You should look at each of these files in a text editor (such as textedit on a M
 
 There are lots of other functions used for reading files in R, including the similarly named `read.csv` and `read.delim` which are similar but with many important differences including how data are interpreted and encoded and how columns are named.
 
-Files can be read from a folder on your computer (see [staying-organized] for advice) or directly from a website simply by putting the web address (URL) in the place of the filename. (`read_excel` may not work with data on websites.)
+Files can be read from a folder on your computer (see [Staying organized](#organization) for advice) or directly from a website simply by putting the web address (URL) in the place of the filename. (`read_excel` may not work with data on websites.)
 
 ## Checking your data
 
@@ -55,13 +65,15 @@ Our example is so small we can just look at the whole table, but we'll practice 
 skim(example1a)
 ```
 
+Check this output against what you expect: 3 rows and 5 columns, one column each of numbers, dates, and logical values, two columns of text (character), and one missing value for `Species`.
+
 ## Problems that arise
 
 Here are a few problems that arise and how you can try to fix them.
 
 ### Missing header row
 
-Sometimes a file will come to you with no header row -- there is just data in the file with no indication of what to call each variable. You can tell `read_delim` to add its own headers (`col_names`=FALSE) or you can provide your own list of names (`col_names=c("Name", "Birthdate", "Mass_kg", "Species", "Friendly"))`).
+Sometimes a file will come to you with no header row -- there is just data in the file with no indication of what to call each variable. You can tell `read_delim` to add its own headers (`col_names = FALSE`) or you can provide your own list of names (`col_names = c("Name", "Birthdate", "Mass_kg", "Species", "Friendly")`).
 
 ### Extra header rows
 
@@ -71,7 +83,7 @@ Another version of this problem arises when a file has a second header row below
 
 ### Strange names
 
-Sometimes R will have difficulty reading the text in the header row. Unusual symbols (µ, Å, commas in a variable name, spaces in a variable name) can all cause trouble. `read_delim` will clean up some of these. The `clean_names` function in the `janitor` package is useful for simplifying names.
+Sometimes R will have difficulty reading the text in the header row. Unusual symbols (µ, Å, commas in a variable name, spaces in a variable name) can all cause trouble. `read_delim` keeps the names as they are, so you will need to put backticks around names with spaces or symbols, or rename them. The `clean_names` function in the `janitor` package is useful for simplifying names.
 
 It's best to stick to a simple set of conventions when naming variables. For example, all lower case, underscores instead of spaces, units at the end, and other naming conventions to make names easier to remember, easier to type, and less prone to errors or strange problems with reading and writing.
 
@@ -79,9 +91,9 @@ It's best to stick to a simple set of conventions when naming variables. For exa
 
 The most common data formatting problem when a dataset has been created by a human typing in data to a spreadsheet is bad data formatting. These problems can be very challenging to find.
 
-Suppose one column (e.g., Mass_kg) contains numbers. Down in row 500 or so, someone didn't have data for mass and wrote "-" for missing data. Or perhaps put commas in the number for their pet elephant: 1,150.4. Or entered a whimsical "three" instead of the number 3. All of these will cause R to think the column is actually text and not numbers at all. This makes all the other numbers into text and makes any other quantitative data analysis impossible. A quick fix is to use the `hablar` package to convert the variable back to a number: `convert(example1, num(Mass_kg))`. The bad data are turned into missing data (NA) and a warning message will be displayed.
+Suppose one column (e.g., Mass_kg) contains numbers. Down in row 500 or so, someone didn't have data for mass and wrote "-" for missing data. Or perhaps put commas in the number for their pet elephant: 1,150.4. Or entered a whimsical "three" instead of the number 3. All of these will cause R to think the column is actually text and not numbers at all. This makes all the other numbers into text and makes any other quantitative data analysis impossible. A quick fix is to use the `hablar` package to convert the variable back to a number: `example1a |> convert(num(Mass_kg))`. The bad data are turned into missing data (NA) and a warning message will be displayed.
 
-If the error occurs after row 1000 (see below) the problem will manifest differently!
+If the error occurs in a row that is not used to guess the type of the column (see below), the problem will appear differently: the column will be numeric, the bad value will become `NA`, and you will get a warning suggesting that you use the function `problems()` to see the details.
 
 ### Dates and times
 
@@ -99,7 +111,7 @@ If you have data spanning February-March for one or more years, you may need to 
 
 The notion of data that are missing, rather than just 0 or some other special value is a very important concept in data analysis. Missing data are used when an observation of a variable was not made.
 
-R uses `NA` to represent missing data, for text, dates, factors, and numbers. But if "NA" is written in a text file it will be interpreted as a piece of text, not missing data. Generally leaving a blank in a data file is the way to indicate data are missing. If you know there are missing data in a file, confirm that they were identified correctly by R. If you are not sure, check for the presence of NAs in your data in R and then go back to the data file to see if the interpretation is correct.
+R uses `NA` to represent missing data, for text, dates, factors, and numbers. The `readr` functions (`read_csv` and friends) interpret both an empty cell and the text "NA" as missing data. `read_excel` treats only empty cells as missing. Both have an option `na = ` to list the values that should be interpreted as missing, for example `na = c("", "NA", "-", "-999")`. Be careful if "NA" is a legitimate value in your data, for example an abbreviation for North America or the country code for Namibia! If you know there are missing data in a file, confirm that they were identified correctly by R. If you are not sure, check for the presence of NAs in your data in R and then go back to the data file to see if the interpretation is correct.
 
 Here are a few ways to check for NAs in a file using a function from the `naniar` package:
 
@@ -109,11 +121,11 @@ n_miss(example1a)
 gg_miss_var(example1a)
 ```
 
-In some very old files (or data from old scientists) you may find missing data encoded as "impossible" data, for example a negative value for mass. Traditionally the value -999 or similar are used to help them stand out when looking at data by eye. Keep an eye out for these sorts of problems when validating your data. You can use `na_if` to get rid of values like this.
+In some very old files (or data from old scientists) you may find missing data encoded as "impossible" data, for example a negative value for mass. Traditionally the value -999 or similar are used to help them stand out when looking at data by eye. Keep an eye out for these sorts of problems when validating your data. You can use the `na = ` option when reading the file, or `na_if` afterwards, to turn values like this into `NA`.
 
 ## Bad data types
 
-`read_delim` looks at the first 1000 rows (or whole file if it is smaller than that) to 'guess' the type of each variable. If all the values can be converted to numbers without error, then R interprets the data as numeric; similar logic is used for dates and logical values. If all the first 1000 rows for a column are missing, then a problem arises -- it's very hard to guess correctly. If a typo in a row makes a number look like text (for example 9OO instead of 900 -- using a letter oh instead of the number zero), there will be a problem.
+`read_delim` looks at 1000 rows spread through the file (or the whole file if it is smaller than that) to 'guess' the type of each variable. If all the values can be converted to numbers without error, then R interprets the data as numeric; similar logic is used for dates and logical values. If all of those 1000 values for a column are missing, then a problem arises -- it's very hard to guess correctly. If a typo in a row makes a number look like text (for example 9OO instead of 900 -- using a letter oh instead of the number zero), there will be a problem.
 
 You can use the `col_types` argument to `read_delim` to specify the type of each column or set `guess_max` to a number larger than 1000 (such as `Inf` to check all rows.)
 
@@ -125,7 +137,7 @@ Factors are still really useful, both for some statistical models, and for data 
 
 ## Line endings
 
-In a text file, a line of text is ended by a special character. The names come from decades-old references to typewriters and printers: [carriage return](https://en.wikipedia.org/wiki/Carriage_return) and [newline](https://en.wikipedia.org/wiki/Newline). Why do these old terms matter to us? Because the three major types of computer operating systems (Windows, Linux, Macintosh) use different [conventions for ending lines](https://en.wikipedia.org/wiki/Text_file#Formats)! When you share files between computers, these differences can matter. Fortunately these problems are usually detected by software and corrected for you automatically, but that just makes them all the more confusing when they occur.
+In a text file, a line of text is ended by a special character. The names come from decades-old references to typewriters and printers: [carriage return](https://en.wikipedia.org/wiki/Carriage_return) and [newline](https://en.wikipedia.org/wiki/Newline). Why do these old terms matter to us? Because Windows uses both characters at the end of each line, while Linux and Macintosh computers use only the newline. (Macintosh computers before 2001 used only the carriage return.) There are several different [conventions for ending lines](https://en.wikipedia.org/wiki/Newline)! When you share files between computers, these differences can matter. Fortunately these problems are usually detected by software and corrected for you automatically, but that just makes them all the more confusing when they occur.
 
 I know how to solve these problems, but I don't have any good, simple advice for a beginner. Suggestions welcome!
 
@@ -142,6 +154,12 @@ A spreadsheet package (Excel, Numbers, LibreOffice Calc) is often used to enter 
 * stand alone csv editors, such as [TableTool](https://github.com/jakob/TableTool) for Macintosh, or [CSVed or many others](https://thegeekpage.com/best-free-csv-editor-for-windows-10/) for Windows, and
 * [DataEditR](https://github.com/DillonHammill/DataEditR) package for R
 
+## Exercises
+
+1. Make a small data file with a spreadsheet program, with at least 5 rows and 3 columns including a date. Save it as a csv file and read it into R. Are the types of the columns what you expected?
+2. Add some problems to your file: an extra line at the top, a "-" for a missing value, and a word in a column of numbers. Read the file again. What changed? Fix the problems using options for `read_csv` such as `skip` and `na`, without editing the file.
+3. What happens if you use `read_csv` to read the file `test-data2.csv`? Why?
+
 ## Packages used
 
 * `readr` which is part of `tidyverse`
@@ -152,13 +170,7 @@ A spreadsheet package (Excel, Numbers, LibreOffice Calc) is often used to enter 
 ## Further reading
 
 * [R data import/export](https://cran.r-project.org/doc/manuals/r-release/R-data.html) manual
-* [Tidy data](https://r4ds.had.co.nz/tidy-data.html)
+* R4DS chapters on [tidy data](https://r4ds.hadley.nz/data-tidy.html) and [importing data](https://r4ds.hadley.nz/data-import.html)
 * A proposal for systematic [variable naming conventions](https://emilyriederer.netlify.app/post/column-name-contracts/) which helps with data validation as well. See the `pointblank` and `convo` packages.
 * Problems caused by using [Excel for entering and managing data](http://blogs.nature.com/naturejobs/2017/02/27/escape-gene-name-mangling-with-escape-excel/)
 * Arguments for fiscal austerity following the 2008-09 economic crisis may have been partly supported by [spreadsheet](https://www.theatlantic.com/business/archive/2013/04/who-is-defending-austerity-now/275200/) [errors](https://www.bbc.com/news/magazine-22223190).
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

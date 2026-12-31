@@ -1,18 +1,8 @@
-# Reconstructing a visualization
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(ggrepel)
-library(gapminder)
-library(rnaturalearth)
-library(rnaturalearthdata)
-# library(rgeos)
-library(tidyverse, quietly = TRUE)
-```
+# Reconstructing a visualization {#reconstruction}
 
 ## Goal
 
-In this lesson we will find a visualization and try to reconstruct it using R.
+In this lesson we will find a visualization and try to reconstruct it using R. This is excellent practice. You need to identify the data, aesthetic mappings, geometries, scales, and theme used by someone else, and figure out how to make each one. Work one step at a time, comparing your version to the original after each step.
 
 A reasonable challenge is to redraw a version of the [textbook](https://www.google.ca/books/edition/Stats/muxnswEACAAJ) cover for STAT 1060 [@DeVeaux] using the `gapminder` data.
 
@@ -20,9 +10,18 @@ A reasonable challenge is to redraw a version of the [textbook](https://www.goog
 
 ## Starting out
 
-Get the gapminder data, take the last year's data (2007) and make a scatter plot:
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
 
-The last year with data is 2007, so let's take those data and make a scatterplot.
+```{r message=FALSE, warning=FALSE}
+library(tidyverse)
+library(ggrepel)
+library(gapminder)
+library(rnaturalearth)
+library(rnaturalearthdata)
+```
+
+The last year with data in `gapminder` is 2007, so let's take those data and make a scatterplot.
+
 ```{r}
 gapminder |> 
   filter(year == 2007) |>
@@ -33,7 +32,7 @@ gapminder |>
 
 Change the x-axis to have a log scale. We can even use the log-2 scale.
 
-```{r, eval=FALSE}
+```{r}
 gapminder |>
   filter(year == 2007) |>
   ggplot(aes(y=lifeExp,
@@ -45,7 +44,7 @@ gapminder |>
 
 Here's a version with the abbreviated labels (16k) used on the cover, but avoiding the mistake of labelling 64k as 128k (neither appear on our graph).
 
-```{r, eval=FALSE}
+```{r}
 gapminder |>
   filter(year == 2007) |>
   ggplot(aes(y=lifeExp,
@@ -59,7 +58,7 @@ gapminder |>
 
 We should clean up the axis names:
 
-```{r, }
+```{r}
 gapminder |> filter(year == 2007) |>
   ggplot(aes(y=lifeExp, x=gdpPercap)) + 
   geom_point() +
@@ -73,7 +72,7 @@ gapminder |> filter(year == 2007) |>
 
 First colour from the continent name:
 
-```{r, }
+```{r}
 gapminder |> filter(year == 2007) |>
   ggplot(aes(y=lifeExp, x=gdpPercap, color=continent)) + 
   geom_point() +
@@ -83,7 +82,7 @@ gapminder |> filter(year == 2007) |>
   ggtitle("Life Expectancy (2007)") 
 ```
 
-Add transparency, and outline around the points, match the colour to the book. Use population size to adjust the size of the dots.
+Add transparency and an outline around the points, and match the colour to the book. Use population size to adjust the size of the dots.
 
 ```{r}
 gapminder |> filter(year == 2007) |>
@@ -188,12 +187,8 @@ In addition to `tidyverse` and `gapminder`, in this lesson we used
 * `rnaturalearth`
 * `rnaturalearthdata`
 
+## Exercises
 
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
-## Exercise
-
-Reconstruct the WeatherSpark visualization for a location in Canada using Environment Canada weather data.
+1. Compare the final plot to the book cover. List the differences that remain. Which ones matter for the message?
+2. What would you change to improve the original visualization?
+3. Reconstruct the WeatherSpark visualization for a location in Canada using Environment Canada weather data.

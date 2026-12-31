@@ -1,6 +1,16 @@
 # Facetted graphs {#facets}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* decide when splitting a plot into facets makes it easier to read,
+* make facets using one variable (`facet_wrap`) or two variables (`facet_grid`), and
+* combine unrelated plots into a single figure using `patchwork`.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(gapminder)
 ```
@@ -9,7 +19,7 @@ When a plot has too much data, or you want to emphasize a particular comparison 
 
 Making a sequence or array of similar plots goes by a variety of names: small multiples, a lattice, or facets. We'll call them facets because that's the name ggplot uses.
 
-Facetted plots are often useful with datasets that have one or more categorical variables and lots of observations. We'll use the `diamonds` dataset because, as we've seen, variation across . Let's start by using `glimpse` to see what's there.
+Facetted plots are often useful with datasets that have one or more categorical variables and lots of observations. We'll use the `diamonds` dataset because, as we've seen, price varies with cut, colour, clarity, and size all at once. Let's start by using `glimpse` to see what's there.
 
 ```{r}
 glimpse(diamonds)
@@ -21,6 +31,9 @@ As a consequence of years of relentless advertising, you may be aware of four wi
 p1 <- diamonds |> ggplot(aes(x=carat, y=price, color=cut)) + geom_point(size=0.4)
 p1
 ```
+
+We can't see much detail because so many points are drawn on top of each other. Dividing the data into facets will help.
+
 ## Facets indexed by one variable
 
 If you want to display many levels of a categorical variable across many facets, the `facet_wrap` function is available. We'll do this here for just one colour using `filter` to select it. The `facet_wrap` function requires you to give a "formula" for how the facets are constructed. Here we write `~ clarity` meaning that the levels of the categorical variable `clarity` are used to define the facets. One facet is drawn for each value of the variable and only points with that value of clarity are shown on the corresponding facet.
@@ -76,6 +89,13 @@ p1 + p2
 
 You can make complex layouts, collect legends from multiple panels together, and label panels with patchwork. Read the documentation if you want to learn more.
 
+## Exercises
+
+1. Make a histogram of `price` with one facet for each `cut`. Compare this to the histograms in the lesson on [using the grammar of graphics](#ggplot). Which version makes it easier to compare the distributions?
+2. Read the help for `facet_wrap` and repeat the previous exercise using `scales = "free_y"`. What is easier to see? How could this mislead your reader?
+3. Use the `gapminder` data to plot life expectancy over time with one line for each country (you will need `group = country`) and one facet for each continent.
+4. Combine two of the plots you made using `patchwork`, placing one above the other. Add labels A and B with `plot_annotation(tag_levels = "A")`.
+
 ## Packages used
 
 In addition to `tidyverse` and `gapminder`, in this lesson we used 
@@ -88,10 +108,3 @@ In addition to `tidyverse` and `gapminder`, in this lesson we used
 * The [R cookbook](http://www.cookbook-r.com/Graphs/Facets_(ggplot2)/) has more examples of facetted plots, including instructions for changing the way the facets are labelled.
 * The [patchwork](https://patchwork.data-imaginist.com/) documentation can help you with many more tasks.
 * The [cowplot](https://cran.r-project.org/web/packages/cowplot/vignettes/introduction.html#:~:text=The%20cowplot%20package%20is%20a,or%20mix%20plots%20with%20images.) package is designed to help with many plotting tasks, including combining many figures into one using `plot_grid`. "cow" stands for Claus O Wilke, the author of one of our textbooks.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
-

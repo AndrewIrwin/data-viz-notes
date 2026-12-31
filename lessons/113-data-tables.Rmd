@@ -1,20 +1,29 @@
 # Format tables {#format-tables}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(palmerpenguins)
+## Goals
+
+By the end of this lesson you should be able to
+
+* turn a data frame into a formatted table with `kable`,
+* control column names, alignment, and the number of digits displayed, and
+* add captions, totals, and labels for groups of rows and columns.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
+library(palmerpenguins)
+library(gapminder)
 library(knitr)
 library(kableExtra)
-library(gapminder)
 library(janitor)
 ```
 
-We're spending a lot of time in this course making graphic visualizations of data. In this one lesson we will take a detour and learn to make nice looking tables with text and numbers in them. There are a bunch of packages for doing this (see Assignment X). We'll use the `kable` table formatting function in this lesson (from the packages `knitr` and `kableExtra`). 
+We're spending a lot of time in this course making graphic visualizations of data. In this one lesson we will take a detour and learn to make nice looking tables with text and numbers in them. There are a bunch of packages for doing this (some are listed under further reading). We'll use the `kable` table formatting function in this lesson (from the packages `knitr` and `kableExtra`). 
 
 Let's use a simple table to demonstrate the main features. I want some text, some numbers, and not too many rows or columns. I'll summarize the data in the `palmerpenguins` table into a small table.
 
-```{r echo = FALSE}
+```{r}
 t1 <- penguins |> group_by(species, island) |>
   summarize(count = sum(!is.na(body_mass_g)),
             body_mass_g = mean(body_mass_g, na.rm=TRUE), 
@@ -94,7 +103,7 @@ t1 |> kable(digits = 1, format.args = list(big.mark = ","),
 
 We frequently make tables of counts of categorical variables. In these tables it can be helpful to add column or row totals. Sometimes we want to report those totals as percentages of a grand total. The `janitor` package makes it easy to add totals and percentages to rows and columns.
 
-We'll start with a matrix of counts showing the number of countries with life expectancy more than 75 years in each year and continent.
+We'll start with a table of counts showing the number of countries with life expectancy more than 75 years in each year and continent.
 
 ```{r}
 t1 <- gapminder |> filter(lifeExp > 75) |>
@@ -104,13 +113,13 @@ t1 <- gapminder |> filter(lifeExp > 75) |>
 t1
 ```
 
-Now we will add row totals. No sum is computed for the first column since it is assumed to be a label. 
+First we will add a row of totals at the bottom of the table. No sum is computed for the first column since it is assumed to be a label. 
 
 ```{r}
 t1 |> adorn_totals()
 ```
 
- If you think about this, you'll realize this doesn't make much sense! So let's add column totals instead. Again the first column is ignored, assuming it is a label.
+If you think about this, you'll realize this doesn't make much sense! The same country is counted again in every year. So let's add a column of totals on the right side instead, to give the number of countries in each year. Again the first column is ignored, assuming it is a label.
 
 ```{r}
 t1 |> adorn_totals(where = "col") 
@@ -127,7 +136,7 @@ gapminder |> filter(lifeExp > 75) |>
 
 ## Adding grouping for rows and columns
 
-Sometimes it is desirable to add a grouping label over a series of columns. For example, in the table showing totals above, we can add a header "Continent" over the appropriate columns. We do this to a `kable` formatted table using the function `add_header_row`. This function takes an argument which is a vector of pairs: labels for each column and the number of columns that label should span. There must be enough labels to span all the columns. We will add a blank label for the first and last column (spanning 1 column each), and a label "Continent" spanning the 5 continents.
+Sometimes it is desirable to add a grouping label over a series of columns. For example, in the table showing totals above, we can add a header "Continent" over the appropriate columns. We do this to a `kable` formatted table using the function `add_header_above`. This function takes an argument which is a vector of pairs: labels for each column and the number of columns that label should span. There must be enough labels to span all the columns. We will add a blank label for the first and last column (spanning 1 column each), and a label "Continent" spanning the 5 continents.
 
 ```{r}
 t1 |> adorn_totals(where = "col") |>
@@ -138,24 +147,25 @@ t1 |> adorn_totals(where = "col") |>
   kable_styling(full_width = FALSE)
 ```
 
-It can also be helpful to add grouping to rows. For example, we could label the first 5 rows as being part of the 20th century and the last 2 rows as being part of the 21st century. We add row labels one at a time, giving a label for the row and the numbers of the rows the header should span. We will do this with the `kableExtra` function `group_rows`.
+It can also be helpful to add grouping to rows. For example, we could label the first 5 rows as being part of the 20th century and the last 2 rows as being part of the 21st century. We add row labels one at a time, giving a label for the row and the numbers of the rows the header should span. We will do this with the `kableExtra` function `pack_rows`. (This function is also called `group_rows`, but `dplyr` has a different function with that name, so it is safer to use `pack_rows`.)
 
 ```{r}
 t1 |> adorn_totals(where = "col") |>
   kable() |>
-  group_rows("20th century", 1, 5) |>
-  group_rows("21st century", 6, 7) |>
+  pack_rows("20th century", 1, 5) |>
+  pack_rows("21st century", 6, 7) |>
   kable_styling(full_width = FALSE)
 ```
+
+## Exercises
+
+1. Make a table showing the mean bill length and bill depth for each species of penguin. Use good column names with units, one decimal place, and a caption.
+2. Make a table that counts penguins by species and island, with totals for both rows and columns.
+3. When is a table a better choice than a plot? Find an example of each in a news story or a scientific article.
 
 ## Further reading
 
 * Using [kable](https://bookdown.org/yihui/rmarkdown-cookbook/kable.html) to format tables
 * Vignette on using [kable and kableExtra](https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html)
-* https://people.ok.ubc.ca/jpither/modules/Tables_markdown.html
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+* [Tables in R markdown](https://people.ok.ubc.ca/jpither/modules/Tables_markdown.html) from UBC Okanagan
+* Other table packages: [gt](https://gt.rstudio.com/), [flextable](https://davidgohel.github.io/flextable/), and [DT](https://rstudio.github.io/DT/)

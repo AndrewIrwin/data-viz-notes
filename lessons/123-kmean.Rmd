@@ -1,15 +1,34 @@
 # K-means clustering {#k-means}
 
-```{r include=FALSE}
-library(palmerpenguins)
+## Goals
+
+By the end of this lesson you should be able to
+
+* divide observations into groups using k-means clustering,
+* explain why variables are usually scaled before clustering,
+* compare clusters to a known categorical variable, and
+* choose a reasonable number of clusters.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
+library(palmerpenguins)
 library(broom)
 library(kableExtra)
 ```
 
-
 PCA and MDS are both ways of exploring "structure" in data with many variables. These methods both arrange observations across a plane as an approximation of the underlying structure in the data. K-means is another method for illustrating structure, but the goal is quite different: each point is assigned to one of $k$ different clusters, according to their proximity to each other. You, as the analyst, must specify the number of clusters in advance. Sometimes there is an obviously correct number of clusters, other times you construct many different clusterings and select the one which best represents the data. Clustering can be combined with PCA and MDS and used as labels on those ordination visualizations. There are many methods of clustering; we will only look at one in this course.
 
+
+Here is how the method works, once you have picked the number of clusters, $k$:
+
+1. Start with $k$ randomly chosen points as the centres of the clusters.
+2. Assign each observation to the nearest centre.
+3. Move each centre to the mean of the observations assigned to it.
+4. Repeat steps 2 and 3 until nothing changes.
+
+Because the starting point is random, you may get different results each time. The option `nstart = 25` tells R to try 25 different starting points and keep the best result. The function `set.seed` makes sure you get the same random numbers, and the same results, each time you run your code.
 
 ## Make clusters from points
 
@@ -19,11 +38,12 @@ Let's start by making 3 clusters from the quantitative variables in the Palmer p
 penguin_q <- penguins %>% select(species, 
                                  flipper_length_mm, bill_length_mm, bill_depth_mm, body_mass_g) %>%
   na.omit() 
+set.seed(2430)
 kclust1 <- kmeans(penguin_q %>% select(-species) %>% scale(),
-                 centers = 3)
+                 centers = 3, nstart = 25)
 ```
 
-The kclust object reports the means (centroid) of each cluster and the membership of each observation (1-3). We also get sum of squared deviations between the cluster mean and each observation. This is then compared to the total sums of squares, which is the sum of squared deviations from the mean if there was only one cluster. In our example, 72% of the total sums of squares is within clusters and the remainder (28%) is between clusters. This tells us that the three main clusters account for almost three-quarters of the squared deviations. This measure is the same one used in linear regression, which minimizes the total sum of squared deviations between the regression line and each observation.
+The kclust object reports the means (centroid) of each cluster and the membership of each observation (1-3). We also get sum of squared deviations between the cluster mean and each observation. This is then compared to the total sums of squares, which is the sum of squared deviations from the mean if there was only one cluster. In our example, 72% of the total sum of squares is between clusters and the remainder (28%) is within clusters. This tells us that the three main clusters account for almost three-quarters of the squared deviations. This measure is the same one used in linear regression, which minimizes the total sum of squared deviations between the regression line and each observation.
 
 ```{r}
 kclust1
@@ -56,7 +76,7 @@ ggplot(kc1, aes(x = scale(bill_length_mm),
 
 
 
-We can make a table of the number of each species in each cluster using `summarize`. Adélie penguins make up most of cluster 3, with 24 observations appearing in cluster 1. Chinstrap penguins make up most of cluster 1, with 5 observations in cluster 3. All the Gentoo penguins are in cluster 2 and there are no other species of penguin in this cluster. This result should seem reasonable given all the previous exploration we have done on this data. (Small changes to the data or k-means algorithm may change these results a bit. The numbers of the clusters are arbitrary and you may get a similar pattern, but with a permuted set of cluster numbers.)
+We can make a table of the number of each species in each cluster using `summarize`. All the Gentoo penguins are in one cluster and there are no other species of penguin in this cluster. A second cluster is almost entirely Adélie penguins, with 5 Chinstrap penguins. The third cluster contains most of the Chinstrap penguins, together with 24 Adélie penguins. This result should seem reasonable given all the previous exploration we have done on this data. (Small changes to the data or k-means algorithm may change these results a bit. The numbers of the clusters are arbitrary and you may get a similar pattern, but with a permuted set of cluster numbers.)
 
 ```{r}
 augment(kclust1, data = penguin_q) %>%
@@ -69,7 +89,7 @@ Let's take a look at a dataset with a lot more groups. The `mpg` dataset has sev
 
 ```{r}
 kclust2 <- kmeans(mpg |> select(displ, cyl, cty, hwy) |> scale(), 
-                  centers = 4)
+                  centers = 4, nstart = 25)
 tidy(kclust2)
 ```
 
@@ -85,14 +105,14 @@ If we use `glance` we get to see how the sums of squares are partitioned. I'll a
 glance(kclust2) |> mutate(proportion_within = tot.withinss / totss)
 ```
 
-How can we decide how many clusters to make? Let's compute the proportion of sums of squares accounted for by the clustering for 2, 3, 4, etc., clusters. We will use functions in `broom` to accomplish this including `nest` and `map`.
+How can we decide how many clusters to make? Let's compute the proportion of sums of squares accounted for by the clustering for 2, 3, 4, etc., clusters. We will use `map` (from the `purrr` package) to repeat the clustering for each value of `k`, the `broom` functions `tidy`, `glance`, and `augment` to extract the results, and `unnest` (from the `tidyr` package) to turn those results into tables.
 
 ```{r}
 kclusts2 <- 
   tibble(k = 1:9) |>
   mutate(
     kclust = map(k, ~kmeans(mpg |> select(displ, cyl, cty, hwy) |> scale(),
-                            centers = .x)),
+                            centers = .x, nstart = 25)),
     tidied = map(kclust, tidy),
     glanced = map(kclust, glance),
     augmented = map(kclust, augment, mpg)
@@ -115,7 +135,7 @@ clusterings2 |> mutate(proportion_within = tot.withinss / totss) |>
   geom_line() + geom_point() + theme_bw()
 ```
 
-Seven clusters is slightly worse than 6, so that's probably too many. Most of the decrease happens with 4 or 5 clusters, so that may be enough.
+The proportion within clusters always decreases as you add more clusters, so we can't just pick the smallest value. (With one cluster for each observation, it would be 0!) Instead, look for the "elbow" where adding another cluster stops helping very much. Here most of the decrease happens by the time we have 4 or 5 clusters, so that may be enough.
 
 Let's plot the clusters. I'll show the number of cylinders using a symbol; there are only 4 to show, so that won't be too many to look at.
 
@@ -136,8 +156,17 @@ p2 <- assignments2 |> filter(k >= 4, k <= 6) |>
 p2
 ```
 
+A final caution: k-means will always find the number of clusters you ask for, even if there are no real groups in the data. Finding clusters is not evidence that the groups are real. The method also works best when the clusters are round and about the same size.
+
 We can see that most classes of cars (except 2 seaters) get divided up into multiple clusters. So a clustering of these 4 quantitative variables does not separate out cars according to their class.
 
+
+## Exercises
+
+1. Repeat the clustering of the penguins without scaling the data. How do the clusters change? Which variable has the most influence, and why?
+2. Make a plot like the one in this lesson to choose the number of clusters for the penguins data. How many clusters would you choose if you did not know there were three species?
+3. Run `kmeans` several times with `centers = 3` and `nstart = 1`, without using `set.seed`. Do you always get the same clusters?
+4. Draw the PCA plot of the penguins from the previous lessons, using colour to show the clusters.
 
 ## Further reading
 
@@ -145,9 +174,3 @@ These two sources provide more detail on how k-means clustering works.
 
 * Notes on [K-means](https://www.tidymodels.org/learn/statistics/k-means/) from the tidymodels package
 * Chapter on [K-means](https://bookdown.org/rdpeng/exdata/k-means-clustering.html) from Roger Peng's book
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

@@ -8,11 +8,24 @@ In this lesson I will demonstrate how to use R and ggplot2 to make visualization
 
 By the end of this lesson you should understand how to make many different plots using ggplot. The mental model developed in the previous lesson will connect directly to the R commands in this lesson.
 
-Hadley Wickham, who originally developed `ggplot2` is from New Zealand. One consequence is that he allows for "British" and "American" spellings of some words. So you can use `color` or `colour` to make an aesthetic mapping between data and colour on a plot. In a future lesson when we summarize data you'll see we can write `summarize` or `summarise`. If I switch back and forth, don't get confused. Both are OK.
+Hadley Wickham, who originally developed `ggplot2` is from New Zealand. One consequence is that he allows for "British" and "American" spellings of some words. So you can use `color` or `colour` to make an aesthetic mapping between data and colour on a plot. In the next lesson when we summarize data you'll see we can write `summarize` or `summarise`. If I switch back and forth, don't get confused. Both are OK.
 
 ```{r}
 library(tidyverse, quietly = TRUE)
 ```
+
+Here is a template for most of the plots in this lesson. Replace the words in capital letters with your own choices.
+
+```r
+DATA |> 
+  ggplot(aes(x = VARIABLE, y = VARIABLE, color = VARIABLE)) + 
+  geom_SOMETHING() +
+  scale_SOMETHING() +
+  labs(x = "TEXT", y = "TEXT") +
+  theme_SOMETHING()
+```
+
+The symbol `|>` is called the pipe. It takes what is on the left and gives it to the function on the right, so `diamonds |> ggplot(aes(x = price))` means the same thing as `ggplot(diamonds, aes(x = price))`. Use the pipe (`|>`) to pass data from one function to the next, and `+` to add layers to a plot. Mixing them up is a very common mistake!
 
 ## Data
 
@@ -38,7 +51,7 @@ diamonds |>
   geom_histogram()
 ```
 
-If you don't specify the number of bins to use or the width of each bin, R will display a warning message. Ignore the warning for now.
+If you don't specify the number of bins to use or the width of each bin, R will display a message suggesting that you pick a better value. (I have hidden the message here.) Ignore the message for now.
 
 This is a very skewed distribution. Most observations are at the low end of the price range.
 
@@ -74,7 +87,7 @@ The peak for Ideal cuts seems to be at a lower price than the peak for Premium o
 
 ## Box plots
 
-Box plots are useful for showing distributions too. You can draw a box plot with one quantitative variable, or with a quantitative variable and a categorical variable. You can use either x or y for the quantitative variable. A plot with too many colours is hard to read, but we can interpret lots of side-by-side boxplots. For variety, I'll switch to clarity for the categorical variable. You should make these plots with cut as the categorical variable to compare with the histograms above.
+Box plots are useful for showing distributions too. The line in the middle of the box is the median, the box contains the middle half of the data, and the lines ("whiskers") extend to the most extreme observations that are not considered outliers. Outliers are drawn as points. You can draw a box plot with one quantitative variable, or with a quantitative variable and a categorical variable. You can use either x or y for the quantitative variable. A plot with too many colours is hard to read, but we can interpret lots of side-by-side boxplots. For variety, I'll switch to clarity for the categorical variable. You should make these plots with cut as the categorical variable to compare with the histograms above.
 
 ```{r}
 diamonds |> 
@@ -138,7 +151,7 @@ diamonds |>
   geom_density_2d() + scale_x_log10()
 ```
 
-### Statistics
+## Statistics
 
 We said that in addition to connecting variables to aesthetic features, we could use statistical transformations to create new derived variables for our plots. So let's try that!
 
@@ -173,14 +186,25 @@ diamonds |>
   xlim(2000,4000)
 ```
 
-Compare a point on the previous two plots, for example the mean price of the Ideal IF diamonds. We can see the values are different, which is probably unexpected. The power of ggplot and accidentally shooting your own (data) foot off. The data outside this x range were discarded before the mean and standard error were computed. We got a warning, but it was hard to understand! So this is dangerous with summary statistics. Producing two plots (one with the restricted range and one with the full range and comparing them) like we just did here, will alert you to this error. We will learn to summarize data on our own in a future lesson to avoid this problem.
+This plot is wrong! The mean price of the Ideal IF diamonds is really about $2270, but the plot shows a mean of almost $2700. The power of ggplot and accidentally shooting your own (data) foot off. The data outside this x range were discarded *before* the mean and standard error were computed. We got a warning ("Removed 43582 rows"), but it was hard to understand! So setting limits this way is dangerous with summary statistics.
 
-It's perfectly safe to restrict the axes with raw unsummarized data. We still get a warning, but all the dots shown are untransformed, so we don't need to wonder if the axis limits were set before or after transforming the data.
+The safe way to zoom in is to use `coord_cartesian`, which computes the summaries using all the data and then shows only part of the plot. 
+
+```{r}
+diamonds |> 
+  ggplot(aes(x = price, y = clarity, color=cut)) +
+  stat_summary(fun.data = "mean_se") +
+  coord_cartesian(xlim = c(2000,4000))
+```
+
+Compare a few points on these two plots. (Don't compare them to the earlier plots with a log scale. Scale transformations are also applied before the summary is computed, so those plots show the average of log price, which is smaller than the average price for skewed data.) Drawing a plot with and without the restricted range will alert you to this error. We will learn to summarize data on our own in the next lesson, which makes it easier to know exactly what has been computed.
+
+It's safe to restrict the axes with raw unsummarized data, since the points outside the limits are simply not drawn. We still get a warning (hidden here) telling us how many points were dropped. To combine limits and a log scale, set the limits inside `scale_x_log10`. If you add `xlim` after `scale_x_log10`, it replaces the log scale with a linear one.
 
 ```{r warning=FALSE, message=FALSE}
 diamonds |> ggplot(aes(x = price, y = carat, color=cut)) +
-  geom_point(size=0.1) + scale_x_log10() +
-  xlim(2000,4000) + ylim(0,1.7)
+  geom_point(size=0.1) +
+  scale_x_log10(limits = c(2000, 4000)) + ylim(0,1.7)
 ```
 
 Colors are also controlled with a scale. We'll have a whole lesson on colour, so here is just one example.
@@ -290,19 +314,22 @@ If you have room you can put the guide inside the plot. The coordinates range fr
 s |> ggplot(aes(x= price, y = carat, color = cut)) + scale_x_log10() +
   geom_point() + theme_bw() +
   theme(text = element_text(size=20),
-        legend.position = c(0.15,0.75))
+        legend.position = "inside",
+        legend.position.inside = c(0.15,0.75))
 ```
+
+## Exercises
+
+1. Make a histogram of `carat`. Try several values for `binwidth`, including 0.01. What do you see with narrow bins that is hidden with wide bins? Can you think of an explanation?
+2. Make a boxplot of `price` for each `cut`. Which cut has the highest median price? Is this what you expected?
+3. What is wrong with this code? `ggplot(diamonds, aes(x = carat, y = price, color = "blue")) + geom_point()`. Predict what it will do, then try it and fix it.
+4. Start with the scatter plot of `price` and `carat`. Use a log scale on both axes, add suitable labels, change the theme, and make the text larger.
+5. Choose one plot from this lesson and write a caption for it that explains its message to someone who has not seen the data before.
 
 ## Further reading
 
-* Healy Chapter 3 on [making plots](https://socviz.co/makeplot.html#makeplot)
+* Healy Chapter 3 on [making plots](https://socviz.co/03-ggplot-basics.html)
 * A chapter on these ggplot concepts from a [data science course](https://rafalab.github.io/dsbook/ggplot2.html)
-* A ggplot [cheatsheet](https://rstudio.com/wp-content/uploads/2015/03/ggplot2-cheatsheet.pdf) summarizing a huge amount of information in two pages
+* A ggplot [cheatsheet](https://rstudio.github.io/cheatsheets/data-visualization.pdf) summarizing a huge amount of information in two pages
 * A guide to themes from the [ggplot2 book](https://ggplot2-book.org/polishing.html)
 * A whole book on [ggplot2](https://ggplot2-book.org/index.html)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

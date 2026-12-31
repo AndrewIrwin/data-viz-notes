@@ -1,7 +1,16 @@
 # Working with models {#working-models}
 
-```{r include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* add a straight line or a smooth curve to a scatterplot with `geom_smooth`,
+* describe the difference between a linear model, a spline or GAM, LOESS, and quantile regression, and
+* show more than one model on a plot, with a legend.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(gapminder)
 library(quantreg)
@@ -33,6 +42,8 @@ p1 <- gp |> ggplot(aes(x = year, y = log10(gdpPercap))) +
 p1
 ```
 
+Notice that we calculated the logarithm of GDP per capita inside `aes`. The y axis shows powers of 10, so 4 means $10^4$ = 10,000 dollars per person.
+
 Now we will add some lines to highlight trends in the data.
 
 First use linear regression to add a straight line.
@@ -40,6 +51,8 @@ First use linear regression to add a straight line.
 ```{r}
 p1 + geom_smooth(method = "lm", formula = y ~ x)
 ```
+
+The formula `y ~ x` can be read as "y depends on x". The x and y here are the aesthetics from the plot, not the names of variables in the data. The gray band shows the uncertainty in the position of the line (a 95% confidence interval). It does not show where most of the data are. Use `se = FALSE` to remove the band.
 
 We can change the formula to other curves. If you want a smoothed line that follows the data, use a [B-spline](https://en.wikipedia.org/wiki/B-spline) with degree 3 (cubic).
 
@@ -62,12 +75,12 @@ p1 + geom_smooth(method = "loess",
                  formula = y ~ x)
 ```
 
-As a final example we can try quantile regression. This will make lines to approximate a specific quantile (10%, 50%, 90% are shown below) instead of a mean. This might be a good idea for these data in particular since for each year we have a range of countries spanning a large distribution of GDP per capita, so the analysis allows us to see how the short, median, and long life expectancies have changed over time. The slope of the 10 and 90 percentiles seems to be very similar, but the median life expectancy has increased faster, as countries have shifted from low life expectancy to high life expectancy.
+As a final example we can try quantile regression. This will make lines to approximate a specific quantile (10%, 50%, 90% are shown below) instead of a mean. This might be a good idea for these data in particular since for each year we have a range of countries spanning a large distribution of GDP per capita, so the analysis allows us to see how low, median, and high GDP per capita have changed over time. The slopes of the lines for the 10th and 90th percentiles are similar, but the median GDP per capita has increased a bit faster, as many countries in the middle of the distribution have caught up with the wealthiest countries.
 
 ```{r}
 p1 + geom_quantile(formula = y ~ x, 
                    method = "rq", 
-                   lambda = 1, quantiles = c(0.1, 0.50, 0.90))
+                   quantiles = c(0.1, 0.50, 0.90))
 ```
 
 ## Putting several models on a single plot
@@ -102,9 +115,26 @@ p1 + facet_wrap(~country) +
 
 This is not an ideal facetted plot -- there are too many facets (countries) and the text labels don't fit well in the space available. You might draw a plot like this for yourself to explore the data and plan an analysis or other plot.
 
+## Which smooth should I use?
+
+There is no single right answer, but these guidelines may help.
+
+* Use a straight line if the relationship looks linear, or if you want to describe the trend with a single number (the slope).
+* Use LOESS or a GAM if you want to show a pattern without choosing its shape in advance. LOESS works well for small datasets; a GAM is better for large ones.
+* Use quantile regression if you care about the whole distribution and not just the middle.
+* Always show the data along with the smooth, so your reader can judge if the smooth is a fair description.
+
+Be careful about the uncertainty bands on the plots in this lesson. The methods assume that all observations are independent of each other, but here each country appears 12 times. As a result, the true uncertainty is larger than the bands suggest. This is fine for exploring data, but not for formal statistical inference.
+
 ## Summary
 
 You've learned how to add linear regressions (`lm`), and smooths (`gam`, `loess`) to plots.
+
+## Exercises
+
+1. Add a linear model to a scatter plot of `bill_length_mm` against `bill_depth_mm` using all the penguins. Then map `species` to colour. What happens to the slope? Why? (This is an example of [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox).)
+2. Change the amount of smoothing for LOESS using the `span` option of `geom_smooth`. Try 0.2 and 1.5. Which one is a better description of the data?
+3. Repeat the first plots in this lesson for a different continent. Is a straight line a good description of the data?
 
 ## Packages used
 
@@ -116,10 +146,4 @@ In addition to the `tidyverse`, this lesson used
 ## Further reading
 
 -   In the next lesson we look at linear models in a bit more detail, showing how to extract residuals, predictions, and confidence intervals.
--   Healy [Chapter 6 Working with models](https://socviz.co/modeling.html#modeling), [@healy2018data]
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+-   Healy [Chapter 6 Working with models](https://socviz.co/06-modeling.html), [@healy2018data]

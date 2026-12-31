@@ -1,4 +1,9 @@
-# Metadata {.unnumbered}
+---
+execute:
+  freeze: false # always show the current list of packages
+---
+
+# Metadata {#metadata .unnumbered}
 
 ## About the author and course instructor {-}
 
@@ -9,7 +14,7 @@ at Dalhousie University in Halifax, Nova Scotia, Canada. Andrew has been at Dalh
 Andrew's [research](https://scholar.google.com/citations?user=wFFLMuUAAAAJ) applies mathematical and statistical models to problems in biological oceanography,
 particularly questions about phytoplankton biogeography, productivity, and their role in 
 biogeochemical cycles. The prospect of large-scale systemic change over the next century plays a key motivating role in the desire to understand this important system more fully. Andrew co-directs
-the [Marine Microbial Macroecology Lab](https://www.mmab.ca) at Dalhousie and more information about his research can be found there.
+the [Marine Microbial Macroecology Lab](https://www.mmmlab.ca) at Dalhousie and more information about his research can be found there.
 
 ## Thanks to the community {-}
 
@@ -21,7 +26,7 @@ I have referenced three textbooks extensively in these notes. All are commercial
 
 Many people are actively engaged in making new resources for learning, supporting the creation of courses, and collecting data for interesting data visualization projects. Many of these are linked throughout these notes and used with much appreciation.
 
-[Posit](https://www.rstudio.com/about/what-makes-rstudio-different/) (formerly Rstudio) is a public benefit corporation based in the USA that is committed to developing tools for the statistics and data science community. The contribution of the Rstudio software and many R packages has been a huge boost to the community of people using R.
+[Posit](https://posit.co/about/) (formerly Rstudio) is a public benefit corporation based in the USA that is committed to developing tools for the statistics and data science community. The contribution of the Rstudio software and many R packages has been a huge boost to the community of people using R.
 
 ## R version and packages used
 
@@ -31,10 +36,10 @@ These documents were prepared using `r version$version.string` on `r version$pla
 # sessionInfo()
 ```
 
-Here is a list of all packages used in any lesson:
+Here is a list of all packages used in any lesson. The [setup lesson](#setup) shows how to install them.
 
 ```{r results = 'asis', echo=FALSE}
-readLines(here::here("attached-packages")) |> unique() |> sort() |> paste(collapse=", ") |> cat()
+read.csv("../packages.csv")$package |> paste(collapse=", ") |> cat()
 ```
 
 
@@ -44,5 +49,5 @@ These course notes and supporting materials are all copyright by Andrew Irwin. M
 
 Original materials are licensed under a creative commons license that encourages non-commercial reuse and adaptation. For other uses, please contact the author.
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://andrewirwin.github.io/data-visualization">Data Visualization course notes</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.mmab.ca">Andrew Irwin</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution-NonCommercial 4.0 International<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"></a></p>
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://andrewirwin.github.io/data-viz-notes/">Data Visualization course notes</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.mmmlab.ca">Andrew Irwin</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution-NonCommercial 4.0 International<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"></a></p>
 

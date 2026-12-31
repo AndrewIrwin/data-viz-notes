@@ -1,0 +1,9 @@
+# Faster rendering while writing: skips linking R functions to their help pages.
+#
+#   quarto render --profile fast
+#   quarto preview --profile fast
+#
+# Render or publish without --profile fast to include the links.
+format:
+  html:
+    code-link: false

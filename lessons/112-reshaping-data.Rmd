@@ -1,7 +1,16 @@
 # Reshaping data {#pivot}
 
-```{r include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* recognize whether a table is in a "wide" or "long" format,
+* change the shape of a table with `pivot_wider` and `pivot_longer`, and
+* split one column into several, or combine several into one.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(gapminder)
 library(hablar)
@@ -14,6 +23,24 @@ There are many ways to organize data in an array. The key principles we're follo
 * each column is a different variable.
 
 This organization tends to make for very long tables. For example, the `gapminder` data has 1704 rows: 12 years of data for 142 countries. We might want to show median life expectancy for each continent (5 rows) in three different years. This would make a nice compact table, but it seems like the data is not in the right shape for this.
+
+Here is a small example of the same data arranged two ways. The "wide" table has a column for each year:
+
+| continent | 1997 | 2007 |
+|:--|--:|--:|
+| Africa | 52.8 | 52.9 |
+| Asia | 70.3 | 72.4 |
+
+The "long" table has one column for the year and one column for the values:
+
+| continent | year | median_life_expectancy |
+|:--|--:|--:|
+| Africa | 1997 | 52.8 |
+| Africa | 2007 | 52.9 |
+| Asia | 1997 | 70.3 |
+| Asia | 2007 | 72.4 |
+
+Most tools in the tidyverse, including `ggplot`, work best with the long version. The wide version is often easier for people to read.
 
 ## Pivot wider
 
@@ -88,7 +115,7 @@ who_long <- who_long |> filter(!is.na(counts))
 
 The category variable combines three pieces of information together in one label. How can we decode the category into three columns: diagnosis, sex, and age group? The `separate` function is made for this. The easiest way to use separate is if the variable you are separating is consistently structured with the same character between each column, such as new_rel_f_2534. That's not the case here: some values start with `new_` and some are missing the underscore after the `new`. Also there is no underscore between sex and age group. So we will do a bit of pre-processing using the `stringr` package before we use separate.
 
-First, I'll remove "new" or "new_" (described concisely by a "regular expression" using new_*). Then I'll change `_f` to `_f_` and `_m` to `_m_`. When you first start learning to do these kinds of manipulations, you should check through a lot of the cases to be sure all the transformations worked the way you expect. There are a lot of `str_` functions in the `stringr` package to help with these kinds of manipulations.
+First, I'll remove "new" or "new_" (described concisely by the "regular expression" `new_*`, which means the letters "new" followed by zero or more underscores). Then I'll change `_f` to `_f_` and `_m` to `_m_`. When you first start learning to do these kinds of manipulations, you should check through a lot of the cases to be sure all the transformations worked the way you expect. There are a lot of `str_` functions in the `stringr` package to help with these kinds of manipulations.
 
 ```{r}
 who_long |> mutate(category = str_remove(category, "new_*"),
@@ -113,16 +140,22 @@ Now we can use the `dplyr` methods group_by and summarize to count cases by sex,
 
 Sometimes you will want to do the reverse operation: combining two or more columns together. For example, if I have some biological data with the variables genus and species, I might want to combine the two, since a species is usually described by both together (Homo is our genus, and sapiens is our species name). That's a job for `unite`.
 
+```{r}
+tibble(genus = c("Homo", "Pygoscelis"), species = c("sapiens", "adeliae")) |>
+  unite(scientific_name, genus, species, sep = " ")
+```
+
+
+## Exercises
+
+1. Use `pivot_wider` to make a table from the `gapminder` data showing the population of Canada, Mexico, and the United States (rows) in 1957 and 2007 (columns).
+2. Use `pivot_longer` to turn your table back into its original form. Check the type of the `year` variable.
+3. Use the table `who_new` to find the total number of cases reported each year for a country of your choice, then draw a plot with a line for each sex. (Hint: use `group_by` and `summarize` first.)
+4. Is the table `t2` in this lesson tidy? What are the variables, and what are the observations?
 
 ## Suggested reading
 
-* R4DS [Section 12.3 Pivoting](https://r4ds.had.co.nz/tidy-data.html#pivoting)
-* R4DS [Section 12.4 Separate and Unite](https://r4ds.had.co.nz/tidy-data.html#separating-and-uniting)
+* R4DS (2nd edition) chapter on [tidy data and pivoting](https://r4ds.hadley.nz/data-tidy.html)
+* R4DS (1st edition) [Section 12.4 Separate and Unite](https://r4ds.had.co.nz/tidy-data.html#separating-and-uniting)
 * Vignette on [kableExtra](https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html) for formatting tables. See the next lesson for a lot more on this topic.
 * Vignette on [stringr](https://cran.r-project.org/web/packages/stringr/vignettes/stringr.html) for manipulating text variables.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

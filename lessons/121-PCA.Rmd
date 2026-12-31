@@ -1,9 +1,18 @@
 # Principal component analysis {#pca}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* explain what a principal component is,
+* perform a principal component analysis (PCA) in R and find the proportion of variance explained by each component, and
+* draw and interpret a biplot.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(broom)
-# library(gapminder)
 library(ggfortify) # for autoplot
 library(palmerpenguins)
 library(GGally)  # for ggpairs
@@ -11,7 +20,7 @@ library(kableExtra)
 library(ggrepel)
 ```
 
-Datasets are called high-dimensional when several quantitative (or categorical) variables are recorded for each observation. Visualizing these datasets can be challenging, because visualizations work best with two dimensions and it is nearly impossible to visualize four or more dimensions simultaneously. Many plots of pairs of variables can be displayed, but these projections require the viewer to try to reconstruct complex interactions among variables. [Ordination](https://en.wikipedia.org/wiki/Ordination_(statistics)) is a suite of techniques for creating projections of high-dimensional data, usually in 2 or 3 dimensions. The name refers to the goal of *ordering* observations in a two dimensional plane so that observations which are close in the high-dimensional space are still close in the projected 2-dimensional space. Not all features of the original dataset can be maintained -- information is lost -- so some care must be taken when interpreting ordination plots. In this course we will examine Principal Component Analysis (in this lesson) and metric and non-metric dimensional analysis (in the next). There are many other techniques for [dimensionality reduction](https://en.wikipedia.org/wiki/Dimensionality_reduction).
+Datasets are called high-dimensional when several quantitative (or categorical) variables are recorded for each observation. Visualizing these datasets can be challenging, because visualizations work best with two dimensions and it is nearly impossible to visualize four or more dimensions simultaneously. Many plots of pairs of variables can be displayed, but these projections require the viewer to try to reconstruct complex interactions among variables. [Ordination](https://en.wikipedia.org/wiki/Ordination_(statistics)) is a suite of techniques for creating projections of high-dimensional data, usually in 2 or 3 dimensions. The name refers to the goal of *ordering* observations in a two dimensional plane so that observations which are close in the high-dimensional space are still close in the projected 2-dimensional space. Not all features of the original dataset can be maintained -- information is lost -- so some care must be taken when interpreting ordination plots. In this course we will examine Principal Component Analysis (in this lesson) and metric and non-metric multidimensional scaling (in the next). There are many other techniques for [dimensionality reduction](https://en.wikipedia.org/wiki/Dimensionality_reduction).
 
 Principal component analysis (from now on, PCA) defines new variables which are weighted sums (a.k.a. linear combinations) of variables in your data. These sums are called principal components. The principal components can be used as new axes for your data, defining new coordinates for each point. The underlying transformation is a rotation (and usually a scaling) which is used to form a new coordinate system. The coordinate along each axis is known as the first, second, etc., principal component. The rotation is chosen to maximize the variance in the first principal component. The second principal component is perpendicular to the first, but chosen so that as much of the remaining variation as possible is along that axis. And so on. In this way you can select as many of the first few principal components as you like to have a smaller set of variables that represent as much of the variation in the original data as possible.
 
@@ -20,12 +29,14 @@ If you have studied linear algebra, you will want to know that the principal com
 * center the data at the origin by subtracting the mean of each variable,
 * usually, but optionally, scale each variable to have the same standard deviation,
 * compute the covariance matrix (the correlation matrix if data are scaled),
-* compute the eigenvalues of the covariance matrix. 
+* compute the eigenvalues and eigenvectors of the covariance matrix. 
 
 The eigenvalues and their corresponding eigenvectors are sorted from largest to smallest. 
 The proportion of the variance explained by each principal component is proportional to the eigenvalues.
-The rotation matrix is the orthogonal matrix composed of these eigenvalues. 
+The rotation matrix is the orthogonal matrix whose columns are the corresponding eigenvectors. 
 This is explained in our applied linear algebra course (Math 2040) in section 11.12 of [Peter Selinger's](https://www.mathstat.dal.ca/~selinger/linear-algebra/) textbook. 
+
+Here is a way to picture this without any algebra. Imagine a cloud of points in the shape of a long, flattened loaf of bread. You want to take a photograph that shows as much of the shape as possible. The first principal component is the direction along the length of the loaf, the second is across its width, and the third is its (small) thickness. A photograph from above shows the first two components and loses only the thickness.
 
 ## Example 
 
@@ -54,7 +65,7 @@ pca1 |> tidy(matrix = "eigenvalues") |> kable()
 pca1 |> tidy(matrix = "rotation") |> kable()
 pca1 |> tidy(matrix = "scores") |> 
   pivot_wider(names_from = "PC", names_prefix = "PC_", values_from = "value") |>
-  kable() |> scroll_box(height = 20)
+  kable() |> scroll_box(height = "200px")
 ```
 
 We can perform these calculations "by hand" following the linear algebra instructions:
@@ -129,6 +140,15 @@ pca1 |>
   geom_point()
 ```
 
+In this example, I did not scale the variables first. The variable `dist` has a much larger variance than `speed`, so the first principal component is almost the same as `dist`. This would change if we measured distance in metres instead of feet! When variables have different units, as they do here, you should usually scale them (`prcomp(scale. = TRUE)`), as we will in the next example.
+
+### How to read a biplot
+
+* Each point is one observation. Points that are close together have similar values of the original variables.
+* Each arrow is one of the original variables. Observations located in the direction of the arrow tend to have larger than average values of that variable.
+* Arrows that point in similar directions are variables that are positively correlated. Arrows in opposite directions are negatively correlated. Arrows at right angles are close to uncorrelated.
+* The percentages on the axes tell you how much of the variation in the data is shown. If the two percentages add up to a small number, be cautious, since a lot of information is not visible.
+
 ## Second example: penguins
 
 The palmer penguin data have 4 quantitative variables. We will scale them all to have mean 0 and standard deviation 1, since the units and magnitude of the numbers are not comparable. We will colour points by species to make the patterns easier to see.
@@ -139,12 +159,12 @@ The palmer penguin data have 4 quantitative variables. We will scale them all to
 penguins_no_na = na.omit(penguins)
 pca2 <- prcomp(penguins_no_na |>
                  dplyr::select(flipper_length_mm, body_mass_g, bill_length_mm, bill_depth_mm),
-               scale=TRUE )
+               scale. = TRUE)
 autoplot(pca2, data = penguins_no_na, loadings=TRUE, loadings.label=TRUE,
          colour='species', shape='island')
 ```
 
-This is the best separation between the data points using these four variables that can be achieved by a rotation of the data and projection into the plane.
+This is the most spread out (highest variance) view of the data points that can be achieved by a rotation of the data and projection into the plane. Notice that PCA was not told which species each penguin belongs to. The species are separated here because differences between species are the source of much of the variation in the data, but PCA does not guarantee that groups will be separated.
 
 Gentoo penguins are mostly distinguished by having the highest body mass. Adélie and Chinstrap penguins have similar masses, but are distinguished by dimensions of their bills and flippers. You can use `frame.type` to shade the areas containing 
 data from each species to highlight where the points are concentrated (by color).
@@ -186,12 +206,18 @@ pca2 |>
   labs(x = "PC 1", y = "PC 2")
 ```
 
+## Exercises
+
+1. Repeat the PCA of the penguins data without scaling the variables. Which variable has the largest effect on the first principal component? Why?
+2. How much of the variation in the penguin data is described by the first two principal components? Make a bar graph showing the proportion for all four components. (Hint: use `tidy` with `matrix = "eigenvalues"`.)
+3. Perform a PCA on the variables `displ`, `cyl`, `cty`, and `hwy` from the `mpg` data. Draw a biplot, colour the points by `class`, and describe what you see.
+
 ## Packages used
 
 In addition to `tidyverse`, `kableExtra` and `palmerpenguins`, in this lesson we used 
 
 * `broom`
-* `ggfortify` for PCA autoplot. There are autoplot methods for many kinds of data analysis, but there is no package with all the `autoplot` functions. Autoplot is a function defined in the tidyverse package, but you often need an additional package. For principal component analysis, you want the autoplot in the package “ggfortify”.
+* `ggfortify` for PCA autoplot. There are autoplot methods for many kinds of data analysis, but there is no package with all the `autoplot` functions. `autoplot` is a generic function defined in the ggplot2 package, but you often need an additional package to make it work with a particular kind of object. For principal component analysis, you want the autoplot in the package “ggfortify”.
 * `GGally` for ggpairs
 * `ggrepel` to add labels that don't overlap data points
 
@@ -203,9 +229,3 @@ In addition to `tidyverse`, `kableExtra` and `palmerpenguins`, in this lesson we
 -   <https://juliasilge.com/blog/stack-overflow-pca/>
 -   PCA using [tidymodels](https://juliasilge.com/blog/cocktail-recipes-umap/)
 -   [PCA](https://melinaluethje.com/2020/11/12/multivariate-ordinations-101/)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

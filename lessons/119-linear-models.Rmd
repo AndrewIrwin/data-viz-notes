@@ -1,8 +1,19 @@
 # Linear models {#linear-models}
 
-```{r include=FALSE}
-library(broom)
+## Goals
+
+By the end of this lesson you should be able to
+
+* fit a linear model with `lm` using a formula,
+* extract coefficients, fitted values, and residuals from a model as a data frame,
+* plot residuals to look for problems with a model, and
+* add confidence or prediction intervals to a plot.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
+library(broom)
 library(quantreg)
 library(kableExtra)
 library(gapminder)
@@ -20,6 +31,8 @@ Once your data frame is created, write the linear model as a "formula" object, m
 
 We have seen that the price of a diamond increases a bit faster than linearly as the mass of the diamond increases, so we will try both a linear model and a quadratic model for data in the `diamonds` dataframe.
 
+The formula `price ~ carat` means "price depends on carat". You don't need to write the intercept or slope; R will estimate those for you. The function `poly(carat, 2)` adds a quadratic (squared) term. In the third model I convert `clarity` and `color` from ordered to unordered factors. This makes the coefficients easier to interpret, because each one is a comparison with the first level of the factor.
+
 ```{r}
 linear_model1 <- lm(price ~ carat, data = diamonds)
 summary(linear_model1)
@@ -32,7 +45,9 @@ linear_model2 <- lm(price ~ carat + clarity + color,
 summary(linear_model2)
 ```
 
-You can write the formulas for the regression lines using the `equatiomatic` package. This package must be installed from GitHub using `remotes::install_github("datalorax/equatiomatic")`. To get the equations formatted properly, you need to add `results='asis'` to the `{r}` line in your R markdown document. The equations display correctly in the knitted document, but are shown as LaTeX code in the Rstudio preview. At present this does not work correctly for functions with mathematical transformations like `log`, `exp`, `poly(x, 2)`, so I'll only show the linear models here.
+There is a lot of output here! Start with the "Estimate" column. For the first model, the slope for `carat` is about 7756. This means the model predicts that the price increases by about $7756 for each additional carat.
+
+You can write the formulas for the regression lines using the `equatiomatic` package. Install it with `install.packages("equatiomatic")`. To get the equations formatted properly, you need to add `results='asis'` to the `{r}` line in your R markdown document. The equations display correctly in the knitted document, but are shown as LaTeX code in the Rstudio preview. At present this does not work correctly for functions with mathematical transformations like `log`, `exp`, `poly(x, 2)`, so I'll only show the linear models here.
 
 ```{r results = "asis"}
 library(equatiomatic)
@@ -52,6 +67,8 @@ extract_eq(linear_model2, use_coefs=TRUE, terms_per_line = 3,
 ```
 
 These results are the jumping off point for a lot more exploration.
+
+Be careful interpreting the intercept. For the first model it is about -2256, but no diamond has a mass of 0 carats and no diamond has a negative price! The intercept is needed to put the line in the right place for the data we have, and does not always have a useful interpretation.
 
 ## Smoothing on facets
 
@@ -89,7 +106,7 @@ p1 <- anscombe |>
   geom_point() + 
   facet_wrap(~ set) 
 # p1 + geom_smooth(method="lm") # Try this instead
-p1 + geom_smooth(method=MASS::rlm) # , formula  = y ~ poly(x,2))
+p1 + geom_smooth(method = MASS::rlm) # , formula = y ~ poly(x,2))
 ```
 
 ## Predicting quantiles
@@ -108,7 +125,7 @@ diamonds |> filter(cut == "Ideal", color == "G") |>
 
 ## Quantitative model output
 
-The `broom` package has functions to obtain model coefficients and compute residuals, predictions, and confidence intervals. Healy also shows how to use `broom` to fit many models (such as a model for each facet) in his [Section 6.6](https://socviz.co/modeling.html#grouped-analysis-and-list-columns), but I will skip those steps.
+The `broom` package has functions to obtain model coefficients and compute residuals, predictions, and confidence intervals. Healy also shows how to use `broom` to fit many models (such as a model for each facet) in his [Section 6.6](https://socviz.co/06-modeling.html#split-apply-combine), but I will skip those steps.
 
 Get the coefficients (and standard errors, t-statistic, p-value and confidence intervals) from your model using `tidy`.
 
@@ -161,7 +178,7 @@ Of course, this is overly complicated for plotting a straight line, but the meth
 
 While `tidy`, `glance` and `augment` are very convenient, you will sometimes want simpler methods to get at model results. Here I will show you how to make models and predictions for each of the model types from the previous lesson.
 
-Each of these models can be fitted independently of making a plot. If you do this, you get a complex object called a fitted model that can be used to give you a lot of information about your model. Healy [discusses](https://socviz.co/modeling.html#look-inside-model-objects) how to look at the model output, but we will skip over this with two exceptions. We will look at the difference between model and data (called residuals) and making predictions with models.
+Each of these models can be fitted independently of making a plot. If you do this, you get a complex object called a fitted model that can be used to give you a lot of information about your model. Healy [discusses](https://socviz.co/06-modeling.html#look-inside-model-objects) how to look at the model output, but we will skip over this with two exceptions. We will look at the difference between model and data (called residuals) and making predictions with models.
 
 Here we will fit each of the models generated above and look at the `summary` output from each model. I'll start by computing log(GDP) and the number of years since 1950 to use as variables in my models.
 
@@ -178,8 +195,7 @@ summary(m1)
 A robust version of this line that is less influenced by outliers:
 
 ```{r message=FALSE}
-library(MASS)
-m2 <- rlm(logGDP ~ year1950, data = gp)
+m2 <- MASS::rlm(logGDP ~ year1950, data = gp)
 summary(m2)
 ```
 
@@ -199,7 +215,7 @@ m5 <- loess(logGDP ~ year1950, data = gp)
 # summary(m5)
 ```
 
-And finally here is a quantile regression. The quantile predicted by the model is given by `tau`; we've selected the 10 percentile here. `lambda` is a parameter that 
+And finally here is a quantile regression. The quantile predicted by the model is given by `tau`; we've selected the 10th percentile here.
 
 ```{r}
 m6 <- quantreg::rq(logGDP ~ year1950, data= gp,
@@ -210,7 +226,13 @@ summary(m6)
 
 ### Computing and plotting residuals
 
-An important visualization for any model is to compare observations with the predictions of the model. This difference is called the residual. (From the residual variation in the data not described by the model.) The function `residuals` applied to the model object gives you access to these values and makes them easy to plot.
+If a model describes the data well, a plot of residuals should look like random scatter around 0 with no obvious pattern. Look for three kinds of problems:
+
+* a curved pattern, which means the relationship is not a straight line,
+* a fan shape, which means the variability changes as the predicted value changes, and
+* a small number of points far from all the others, which may be errors or unusual observations.
+
+An important visualization for any model is to compare observations with the predictions of the model. This difference is called the residual. (The name comes from the idea that this is the variation left over, not described by the model.) The function `residuals` applied to the model object gives you access to these values and makes them easy to plot.
 
 You can make histograms of residuals:
 
@@ -233,7 +255,7 @@ residuals |> ggplot(aes(x = residual)) +
   geom_histogram(bins=20) + facet_grid(model ~ .)
 ```
 
-We can see that the distribution (histogram) of the residuals is fairly similar for all three models. There are definitely negative residuals larger in magnitude than any of the positive residuals. The modal residuals are bigger than zero. This suggests there are some points where the model "over predicts" (model prediction larger than observed data) and the most common result is an under prediction (model prediction is smaller than observed value.)
+We can see that the distribution (histogram) of the residuals is fairly similar for all three models. There are definitely negative residuals larger in magnitude than any of the positive residuals. The modal residuals are bigger than zero. This suggests there are some points where the model "over predicts" (model prediction larger than observed data) and the most common result is an under prediction (model prediction is smaller than observed value.) Remember that the response variable is the base 10 logarithm of GDP per capita, so a residual of -0.3 means the observed value is about half of the predicted value ($10^{-0.3} \approx 0.5$).
 
 
 More commonly you will want to compare the residuals to one of the independent variables, the dependent variable, or predicted values. This is easy to do by adding predictions and residuals to the original data.
@@ -265,14 +287,22 @@ bind_cols(new_data, predictions1) |>
   geom_point(data = gp, aes(x = year1950, y = logGDP))
 bind_cols(new_data, predictions2) |>
   ggplot(aes(x = year1950, y = fit)) + 
-  geom_ribbon(aes(ymin = fit -se.fit, ymax = fit + se.fit), fill = "blue", alpha = 0.4) + 
+  geom_ribbon(aes(ymin = fit - 2*se.fit, ymax = fit + 2*se.fit), fill = "blue", alpha = 0.4) + 
   geom_line(color = "blue") +
   geom_point(data = gp, aes(x = year1950, y = logGDP))
 ```
 
-The confidence intervals are a lot narrower than the prediction intervals. The confidence interval gives you a measure of the uncertainty in the mean value of log GDP per capita for each year, while the prediction interval gives you a measure of uncertainty in a prediction for a new observation of log GDP per capita. The prediction of a new observation should be much more uncertain than your knowledge of the mean from all the data.
+The first plot shows prediction intervals for the spline. The second plot shows approximate 95% confidence intervals (plus or minus 2 standard errors) for the LOESS smooth. The confidence intervals are a lot narrower than the prediction intervals. The confidence interval gives you a measure of the uncertainty in the mean value of log GDP per capita for each year, while the prediction interval gives you a measure of uncertainty in a prediction for a new observation of log GDP per capita. The prediction of a new observation should be much more uncertain than your knowledge of the mean from all the data.
 
-A few technical observations. `predict` does not generate a data frame; it makes a matrix, so we use `as_tibble` to convert it to a tibble so that variable names work as expected. The `predict` functions for linear models, GAMs, LOESS, etc are all different functions and have some important differences. Here you can see that the spline can calculate prediction or confidence intervals and the output is the upper and lower limits of the interval. The LOESS predict function only calculates the standard error of the estimated value; this value must be scaled and added to the predicted value to generate an uncertainty estimate.
+A few technical observations. `predict` does not generate a data frame; it makes a matrix (for `lm`) or a list (for `loess`), so we use `as_tibble` to convert the result to a tibble so that variable names work as expected. The `predict` functions for linear models, GAMs, LOESS, etc are all different functions and have some important differences. Here you can see that the spline can calculate prediction or confidence intervals and the output is the upper and lower limits of the interval. The LOESS predict function only calculates the standard error of the estimated value; this value must be scaled and added to the predicted value to generate an uncertainty estimate.
+
+## Exercises
+
+1. Fit a linear model to predict `body_mass_g` from `flipper_length_mm` using the penguins data. What are the units of the slope? Explain what it means in a sentence.
+2. Plot the residuals from your model against the fitted values. Do you see any patterns? Colour the points by species and look again.
+3. Plot the residuals against the fitted values for `linear_model1`. Which of the problems described in this lesson can you see?
+4. Fit the model `lm(log10(price) ~ log10(carat), data = diamonds)`. Compare its residuals to those from `linear_model1`. Which model is better?
+5. Explain the difference between a confidence interval and a prediction interval to someone who has not taken a statistics course.
 
 ## Packages used
 
@@ -291,15 +321,9 @@ In addition to the `tidyverse`, this lesson used
 Notes:
 
 * `geom_quantile` may generate a warning message containing the phrase "non-list contrasts argument ignored". This message arises from a technical problem arising when one package is updated independently of another. You can safely ignore this warning message.
-* Quantile regression (function `rq`) may give a warning message containing the phrase "Solution may be nonunique". This arises from the difficulty of computing quantiles with an even number of data points or discrete data. It is usually safe to ignore this error. You can try a new analysis with a random sample of the data to see if the result changes if you want to be sure.
+* Quantile regression (function `rq`) may give a warning message containing the phrase "Solution may be nonunique". This arises from the difficulty of computing quantiles with an even number of data points or discrete data. It is usually safe to ignore this warning. You can try a new analysis with a random sample of the data to see if the result changes if you want to be sure.
 
 ## Further reading
 
-* Healy [Chapter 6 Work with models](https://socviz.co/modeling.html#modeling)
-* Documentation for [equatiomatic](https://github.com/datalorax/equatiomatic) including instructions for installation.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+* Healy [Chapter 6 Work with models](https://socviz.co/06-modeling.html)
+* Documentation for [equatiomatic](https://github.com/datalorax/equatiomatic)

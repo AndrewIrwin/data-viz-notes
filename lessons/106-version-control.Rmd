@@ -26,6 +26,20 @@ In this course we will integrate just enough use of version control to help you 
 
 Course work and evaluation from this lesson onward in the course will require you to use git and GitHub. As part of your final project, you will practice using them as tools for collaboration. This course will emphasize the most basic uses of git and give you an opportunity to practice core elements of using git.
 
+## Vocabulary
+
+There are a lot of new words in this lesson. Here are the most important ones. Come back to this list as you read.
+
+| Word | Meaning |
+|:-----|:--------|
+| repository (repo) | a folder of files, plus the history of changes to those files |
+| stage | choose the changes to include in the next commit |
+| commit | record the staged changes in your local repository, with a message |
+| clone | make a copy of a remote repository on your computer |
+| remote | a copy of the repository somewhere else, usually GitHub |
+| push | send your commits to the remote repository |
+| pull | get commits from the remote repository |
+
 ## Introduction to git
 
 Git organizes data in a *repository*, commonly called a *repo*. The repo contains a copy of all the files you ask git to track and it tracks all changes you make to the files. Once you create a repository you must *stage* or add files to the repository. Staging is a declaration that the current version of a file is the one you want added to the repository. Each file must be staged as a separate step. (In Rstudio this just means checking a box.) Once you have staged all the files you want, you *commit* them to the repository. This updates the repository, moving files from the staged area. Complete copies of new files are stored, but if a file has been changed, only the differences between the old and new versions are retained. All of these changes happen on your own computer, in a sub-folder called `.git` used by git to keep track of the repository. If you are using a service like github you can then *push* your changes to the *remote* location so that they can easily be obtained by others.
@@ -77,7 +91,7 @@ Download git from [git-scm](https://git-scm.com/) using the [download](https://g
 
 When you are done, type `git` in the Rstudio terminal. If you see some help text displayed instead of an error message you know git is installed.
 
-**Do not move on to the next steps until you have git working properly on your computer.** If you can't get it working on your own computer, use [rstudio.cloud](https://rstudio.cloud/project/1998812) for now.
+**Do not move on to the next steps until you have git working properly on your computer.** If you can't get it working on your own computer, use [posit.cloud](https://posit.cloud/) for now.
 
 ### On posit.cloud
 
@@ -245,6 +259,13 @@ If you don't want to keep this repository, you can get rid of it in two steps.
 -   Delete the folder from your computer by dragging it to the trash (Finder on Macintosh, File explorer on Windows)
 -   Delete it from github. On the repository page on github.com, go to: Settings, then scroll to the bottom. From the "danger zone" choose "Delete this repository". Github really doesn't want you to do this by mistake, so it requires two confirmation steps. You must type the repository name to confirm and then enter your github password to confirm.
 
+
+## Exercises
+
+1. Explain the difference between saving a file, committing a change, and pushing to GitHub. What would you lose in each case if your computer stopped working right now?
+2. Make three small changes to a file in your repository, with a separate commit for each one. Write a commit message for each that would help you find the change a month from now.
+3. Click on the "History" button (the clock symbol) in the Git tab in Rstudio. Find the commits you made and look at the changes in each one.
+4. Push your commits to GitHub and find the same history on the website.
 
 ## Resources
 

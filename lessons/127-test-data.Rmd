@@ -1,12 +1,22 @@
 # Checking your work {#testing}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* make a plan for checking a dataset and an analysis,
+* find common errors in a dataset, and
+* test a calculation using a small example where you already know the answer.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(kableExtra)
 library(here)
 library(janitor)
 library(naniar)
-library(pointblank) # causes problems with knitting: scan_data, interrogate, create_agent
+library(pointblank)
 library(dlookr)
 library(DT)
 ```
@@ -128,7 +138,7 @@ First we will write the tests.
 my_test <- jelly |> 
   create_agent(actions = action_levels(warn_at = 1)) |>
   col_vals_in_set(accuracy, c(0,1)) |>
-  col_is_numeric(vars(trial_number, reaction_s)) |>
+  col_is_numeric(c(trial_number, reaction_s)) |>
   col_vals_gt(reaction_s, 0) |>
   rows_distinct() 
 ```
@@ -139,7 +149,7 @@ Now you can use the tests to get a report. The report is not shown because it do
 my_test |> interrogate() 
 ```
 
-Reaction time (in seconds) is text not a number. Let's fix that. Probably there will be some non-numeric values in there, because otherwise the data would have been read as numeric. So let's look for those rows first. If you try to convert text to a number and the text doesn't look like a number, you'll get an NA instead. So filter out the NAs that get created when you convert from text to number. R will give us a message to alert us to the fact that there are some NAs created.
+Reaction time (in seconds) is text not a number. Let's fix that. Probably there will be some non-numeric values in there, because otherwise the data would have been read as numeric. So let's look for those rows first. If you try to convert text to a number and the text doesn't look like a number, you'll get an NA instead. So look for the NAs that get created when you convert from text to number. R will give us a message to alert us to the fact that there are some NAs created.
 
 ```{r}
 jelly |> filter(is.na(as.numeric(reaction_s))) |>
@@ -206,7 +216,7 @@ jelly |> group_by(flavour, group, accuracy) |>
   kable() |> kable_styling(full_width = FALSE)
 ```
 
-This is a fairly simple calculation, but it serves to demonstrate the "manual check" method. Filter out just the incorrect, experimental results for apple flavours. Check that the number of rows and average match.
+This is a fairly simple calculation, but it serves to demonstrate the "manual check" method. Pick out just the incorrect, experimental results for apple flavours. Check that the number of rows and average match.
 
 ```{r}
 jelly |> filter(flavour == "apple",
@@ -219,7 +229,7 @@ Looks good!
 
 ## Use fake data, where you already know the answer
 
-I'll create some simple data and then compute the averages using exactly the same code I wrote above. I'll put in a NA in one row just to see what happens.
+I'll create some simple data and then compute the averages using exactly the same code I wrote above. I'll put an `NA` in one row just to see what happens.
 
 ```{r}
 my_jelly <- tribble(
@@ -228,11 +238,13 @@ my_jelly <- tribble(
   "experimental", "lime", 2, 1,
   "experimental", "lemon", 3, 1,
   "control", "lemon", 4, 1,
+  "control", "lime", 5, 1,
+  "control", "lime", NA, 1
 )
 my_jelly |> kable() |> kable_styling(full_width = FALSE)
 ```
 
-I know exactly what I'm expecting. Stop and decide for yourself before reading on.
+I know exactly what I'm expecting. Stop and decide for yourself before reading on. How many rows will there be? What will the average be for each one?
 
 ```{r message=FALSE}
 my_jelly |> group_by(flavour, group, accuracy) |>
@@ -242,6 +254,8 @@ my_jelly |> group_by(flavour, group, accuracy) |>
   kable() |> kable_styling(full_width = FALSE)
 ```
 
+
+The average for the two experimental lime observations is 1.5, as expected. The average for the control lime observations is `NA`, because one of the reaction times is missing. If you want to ignore the missing value, use `mean(reaction_s, na.rm = TRUE)`. This small test reveals something about the calculation that would be easy to miss in a large table.
 
 ## Do your calculations two different ways
 
@@ -273,6 +287,12 @@ That's an introduction to testing calculations. These are good checks to make as
 
 We are not integrating testing into our work in this course. This lesson is here to alert you to this problem, ensure you know many people think carefully about this, and to show you the first steps to developing a good quality assurance plan. Be aware that testing takes time -- possibly as much time as "the rest" of the work you do for data analysis.
 
+## Exercises
+
+1. Find another problem in the jelly bean data that was not corrected in this lesson. Write code to fix it.
+2. Write a function to compute the standard deviation from its formula. Test it by comparing your results to `sd`.
+3. Choose a dataset you plan to use for a project. Write down three facts that must be true about the data (for example, "no ages are negative"), and write code to test each one.
+
 ## Packages used
 
 In addition to `tidyverse`, `here` and `kableExtra` we've used the following packages
@@ -290,9 +310,3 @@ In addition to `tidyverse`, `here` and `kableExtra` we've used the following pac
 * [dlookr](https://cran.r-project.org/web/packages/dlookr/vignettes/diagonosis.html) documentation and examples
 * [dataMaid](https://github.com/ekstroem/dataMaid) documentation for data cleaning
 * For testing R code, look at [tinytest](https://cran.r-project.org/web/packages/tinytest/vignettes/using_tinytest.pdf) and [testthat](https://testthat.r-lib.org/)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

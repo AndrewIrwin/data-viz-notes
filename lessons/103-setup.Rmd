@@ -17,7 +17,7 @@ In this lesson you will
 * complete a task to let me know this is done or ask for help and tell me your github account name.
 
 The steps below are written for Windows and Macintosh computers, with necessary variations noted.
-If you use a Chromebook, you can't install this software, so skip ahead to the rstudio.cloud section. 
+If you use a Chromebook, you can't install this software, so skip ahead to the [posit.cloud](#posit-cloud) section. 
 If you use linux, adapt the instructions below to install the software and contact me if you have trouble.
 
 ## R
@@ -31,10 +31,10 @@ If you use linux, adapt the instructions below to install the software and conta
 ## Git
 
 * To download and install git: 
-  * on Windows, go to [git-scm.org](https://git-scm.org) and click on the link to [download a version for Windows](https://git-scm.com/download/win)
-  * on Macintosh, use the [Terminal app](https://www.dummies.com/computers/macs/mac-operating-systems/unix-terminal-application-on-your-macbook/) or the [Terminal tab](https://support.rstudio.com/hc/en-us/articles/115010737148-Using-the-RStudio-Terminal-in-the-RStudio-IDE) in Rstudio and type `xcode-select --install` to download and install git. There should be two minus signs in front of "install"; some web browsers may display this incorrectly as a dash (one symbol).
+  * on Windows, go to [git-scm.com](https://git-scm.com) and click on the link to [download a version for Windows](https://git-scm.com/download/win)
+  * on Macintosh, use the [Terminal app](https://support.apple.com/guide/terminal/welcome/mac) or the [Terminal tab](https://support.posit.co/hc/en-us/articles/115010737148-Using-the-RStudio-Terminal-in-the-RStudio-IDE) in Rstudio and type `xcode-select --install` to download and install git. There should be two minus signs in front of "install"; some web browsers may display this incorrectly as a dash (one symbol).
 
-## posit.cloud
+## posit.cloud {#posit-cloud}
 
 If you have a Chromebook you can use R, Rstudio and git through the cloud service [posit.cloud](https://posit.cloud/). **Everyone** should learn to use the cloud service as a backup in case of problems with the software on their own computer. The free service has a limit of 25 hours per month. If you use this service and run into limits of the free service, please contact me.
 
@@ -50,9 +50,19 @@ You are not done downloading and installing software yet! Most of the tools we w
 * Tell R you will be using the package (done each time you start R)
 * Learn how to use the package (a major goal of this course)
 
-I install new packages all the time on my machine. Right now I have 546 installed. It's also common to update to new versions. Rstudio tries to help you identify packages you need to install -- we'll see how later on. An optional task for today is to install packages suggested by Healy in his [Preface](https://socviz.co/index.html#install). (We'll use lots more packages than this, but this is a good start.) Cut and paste the following R code into the window marked "Console" in Rstudio.
+I install new packages all the time on my machine. Right now I have 546 installed. It's also common to update to new versions. Rstudio tries to help you identify packages you need to install -- we'll see how later on.
 
+You can install all the packages used in these notes at once. Cut and paste the following R code into the window marked "Console" in Rstudio.
+
+```r
+source("https://raw.githubusercontent.com/andrewirwin/data-viz-notes/main/install-packages.R")
 ```
+
+This will take several minutes and display a lot of text. Most of the text is not important, even if some of it is red. The last message tells you if everything was installed, or lists any packages that were not. Packages you already have are skipped, so you can run this again if something goes wrong or if new packages are added to the notes. There is a list of the packages in the [Metadata](#metadata) section at the end of the notes.
+
+An optional task is to install the packages suggested by Healy in his [Preface](https://socviz.co/index.html#install), so that you can also follow the examples in his book.
+
+```r
 my_packages <- c("tidyverse", "broom", "coefplot", "cowplot",
                  "gapminder", "GGally", "ggrepel", "ggridges", "gridExtra",
                  "here", "interplot", "margins", "maps", "mapproj",
@@ -64,16 +74,23 @@ my_packages <- c("tidyverse", "broom", "coefplot", "cowplot",
 install.packages(my_packages)
 ```
 
+If you are asked whether to install packages "from source", answer "no".
+
+## Check that everything works
+
+Once you are done, try the following in the Rstudio Console. You should see a plot in the lower right part of the Rstudio window.
+
+```r
+library(tidyverse)
+ggplot(mpg, aes(x = displ, y = hwy)) + geom_point()
+```
+
+If you see an error message that starts with "there is no package called", the package was not installed. Try installing just that package, for example `install.packages("tidyverse")`, and look for the word "error" in the output.
+
 ## Github
 
 Github is a web service for sharing and publishing git repositories and many related services. We will learn more about using the service in later lessons.
 
 ## Exercises
 
-The task today is especially important. Get all these tools working on your computer by installing them or using rstudio.cloud before the next lesson.
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
+The task today is especially important. Get all these tools working on your computer by installing them or using posit.cloud before the next lesson.

@@ -1,6 +1,17 @@
 # Using colour well {#colour}
 
-```{r include=FALSE}
+## Goals
+
+By the end of this lesson you should be able to
+
+* decide when colour helps a visualization and when it gets in the way,
+* choose a suitable colour scale for categorical and quantitative variables,
+* use colour to highlight part of your data, and
+* check that your colours work for people with colour vision deficiency.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(palmerpenguins)
 library(paletteer)
@@ -35,7 +46,7 @@ In order to use a colour, you must identify it in some way. There are many ways 
 On computers, colours are often identified using a particular colour model:
 
 * red-green-blue ([RGB](https://en.wikipedia.org/wiki/RGB_color_model)), which refers to the three colours in the pixels of your monitor and the wavelength of greatest sensitivity of the colour sensors in your eye; 
-* cyan-magenta-yellow-black ([CMYK](https://en.wikipedia.org/wiki/CMY_color_model)) which refers to the four colours used in basic ("4 colour") printing;
+* cyan-magenta-yellow-black ([CMYK](https://en.wikipedia.org/wiki/CMYK_color_model)) which refers to the four colours used in basic ("4 colour") printing;
 * hue-saturation-brightness ([HSB](https://en.wikipedia.org/wiki/HSL_and_HSV)), which separates dimensions of perception of colour; 
 * hue-chroma-lightness (HCL), such as the [Munsell](https://en.wikipedia.org/wiki/Munsell_color_system) color system;
 * and many others!
@@ -59,7 +70,9 @@ Categorical variables with 5 or fewer levels you want to highlight are an excell
 
 Let's use the Palmer penguins data to show how three colours can be selected: by palette or as custom choices.
 
-The [viridis](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) palette is designed to have approximately uniform brightness (making it suitable for printing in gray scale) and colour-blind friendly. There are four different colour scales you can select (option: magma = A, inferno = B, plasma = C, viridis = D, cividis = E), plus you select the beginning and ending location (begin, end: numbers between 0 and 1). I find the end of the viridis scale to be too yellow, so I usually adjust `end`.
+The [viridis](https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html) palette is designed to have approximately uniform brightness (making it suitable for printing in gray scale) and colour-blind friendly. There are several different colour scales you can select (including magma = A, inferno = B, plasma = C, viridis = D, cividis = E), plus you select the beginning and ending location (begin, end: numbers between 0 and 1). I find the end of the viridis scale to be too yellow, so I usually adjust `end`.
+
+In `ggplot`, the name of a colour scale function tells you what it does: `scale_color_` or `scale_fill_`, then the name of the palette, then often a letter: `_d` for discrete (categorical) variables, `_c` for continuous (quantitative) variables, and `_b` for binned quantitative variables.
 
 ```{r warning=FALSE, dev='svglite'}
 penguins |> ggplot(aes(flipper_length_mm, bill_length_mm, color = species)) +
@@ -168,7 +181,7 @@ penguins |> ggplot(aes(flipper_length_mm, bill_length_mm,
 You should be aware that not everyone perceives colour in the same way. In particular, avoid combining red and green on the same plot. Here are a few links to help you learn more:
 
 * [Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/)
-* [NIH statistics and other data](https://ghr.nlm.nih.gov/condition/color-vision-deficiency)
+* [NIH statistics and other data](https://medlineplus.gov/genetics/condition/color-vision-deficiency/)
 * [Wikipedia](https://en.wikipedia.org/wiki/Color_blindness)
 * An R package to [simulate](https://github.com/clauswilke/colorblindr) colour vision deficiency.
 
@@ -183,6 +196,12 @@ Color is most useful
 Avoid using more than 5 colours. It is hard to make quantitative comparisons between two colours. There are lots of tools to help you select colour palettes that work together well. The `viridis` and `RColorBrewer` palettes are often good choices.
 
 
+## Exercises
+
+1. Make a scatter plot with a colour scale that is a bad choice for the data. Explain what is wrong with it, and then fix it.
+2. Take a plot you made for this course and view it in a simulator for colour vision deficiency, or print it in gray scale. Can you still understand it?
+3. For each of these variables, would you choose a categorical, sequential, or diverging colour scale: temperature difference from normal, blood type, population density, change in price?
+
 ## Packages used
 
 In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I've used functions from 
@@ -194,7 +213,7 @@ In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I'v
 
 ## Suggested reading
 
-* Colour in Healy [Chapter 8](https://socviz.co/refineplots.html#use-color-to-your-advantage)
+* Colour in Healy [Chapter 8](https://socviz.co/08-polishing.html#use-color-to-your-advantage)
 * Colour in Wilke [Chapter 4](https://clauswilke.com/dataviz/color-basics.html)
 * [Which color scale to use?](https://blog.datawrapper.de/which-color-scale-to-use-in-data-vis/) a 4-part blog posting
 * [Paletteer R package](https://github.com/EmilHvitfeldt/paletteer) 
@@ -203,9 +222,3 @@ In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I'v
 * [HCL wizard](http://hclwizard.org/hclcolorpicker/)
 * The [colorspace](https://cran.r-project.org/web/packages/colorspace/vignettes/colorspace.html) package enables conversions between many different ways of describing colours
 * The story of the [dress](https://en.wikipedia.org/wiki/The_dress)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

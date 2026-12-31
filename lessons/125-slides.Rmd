@@ -1,7 +1,16 @@
 # Making slides for presentations {#slides}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* make a slide presentation from a Quarto document,
+* hide code and control the size of figures on a slide, and
+* arrange material in columns.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 ```
 
@@ -43,7 +52,7 @@ The Quarto website has excellent documentation on the [basics](https://quarto.or
 
 ### Hiding code
 
-Usually in a presentation you don't want to show your computer code -- it's too complex to be easily digested by the audience. (This course is, naturally, a bit of an exception!) You can hide output by writing the start of your code block like this:
+Usually in a presentation you don't want to show your computer code -- it's too complex to be easily digested by the audience. (This course is, naturally, a bit of an exception!) You can hide the code, and still show its output, by writing the start of your code block like this:
 
 `{r echo=FALSE}`
 
@@ -65,7 +74,7 @@ The following code chunk options let you control the size and position of a plot
 * `out.width = "70%"` (or other value, in quotation marks)
 * `fig.align = "center"` (or left, right)
 
-For more figure formatting options look [here]()
+For more figure formatting options look at the [Quarto documentation](https://quarto.org/docs/authoring/figures.html).
 
 
 ## Two column formatting
@@ -108,7 +117,7 @@ This was an introduction to making slides with R. I've picked a method which is 
 
 ## Exercise
 
-Make a slide presentation with a few slides. Click "Render" (instead of knit) to see your slides. The slide presentation is just a regular html file, so you can open it in a web browser.
+Make a slide presentation with a few slides about a plot you made for this course. Use one slide to explain the data, one to show the plot, and one for your conclusion. Try writing the conclusion as the title of the slide with the plot, for example "Life expectancy increases with income" instead of "Results". Click "Render" (instead of knit) to see your slides. The slide presentation is just a regular html file, so you can open it in a web browser.
 
 ## Further reading
 
@@ -117,9 +126,3 @@ Make a slide presentation with a few slides. Click "Render" (instead of knit) to
 * Lots more information on using [markdown and R markdown](https://slides.djnavarro.net/starting-rmarkdown/#1), presented in slide format
 * A blog post about [learning to make presentation slides](https://meghan.rbind.io/blog/quarto-slides/)
 * Thirty days of tips on using [Quarto for presentations](https://mine-cetinkaya-rundel.github.io/quarto-tip-a-day/)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-

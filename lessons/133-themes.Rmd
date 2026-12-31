@@ -1,7 +1,16 @@
 # Themes {#theme}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Goals
+
+By the end of this lesson you should be able to
+
+* change the overall look of a plot using a built-in theme,
+* change the size, colour, and position of text and lines on a plot, and
+* use formatted text (bold, italics, colour) in titles and labels.
+
+To follow along on your computer, start by loading these packages. (If you get an error saying "there is no package called ...", install the package first with `install.packages`.)
+
+```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(palmerpenguins)
 library(unglue)
@@ -15,13 +24,13 @@ There is a single function, `theme` that controls most of these features, with m
 
 Within a presentation or report, we often want to use a consistent theme for all figures. You can define many features of a theme and store them in an object in your R environment. You can then use this theme for all your figures. Changing the theme for many figures is then possible with only a single change in one location.
 
-There are many add on packages for working with themes. I'll give examples from [ggtext](), [ggthemes](), and [patchwork]().
+There are many add on packages for working with themes. I'll give examples from [ggtext](https://wilkelab.org/ggtext/) and [ggthemes](https://jrnold.github.io/ggthemes/).
 
 ## Example plots for customization
 
 We'll use a couple of plots repeatedly: one with facets, and one with many other elements, but no facets.
 
-```{r}
+```{r warning=FALSE}
 p1 <- penguins |> ggplot(aes(x = body_mass_g, y = flipper_length_mm, 
                               color = species, shape = sex)) + 
   geom_point()
@@ -46,14 +55,14 @@ p2 + theme_dark(base_size = 20)
 There are also add-in packages with more themes: `ggthemes` has `theme_tufte` and `theme_economist`
 
 ```{r}
-p1 + theme_economist() + scale_fill_economist()
+p1 + theme_economist() + scale_color_economist()
 ```
 
-Another collection of themes is available in [ggthemer](https://github.com/Mikata-Project/ggthemr). The main goal of this lesson is to give you the vocabulary and skills to customize the theme of your plot, so I won't spend any more time on theme packages. On to the details!
+Another collection of themes is available in [ggthemr](https://github.com/Mikata-Project/ggthemr). The main goal of this lesson is to give you the vocabulary and skills to customize the theme of your plot, so I won't spend any more time on theme packages. On to the details!
 
 ## Customizing text on a figure
 
-The most common change I want to make to a plot's theme (after axis and guide labels) is to increase the size of the text. This can be done using `theme(text= ...)` or for specific elements, `theme(axis.title=...)` (see the help page for more elements of the theme that can be set with a text element.) On the right side of the equals sign, you need the function `element_text` which allows you to control 10 different characteristics of your text. Here is an example of a few of the features.
+The most common change I want to make to a plot's theme (after axis and guide labels) is to increase the size of the text. This can be done using `theme(text= ...)` or for specific elements, `theme(axis.title=...)` (see the help page for more elements of the theme that can be set with a text element.) On the right side of the equals sign, you need the function `element_text` which allows you to control many different characteristics of your text. Here is an example of a few of the features.
 
 Themes are controlled hierarchically, so adjusting `text` affects all text on the plot. Adjusting `axis.title` affects both `axis.title.x` and `axis.title.y`.
 
@@ -70,16 +79,29 @@ p2  + theme(text = element_text(size = 15),
 Compare this with the original version of the plot and play "spot the differences".
 
 
+Here are some of the most useful elements of a theme.
+
+| Element | What it controls | Function to use |
+|:--------|:-----------------|:----------------|
+| `text` | all text | `element_text` |
+| `axis.title`, `axis.text` | axis names, and the numbers or categories along the axis | `element_text` |
+| `plot.title`, `legend.title`, `strip.text` | titles of the plot, legend, and facets | `element_text` |
+| `axis.line`, `axis.ticks`, `panel.grid` | lines | `element_line` |
+| `panel.background`, `plot.background` | background of the data region, and of the whole plot | `element_rect` |
+| `legend.position` | location of the legend | `"top"`, `"bottom"`, `"left"`, `"right"`, `"none"` |
+
+To remove any element, use `element_blank()`.
+
 ## Customizing borders, ticks, axis labels
 
-There are many elements on a plot drawn with lines. These too can be customized all at once using `theme(line = ...)` or element by element using, for example `theme(axis.line.x=...)` or `theme(axis.ticks.y=...)`. The grid lines can be adjusted using `panel.grid.major` and `panel.grid.minor`. These elements are named and controlled hierarchically as well. The right hand side of the expressions above must have an `element_line` function which allows you to control color, size, linetype and other features like arrows. 
+There are many elements on a plot drawn with lines. These too can be customized all at once using `theme(line = ...)` or element by element using, for example `theme(axis.line.x=...)` or `theme(axis.ticks.y=...)`. The grid lines can be adjusted using `panel.grid.major` and `panel.grid.minor`. These elements are named and controlled hierarchically as well. The right hand side of the expressions above must have an `element_line` function which allows you to control color, linewidth, linetype and other features like arrows. 
 
 ```{r}
-p2 + theme(line = element_line(size = 1),
+p2 + theme(line = element_line(linewidth = 1),
            axis.ticks.y = element_line(color = "pink"),
-           axis.line.x = element_line(linetype = 3, size = 0.25),
+           axis.line.x = element_line(linetype = 3, linewidth = 0.25),
            panel.grid.minor.y = element_blank(),
-           panel.grid.major = element_line(linetype = 3, color = "black", size = 0.25))
+           panel.grid.major = element_line(linetype = 3, color = "black", linewidth = 0.25))
 ```
 
 ## Enhanced text
@@ -134,11 +156,17 @@ p1 + geom_richtext(mapping = aes(x = x, y = y, label = label,
                    color = "black")
 ```
 
+## Exercises
+
+1. Create your own theme by starting with `theme_bw` and changing at least three elements. Store it in a variable, then use it with two different plots.
+2. Use `theme_set` to make your theme the default for all plots in a document.
+3. Start with one of the plots in this lesson and remove as many elements as you can without making the plot harder to understand.
+
 ## Packages used
 
 In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I've used functions from 
 
-* `glue`
+* `unglue`
 * `ggthemes`
 * `ggtext`
 
@@ -147,9 +175,3 @@ In addition to the `tidyverse` and `palmerpenguins` packages, in this lesson I'v
 
 * [ggplot tidyverse documentation](https://ggplot2.tidyverse.org/reference/theme.html) - like the `theme` help page, but shows the results of the examples
 * Documentation for [ggtext](https://github.com/wilkelab/ggtext)
-
-```{r echo=FALSE}
-source("helper.R")
-writePackages()
-```
-
