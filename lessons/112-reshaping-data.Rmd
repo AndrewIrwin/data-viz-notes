@@ -26,35 +26,21 @@ This organization tends to make for very long tables. For example, the `gapminde
 
 Here is a small example of the same data arranged two ways. The "wide" table has a column for each year:
 
-```{r ref.label=c("small-data", "small-wide"), echo=FALSE}
-```
+| continent | 1997 | 2007 |
+|:--|--:|--:|
+| Africa | 52.8 | 52.9 |
+| Asia | 70.3 | 72.4 |
 
 The "long" table has one column for the year and one column for the values:
 
-```{r ref.label="small-long", echo=FALSE}
-```
+| continent | year | median_life_expectancy |
+|:--|--:|--:|
+| Africa | 1997 | 52.8 |
+| Africa | 2007 | 52.9 |
+| Asia | 1997 | 70.3 |
+| Asia | 2007 | 72.4 |
 
 Most tools in the tidyverse, including `ggplot`, work best with the long version. The wide version is often easier for people to read.
-
-Here is the R code that makes these two small tables. The long table is a summary of the `gapminder` data. The wide table is made from the long one using `pivot_wider`, which is explained in the next section.
-
-```{r small-data, eval=FALSE}
-small_long <- gapminder |>
-  filter(continent %in% c("Africa", "Asia"),
-         year %in% c(1997, 2007)) |>
-  group_by(continent, year) |>
-  summarize(median_life_expectancy = median(lifeExp), .groups = "drop")
-```
-
-```{r small-wide, eval=FALSE}
-small_long |>
-  pivot_wider(names_from = year, values_from = median_life_expectancy) |>
-  kable(digits = 1)
-```
-
-```{r small-long, eval=FALSE}
-small_long |> kable(digits = 1)
-```
 
 ## Pivot wider
 
